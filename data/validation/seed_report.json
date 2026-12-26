@@ -1,0 +1,24 @@
+{
+  "node_count": 165,
+  "relationship_count": 366,
+  "counts_by_label": {
+    "Position": 29,
+    "Source": 6,
+    "Technique": 115,
+    "TechniqueCategory": 15
+  },
+  "relationship_counts": {
+    "ASSOCIATED_WITH_POSITION": 100,
+    "AVAILABLE_FROM": 15,
+    "CLASSIFIED_AS": 115,
+    "DOCUMENTS": 136
+  },
+  "limitations": [
+    "This is an initial importable seed, not a complete BJJ universe.",
+    "Only 15 White Belt Club entries visible in the retrieved public page were seeded; its page reports 85 total techniques.",
+    "The Kodokan taxonomy is a judo source. Its techniques are tagged martial_art=Judo and are not automatically asserted to be BJJ techniques.",
+    "The seed does not bulk-copy Grapplepedia or paid BJJFlowCharts data. Those are registered for further source-led extraction and graph enrichment.",
+    "Many technique-to-position, opponent-reaction, counter, and outcome edges remain unpopulated until source-level evidence is captured.",
+    "Ruleset legality is not populated. Load dated official rules and division-specific constraints before using legality filters."
+  ]
+}

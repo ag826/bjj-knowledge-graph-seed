@@ -1,0 +1,759 @@
+{
+  "legacy": [
+    {
+      "eid": "4:855e4565-2f7d-41a0-885b-666634441c31:293",
+      "props": {
+        "canonical_name": "Armbar from closed guard",
+        "created_at": "2026-12-26T05:08:02.132Z",
+        "description": "Publicly listed technique; outcomes depend on the exchange.",
+        "source_locator": "Armbar from closed guard",
+        "martial_art": "Grappling",
+        "label": "Technique",
+        "verification_status": "Reviewed",
+        "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/armbar-from-closed-guard/",
+        "source_title": "Grapplepedia: The BJJ & Grappling Technique Encyclopedia",
+        "updated_at": "2026-12-26T05:08:23.349Z",
+        "primary_category": "Submission",
+        "name": "Armbar from closed guard",
+        "secondary_categories": [],
+        "applicability": "context-dependent",
+        "id": "TECH-GP-ARMBAR-FROM-CLOSED-GUARD",
+        "source_id": "SRC-GRAPPLEPEDIA",
+        "category": "Submission"
+      },
+      "labels": [
+        "Entity",
+        "Technique"
+      ]
+    },
+    {
+      "eid": "4:855e4565-2f7d-41a0-885b-666634441c31:294",
+      "props": {
+        "canonical_name": "Kimura from closed guard",
+        "created_at": "2026-12-26T05:08:02.132Z",
+        "description": "Publicly listed technique; outcomes depend on the exchange.",
+        "source_locator": "Kimura from closed guard",
+        "martial_art": "Grappling",
+        "label": "Technique",
+        "verification_status": "Reviewed",
+        "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/kimura/",
+        "source_title": "Grapplepedia: The BJJ & Grappling Technique Encyclopedia",
+        "updated_at": "2026-12-26T05:08:23.349Z",
+        "primary_category": "Submission",
+        "name": "Kimura from closed guard",
+        "secondary_categories": [],
+        "applicability": "context-dependent",
+        "id": "TECH-GP-KIMURA-CLOSED-GUARD",
+        "source_id": "SRC-GRAPPLEPEDIA",
+        "category": "Submission"
+      },
+      "labels": [
+        "Entity",
+        "Technique"
+      ]
+    },
+    {
+      "eid": "4:855e4565-2f7d-41a0-885b-666634441c31:300",
+      "props": {
+        "canonical_name": "Hip bump sweep",
+        "created_at": "2026-12-26T05:08:02.132Z",
+        "description": "Publicly listed technique; outcomes depend on the exchange.",
+        "source_locator": "Hip bump sweep",
+        "martial_art": "Grappling",
+        "label": "Technique",
+        "verification_status": "Reviewed",
+        "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/hip-bump-sweep/",
+        "source_title": "Grapplepedia: The BJJ & Grappling Technique Encyclopedia",
+        "updated_at": "2026-12-26T05:08:23.349Z",
+        "primary_category": "Sweep",
+        "name": "Hip bump sweep",
+        "secondary_categories": [],
+        "applicability": "context-dependent",
+        "id": "TECH-GP-HIP-BUMP-SWEEP",
+        "source_id": "SRC-GRAPPLEPEDIA",
+        "category": "Sweep"
+      },
+      "labels": [
+        "Entity",
+        "Technique"
+      ]
+    },
+    {
+      "eid": "4:855e4565-2f7d-41a0-885b-666634441c31:0",
+      "props": {
+        "canonical_name": "Full Guard",
+        "confidence": 0.8,
+        "created_at": "2026-12-26T03:33:35.453Z",
+        "description": "Alternative name for closed guard.",
+        "source_locator": "Also known as",
+        "extraction_method": "manual_public_page",
+        "martial_art": "BJJ",
+        "label": "Alias",
+        "reviewer": "manual source review",
+        "verification_status": "Reviewed",
+        "source_url": "https://jiujitsuauthority.com/grapplepedia/positions/closed-guard/",
+        "source_title": "Grapplepedia",
+        "updated_at": "2026-12-26T05:08:23.289Z",
+        "name": "Full Guard",
+        "applicability": "unknown",
+        "id": "ALIAS-FULL-GUARD",
+        "source_id": "SRC-GRAPPLEPEDIA",
+        "category": "Alias"
+      },
+      "labels": [
+        "Entity",
+        "Alias"
+      ]
+    },
+    {
+      "eid": "4:855e4565-2f7d-41a0-885b-666634441c31:1",
+      "props": {
+        "canonical_name": "Guarda Fechada",
+        "confidence": 0.8,
+        "created_at": "2026-12-26T03:33:35.453Z",
+        "description": "Portuguese name for closed guard.",
+        "source_locator": "Also known as",
+        "extraction_method": "manual_public_page",
+        "martial_art": "BJJ",
+        "label": "Alias",
+        "reviewer": "manual source review",
+        "verification_status": "Reviewed",
+        "source_url": "https://jiujitsuauthority.com/grapplepedia/positions/closed-guard/",
+        "source_title": "Grapplepedia",
+        "updated_at": "2026-12-26T05:08:23.289Z",
+        "name": "Guarda Fechada",
+        "applicability": "unknown",
+        "id": "ALIAS-GUARDA-FECHADA",
+        "source_id": "SRC-GRAPPLEPEDIA",
+        "category": "Alias"
+      },
+      "labels": [
+        "Entity",
+        "Alias"
+      ]
+    },
+    {
+      "eid": "4:855e4565-2f7d-41a0-885b-666634441c31:2",
+      "props": {
+        "canonical_name": "Cross Armlock",
+        "confidence": 0.8,
+        "created_at": "2026-12-26T03:33:35.453Z",
+        "description": "Alternative name for the closed guard armbar.",
+        "source_locator": "Also known as",
+        "extraction_method": "manual_public_page",
+        "martial_art": "BJJ",
+        "label": "Alias",
+        "reviewer": "manual source review",
+        "verification_status": "Reviewed",
+        "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/armbar-from-closed-guard/",
+        "source_title": "Grapplepedia",
+        "updated_at": "2026-12-26T05:08:23.289Z",
+        "name": "Cross Armlock",
+        "applicability": "unknown",
+        "id": "ALIAS-CROSS-ARMBAR",
+        "source_id": "SRC-GRAPPLEPEDIA",
+        "category": "Alias"
+      },
+      "labels": [
+        "Entity",
+        "Alias"
+      ]
+    }
+  ],
+  "targets": [
+    {
+      "eid": "4:855e4565-2f7d-41a0-885b-666634441c31:164",
+      "props": {
+        "canonical_name": "Armbar from closed guard",
+        "confidence": 0.8,
+        "created_at": "2026-12-26T03:33:37.226Z",
+        "description": "A straight arm lock entered from the bottom of closed guard.",
+        "source_locator": "Introduction and start state",
+        "extraction_method": "manual_public_page",
+        "martial_art": "BJJ",
+        "label": "Technique",
+        "reviewer": "manual source review",
+        "verification_status": "Reviewed",
+        "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/armbar-from-closed-guard/",
+        "source_title": "Grapplepedia",
+        "updated_at": "2026-12-26T05:08:23.349Z",
+        "primary_category": "Submission",
+        "name": "Armbar from closed guard",
+        "secondary_categories": [],
+        "applicability": "both",
+        "id": "TECH-ARMBAR-CLOSED-GUARD",
+        "source_id": "SRC-GRAPPLEPEDIA",
+        "category": "Submission"
+      },
+      "labels": [
+        "Entity",
+        "Technique"
+      ]
+    },
+    {
+      "eid": "4:855e4565-2f7d-41a0-885b-666634441c31:166",
+      "props": {
+        "canonical_name": "Hip bump sweep",
+        "confidence": 0.8,
+        "created_at": "2026-12-26T03:33:37.226Z",
+        "description": "A sit-up sweep from closed guard that can bring the guard player to mount.",
+        "source_locator": "Sweeps: Hip Bump Sweep",
+        "extraction_method": "manual_public_page",
+        "martial_art": "BJJ",
+        "label": "Technique",
+        "reviewer": "manual source review",
+        "verification_status": "Reviewed",
+        "source_url": "https://jiujitsuauthority.com/grapplepedia/positions/closed-guard/",
+        "source_title": "Grapplepedia",
+        "updated_at": "2026-12-26T05:08:23.349Z",
+        "primary_category": "Sweep",
+        "name": "Hip bump sweep",
+        "secondary_categories": [],
+        "applicability": "unknown",
+        "id": "TECH-HIP-BUMP-SWEEP",
+        "source_id": "SRC-GRAPPLEPEDIA",
+        "category": "Sweep"
+      },
+      "labels": [
+        "Entity",
+        "Technique"
+      ]
+    },
+    {
+      "eid": "4:855e4565-2f7d-41a0-885b-666634441c31:9",
+      "props": {
+        "canonical_name": "Closed guard",
+        "created_at": "2026-12-26T03:33:36.969Z",
+        "description": "A guard position with the bottom player's ankles crossed around the top player's torso.",
+        "source_locator": "Closed Guard overview",
+        "label": "Position",
+        "verification_status": "Reviewed",
+        "source_url": "https://jiujitsuauthority.com/grapplepedia/positions/closed-guard/",
+        "source_title": "Grapplepedia",
+        "updated_at": "2026-12-26T05:08:23.322Z",
+        "name": "Closed guard",
+        "applicability": "both",
+        "id": "POS-CLOSED-GUARD",
+        "source_id": "SRC-GRAPPLEPEDIA",
+        "category": "position"
+      },
+      "labels": [
+        "Entity",
+        "Position"
+      ]
+    },
+    {
+      "eid": "4:855e4565-2f7d-41a0-885b-666634441c31:165",
+      "props": {
+        "canonical_name": "Kimura from closed guard",
+        "confidence": 0.8,
+        "created_at": "2026-12-26T03:33:37.226Z",
+        "description": "A bent-arm shoulder lock applied from closed guard.",
+        "source_locator": "Introduction and start state",
+        "extraction_method": "manual_public_page",
+        "martial_art": "BJJ",
+        "label": "Technique",
+        "reviewer": "manual source review",
+        "verification_status": "Reviewed",
+        "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/kimura/",
+        "source_title": "Grapplepedia",
+        "updated_at": "2026-12-26T05:08:23.349Z",
+        "primary_category": "Submission",
+        "name": "Kimura from closed guard",
+        "secondary_categories": [],
+        "applicability": "both",
+        "id": "TECH-KIMURA-CLOSED-GUARD",
+        "source_id": "SRC-GRAPPLEPEDIA",
+        "category": "Submission"
+      },
+      "labels": [
+        "Entity",
+        "Technique"
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "ae": "4:855e4565-2f7d-41a0-885b-666634441c31:0",
+      "be": "4:855e4565-2f7d-41a0-885b-666634441c31:40",
+      "aid": "ALIAS-FULL-GUARD",
+      "bid": "SRC-GRAPPLEPEDIA",
+      "kind": "DOCUMENTED_BY",
+      "props": {
+        "evidence": "Public page used for this record",
+        "confidence": 0.8,
+        "claim_id": "92b396c1cfcc8651725563fb",
+        "created_at": "2026-12-26T03:33:38.364Z",
+        "source_locator": "Also known as",
+        "extraction_method": "manual_public_page",
+        "source_ref": "SRC-GRAPPLEPEDIA",
+        "reviewer": "manual source review",
+        "verification_status": "Reviewed",
+        "source_url": "https://jiujitsuauthority.com/grapplepedia/positions/closed-guard/",
+        "source_title": "Grapplepedia",
+        "updated_at": "2026-12-26T05:08:23.479Z",
+        "inferred": false,
+        "context": "both"
+      }
+    },
+    {
+      "ae": "4:855e4565-2f7d-41a0-885b-666634441c31:1",
+      "be": "4:855e4565-2f7d-41a0-885b-666634441c31:40",
+      "aid": "ALIAS-GUARDA-FECHADA",
+      "bid": "SRC-GRAPPLEPEDIA",
+      "kind": "DOCUMENTED_BY",
+      "props": {
+        "evidence": "Public page used for this record",
+        "confidence": 0.8,
+        "claim_id": "3da7617be3374e3815b133ed",
+        "created_at": "2026-12-26T03:33:38.364Z",
+        "source_locator": "Also known as",
+        "extraction_method": "manual_public_page",
+        "source_ref": "SRC-GRAPPLEPEDIA",
+        "reviewer": "manual source review",
+        "verification_status": "Reviewed",
+        "source_url": "https://jiujitsuauthority.com/grapplepedia/positions/closed-guard/",
+        "source_title": "Grapplepedia",
+        "updated_at": "2026-12-26T05:08:23.479Z",
+        "inferred": false,
+        "context": "both"
+      }
+    },
+    {
+      "ae": "4:855e4565-2f7d-41a0-885b-666634441c31:2",
+      "be": "4:855e4565-2f7d-41a0-885b-666634441c31:40",
+      "aid": "ALIAS-CROSS-ARMBAR",
+      "bid": "SRC-GRAPPLEPEDIA",
+      "kind": "DOCUMENTED_BY",
+      "props": {
+        "evidence": "Public page used for this record",
+        "confidence": 0.8,
+        "claim_id": "c52ad21e198350a1c83b1296",
+        "created_at": "2026-12-26T03:33:38.364Z",
+        "source_locator": "Also known as",
+        "extraction_method": "manual_public_page",
+        "source_ref": "SRC-GRAPPLEPEDIA",
+        "reviewer": "manual source review",
+        "verification_status": "Reviewed",
+        "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/armbar-from-closed-guard/",
+        "source_title": "Grapplepedia",
+        "updated_at": "2026-12-26T05:08:23.479Z",
+        "inferred": false,
+        "context": "both"
+      }
+    },
+    {
+      "ae": "4:855e4565-2f7d-41a0-885b-666634441c31:9",
+      "be": "4:855e4565-2f7d-41a0-885b-666634441c31:0",
+      "aid": "POS-CLOSED-GUARD",
+      "bid": "ALIAS-FULL-GUARD",
+      "kind": "ALIASED_AS",
+      "props": {
+        "evidence": "Alternative name",
+        "confidence": 0.8,
+        "claim_id": "cee8de566a68ad8f270d32f5",
+        "created_at": "2026-12-26T03:33:37.448Z",
+        "source_locator": "Also known as",
+        "extraction_method": "manual_public_page",
+        "source_ref": "SRC-GRAPPLEPEDIA",
+        "reviewer": "manual source review",
+        "verification_status": "Reviewed",
+        "source_url": "https://jiujitsuauthority.com/grapplepedia/positions/closed-guard/",
+        "source_title": "Grapplepedia",
+        "updated_at": "2026-12-26T05:08:23.374Z",
+        "inferred": false,
+        "context": "both"
+      }
+    },
+    {
+      "ae": "4:855e4565-2f7d-41a0-885b-666634441c31:9",
+      "be": "4:855e4565-2f7d-41a0-885b-666634441c31:1",
+      "aid": "POS-CLOSED-GUARD",
+      "bid": "ALIAS-GUARDA-FECHADA",
+      "kind": "ALIASED_AS",
+      "props": {
+        "evidence": "Alternative name",
+        "confidence": 0.8,
+        "claim_id": "a851732e5f1bb3aaec643593",
+        "created_at": "2026-12-26T03:33:37.448Z",
+        "source_locator": "Also known as",
+        "extraction_method": "manual_public_page",
+        "source_ref": "SRC-GRAPPLEPEDIA",
+        "reviewer": "manual source review",
+        "verification_status": "Reviewed",
+        "source_url": "https://jiujitsuauthority.com/grapplepedia/positions/closed-guard/",
+        "source_title": "Grapplepedia",
+        "updated_at": "2026-12-26T05:08:23.374Z",
+        "inferred": false,
+        "context": "both"
+      }
+    },
+    {
+      "ae": "4:855e4565-2f7d-41a0-885b-666634441c31:9",
+      "be": "4:855e4565-2f7d-41a0-885b-666634441c31:293",
+      "aid": "POS-CLOSED-GUARD",
+      "bid": "TECH-GP-ARMBAR-FROM-CLOSED-GUARD",
+      "kind": "OFFERS_SUBMISSION",
+      "props": {
+        "updated_at": "2026-12-26T05:08:23.591Z",
+        "evidence": "armbar-from-closed-guard possible submission from closed-guard",
+        "claim_id": "c271fd5ffbc089efeb3b756d",
+        "inferred": false,
+        "context": "both",
+        "created_at": "2026-12-26T05:08:03.312Z",
+        "source_locator": "armbar-from-closed-guard possible submission from closed-guard",
+        "extraction_method": "cross_connection_build",
+        "source_ref": "SRC-GRAPPLEPEDIA",
+        "verification_status": "Reviewed",
+        "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/armbar-from-closed-guard/",
+        "source_title": "Grapplepedia: The BJJ & Grappling Technique Encyclopedia"
+      }
+    },
+    {
+      "ae": "4:855e4565-2f7d-41a0-885b-666634441c31:9",
+      "be": "4:855e4565-2f7d-41a0-885b-666634441c31:294",
+      "aid": "POS-CLOSED-GUARD",
+      "bid": "TECH-GP-KIMURA-CLOSED-GUARD",
+      "kind": "OFFERS_SUBMISSION",
+      "props": {
+        "updated_at": "2026-12-26T05:08:23.591Z",
+        "evidence": "kimura possible submission from closed-guard",
+        "claim_id": "ec1053cd9f4dc2774a8d8281",
+        "inferred": false,
+        "context": "both",
+        "created_at": "2026-12-26T05:08:03.312Z",
+        "source_locator": "kimura possible submission from closed-guard",
+        "extraction_method": "cross_connection_build",
+        "source_ref": "SRC-GRAPPLEPEDIA",
+        "verification_status": "Reviewed",
+        "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/kimura/",
+        "source_title": "Grapplepedia: The BJJ & Grappling Technique Encyclopedia"
+      }
+    },
+    {
+      "ae": "4:855e4565-2f7d-41a0-885b-666634441c31:164",
+      "be": "4:855e4565-2f7d-41a0-885b-666634441c31:2",
+      "aid": "TECH-ARMBAR-CLOSED-GUARD",
+      "bid": "ALIAS-CROSS-ARMBAR",
+      "kind": "ALIASED_AS",
+      "props": {
+        "evidence": "Alternative name",
+        "confidence": 0.8,
+        "claim_id": "102097106877ac6c40a81a28",
+        "created_at": "2026-12-26T03:33:37.448Z",
+        "source_locator": "Also known as",
+        "extraction_method": "manual_public_page",
+        "source_ref": "SRC-GRAPPLEPEDIA",
+        "reviewer": "manual source review",
+        "verification_status": "Reviewed",
+        "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/armbar-from-closed-guard/",
+        "source_title": "Grapplepedia",
+        "updated_at": "2026-12-26T05:08:23.374Z",
+        "inferred": false,
+        "context": "both"
+      }
+    },
+    {
+      "ae": "4:855e4565-2f7d-41a0-885b-666634441c31:293",
+      "be": "4:855e4565-2f7d-41a0-885b-666634441c31:9",
+      "aid": "TECH-GP-ARMBAR-FROM-CLOSED-GUARD",
+      "bid": "POS-CLOSED-GUARD",
+      "kind": "AVAILABLE_FROM",
+      "props": {
+        "updated_at": "2026-12-26T05:08:23.404Z",
+        "evidence": "Armbar from closed guard start state",
+        "claim_id": "5ac92b050f5806851aaf14e1",
+        "inferred": false,
+        "context": "both",
+        "created_at": "2026-12-26T05:08:02.316Z",
+        "source_locator": "Armbar from closed guard start state",
+        "extraction_method": "cross_connection_build",
+        "source_ref": "SRC-GRAPPLEPEDIA",
+        "verification_status": "Reviewed",
+        "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/armbar-from-closed-guard/",
+        "source_title": "Grapplepedia: The BJJ & Grappling Technique Encyclopedia"
+      }
+    },
+    {
+      "ae": "4:855e4565-2f7d-41a0-885b-666634441c31:293",
+      "be": "4:855e4565-2f7d-41a0-885b-666634441c31:9",
+      "aid": "TECH-GP-ARMBAR-FROM-CLOSED-GUARD",
+      "bid": "POS-CLOSED-GUARD",
+      "kind": "AVAILABLE_FROM",
+      "props": {
+        "updated_at": "2026-12-26T05:08:23.404Z",
+        "evidence": "armbar-from-closed-guard start state",
+        "claim_id": "06b6afcb5c0c72109106a561",
+        "inferred": false,
+        "context": "both",
+        "created_at": "2026-12-26T05:08:02.316Z",
+        "source_locator": "armbar-from-closed-guard start state",
+        "extraction_method": "cross_connection_build",
+        "source_ref": "SRC-GRAPPLEPEDIA",
+        "verification_status": "Reviewed",
+        "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/armbar-from-closed-guard/",
+        "source_title": "Grapplepedia: The BJJ & Grappling Technique Encyclopedia"
+      }
+    },
+    {
+      "ae": "4:855e4565-2f7d-41a0-885b-666634441c31:293",
+      "be": "4:855e4565-2f7d-41a0-885b-666634441c31:40",
+      "aid": "TECH-GP-ARMBAR-FROM-CLOSED-GUARD",
+      "bid": "SRC-GRAPPLEPEDIA",
+      "kind": "DOCUMENTED_BY",
+      "props": {
+        "updated_at": "2026-12-26T05:08:23.479Z",
+        "evidence": "Armbar from closed guard entry",
+        "claim_id": "67f269191d8c37cb423d537c",
+        "inferred": false,
+        "context": "both",
+        "created_at": "2026-12-26T05:08:03.207Z",
+        "source_locator": "Armbar from closed guard entry",
+        "extraction_method": "cross_connection_build",
+        "source_ref": "SRC-GRAPPLEPEDIA",
+        "verification_status": "Reviewed",
+        "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/armbar-from-closed-guard/",
+        "source_title": "Grapplepedia: The BJJ & Grappling Technique Encyclopedia"
+      }
+    },
+    {
+      "ae": "4:855e4565-2f7d-41a0-885b-666634441c31:293",
+      "be": "4:855e4565-2f7d-41a0-885b-666634441c31:7",
+      "aid": "TECH-GP-ARMBAR-FROM-CLOSED-GUARD",
+      "bid": "OUTCOME-SUBMISSION",
+      "kind": "RESULTS_IN",
+      "props": {
+        "updated_at": "2026-12-26T05:08:23.618Z",
+        "evidence": "Armbar from closed guard possible finish",
+        "claim_id": "0c20b13ee05a21f51820d1b4",
+        "inferred": false,
+        "context": "both",
+        "created_at": "2026-12-26T05:08:03.538Z",
+        "source_locator": "Armbar from closed guard possible finish",
+        "extraction_method": "cross_connection_build",
+        "source_ref": "SRC-GRAPPLEPEDIA",
+        "verification_status": "Reviewed",
+        "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/armbar-from-closed-guard/",
+        "source_title": "Grapplepedia: The BJJ & Grappling Technique Encyclopedia"
+      }
+    },
+    {
+      "ae": "4:855e4565-2f7d-41a0-885b-666634441c31:293",
+      "be": "4:855e4565-2f7d-41a0-885b-666634441c31:155",
+      "aid": "TECH-GP-ARMBAR-FROM-CLOSED-GUARD",
+      "bid": "TECH-JUDO-092",
+      "kind": "SHARES_TECHNIQUE_FAMILY",
+      "props": {
+        "updated_at": "2026-12-26T05:08:23.645Z",
+        "evidence": "Juji-gatame family",
+        "claim_id": "631c9b5bb17e316897042084",
+        "inferred": true,
+        "context": "both",
+        "created_at": "2026-12-26T05:08:03.734Z",
+        "source_locator": "Juji-gatame family",
+        "extraction_method": "cross_connection_build",
+        "source_ref": "SRC-GRAPPLEPEDIA",
+        "verification_status": "inferred",
+        "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/armbar-from-closed-guard/",
+        "source_title": "Grapplepedia: The BJJ & Grappling Technique Encyclopedia"
+      }
+    },
+    {
+      "ae": "4:855e4565-2f7d-41a0-885b-666634441c31:294",
+      "be": "4:855e4565-2f7d-41a0-885b-666634441c31:9",
+      "aid": "TECH-GP-KIMURA-CLOSED-GUARD",
+      "bid": "POS-CLOSED-GUARD",
+      "kind": "AVAILABLE_FROM",
+      "props": {
+        "updated_at": "2026-12-26T05:08:23.404Z",
+        "evidence": "Kimura from closed guard start state",
+        "claim_id": "5fa2ef54becb7e90a317463f",
+        "inferred": false,
+        "context": "both",
+        "created_at": "2026-12-26T05:08:02.316Z",
+        "source_locator": "Kimura from closed guard start state",
+        "extraction_method": "cross_connection_build",
+        "source_ref": "SRC-GRAPPLEPEDIA",
+        "verification_status": "Reviewed",
+        "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/kimura/",
+        "source_title": "Grapplepedia: The BJJ & Grappling Technique Encyclopedia"
+      }
+    },
+    {
+      "ae": "4:855e4565-2f7d-41a0-885b-666634441c31:294",
+      "be": "4:855e4565-2f7d-41a0-885b-666634441c31:9",
+      "aid": "TECH-GP-KIMURA-CLOSED-GUARD",
+      "bid": "POS-CLOSED-GUARD",
+      "kind": "AVAILABLE_FROM",
+      "props": {
+        "updated_at": "2026-12-26T05:08:23.404Z",
+        "evidence": "kimura start state",
+        "claim_id": "59c276948b2963b42fb66b8b",
+        "inferred": false,
+        "context": "both",
+        "created_at": "2026-12-26T05:08:02.316Z",
+        "source_locator": "kimura start state",
+        "extraction_method": "cross_connection_build",
+        "source_ref": "SRC-GRAPPLEPEDIA",
+        "verification_status": "Reviewed",
+        "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/kimura/",
+        "source_title": "Grapplepedia: The BJJ & Grappling Technique Encyclopedia"
+      }
+    },
+    {
+      "ae": "4:855e4565-2f7d-41a0-885b-666634441c31:294",
+      "be": "4:855e4565-2f7d-41a0-885b-666634441c31:40",
+      "aid": "TECH-GP-KIMURA-CLOSED-GUARD",
+      "bid": "SRC-GRAPPLEPEDIA",
+      "kind": "DOCUMENTED_BY",
+      "props": {
+        "updated_at": "2026-12-26T05:08:23.479Z",
+        "evidence": "Kimura from closed guard entry",
+        "claim_id": "270f3a241250f4b5743201d4",
+        "inferred": false,
+        "context": "both",
+        "created_at": "2026-12-26T05:08:03.207Z",
+        "source_locator": "Kimura from closed guard entry",
+        "extraction_method": "cross_connection_build",
+        "source_ref": "SRC-GRAPPLEPEDIA",
+        "verification_status": "Reviewed",
+        "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/kimura/",
+        "source_title": "Grapplepedia: The BJJ & Grappling Technique Encyclopedia"
+      }
+    },
+    {
+      "ae": "4:855e4565-2f7d-41a0-885b-666634441c31:294",
+      "be": "4:855e4565-2f7d-41a0-885b-666634441c31:7",
+      "aid": "TECH-GP-KIMURA-CLOSED-GUARD",
+      "bid": "OUTCOME-SUBMISSION",
+      "kind": "RESULTS_IN",
+      "props": {
+        "updated_at": "2026-12-26T05:08:23.618Z",
+        "evidence": "Kimura from closed guard possible finish",
+        "claim_id": "c837f691444bb8008f61a0b9",
+        "inferred": false,
+        "context": "both",
+        "created_at": "2026-12-26T05:08:03.538Z",
+        "source_locator": "Kimura from closed guard possible finish",
+        "extraction_method": "cross_connection_build",
+        "source_ref": "SRC-GRAPPLEPEDIA",
+        "verification_status": "Reviewed",
+        "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/kimura/",
+        "source_title": "Grapplepedia: The BJJ & Grappling Technique Encyclopedia"
+      }
+    },
+    {
+      "ae": "4:855e4565-2f7d-41a0-885b-666634441c31:294",
+      "be": "4:855e4565-2f7d-41a0-885b-666634441c31:154",
+      "aid": "TECH-GP-KIMURA-CLOSED-GUARD",
+      "bid": "TECH-JUDO-091",
+      "kind": "SHARES_TECHNIQUE_FAMILY",
+      "props": {
+        "updated_at": "2026-12-26T05:08:23.645Z",
+        "evidence": "Ude-garami variation",
+        "claim_id": "a2090e7a02535625fc58c6e0",
+        "inferred": true,
+        "context": "both",
+        "created_at": "2026-12-26T05:08:03.734Z",
+        "source_locator": "Ude-garami variation",
+        "extraction_method": "cross_connection_build",
+        "source_ref": "SRC-GRAPPLEPEDIA",
+        "verification_status": "inferred",
+        "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/kimura/",
+        "source_title": "Grapplepedia: The BJJ & Grappling Technique Encyclopedia"
+      }
+    },
+    {
+      "ae": "4:855e4565-2f7d-41a0-885b-666634441c31:300",
+      "be": "4:855e4565-2f7d-41a0-885b-666634441c31:9",
+      "aid": "TECH-GP-HIP-BUMP-SWEEP",
+      "bid": "POS-CLOSED-GUARD",
+      "kind": "AVAILABLE_FROM",
+      "props": {
+        "updated_at": "2026-12-26T05:08:23.404Z",
+        "evidence": "Hip bump sweep start state",
+        "claim_id": "f45befbf70a2dbb8f991c52a",
+        "inferred": false,
+        "context": "both",
+        "created_at": "2026-12-26T05:08:02.316Z",
+        "source_locator": "Hip bump sweep start state",
+        "extraction_method": "cross_connection_build",
+        "source_ref": "SRC-GRAPPLEPEDIA",
+        "verification_status": "Reviewed",
+        "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/hip-bump-sweep/",
+        "source_title": "Grapplepedia: The BJJ & Grappling Technique Encyclopedia"
+      }
+    },
+    {
+      "ae": "4:855e4565-2f7d-41a0-885b-666634441c31:300",
+      "be": "4:855e4565-2f7d-41a0-885b-666634441c31:9",
+      "aid": "TECH-GP-HIP-BUMP-SWEEP",
+      "bid": "POS-CLOSED-GUARD",
+      "kind": "AVAILABLE_FROM",
+      "props": {
+        "updated_at": "2026-12-26T05:08:23.404Z",
+        "evidence": "hip-bump-sweep listed start",
+        "claim_id": "08d86060b3b3c5c5591bf86a",
+        "inferred": false,
+        "context": "both",
+        "created_at": "2026-12-26T05:08:02.316Z",
+        "source_locator": "hip-bump-sweep listed start",
+        "extraction_method": "cross_connection_build",
+        "source_ref": "SRC-GRAPPLEPEDIA",
+        "verification_status": "Reviewed",
+        "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/hip-bump-sweep/",
+        "source_title": "Grapplepedia: The BJJ & Grappling Technique Encyclopedia"
+      }
+    },
+    {
+      "ae": "4:855e4565-2f7d-41a0-885b-666634441c31:300",
+      "be": "4:855e4565-2f7d-41a0-885b-666634441c31:40",
+      "aid": "TECH-GP-HIP-BUMP-SWEEP",
+      "bid": "SRC-GRAPPLEPEDIA",
+      "kind": "DOCUMENTED_BY",
+      "props": {
+        "updated_at": "2026-12-26T05:08:23.479Z",
+        "evidence": "Hip bump sweep entry",
+        "claim_id": "29d5539f1aea84d2ccafb080",
+        "inferred": false,
+        "context": "both",
+        "created_at": "2026-12-26T05:08:03.207Z",
+        "source_locator": "Hip bump sweep entry",
+        "extraction_method": "cross_connection_build",
+        "source_ref": "SRC-GRAPPLEPEDIA",
+        "verification_status": "Reviewed",
+        "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/hip-bump-sweep/",
+        "source_title": "Grapplepedia: The BJJ & Grappling Technique Encyclopedia"
+      }
+    },
+    {
+      "ae": "4:855e4565-2f7d-41a0-885b-666634441c31:300",
+      "be": "4:855e4565-2f7d-41a0-885b-666634441c31:25",
+      "aid": "TECH-GP-HIP-BUMP-SWEEP",
+      "bid": "POS-MOUNT",
+      "kind": "RESULTS_IN",
+      "props": {
+        "updated_at": "2026-12-26T05:08:23.618Z",
+        "evidence": "hip-bump-sweep listed possible landing",
+        "claim_id": "ab59dde7b9aaa4121a372dae",
+        "inferred": false,
+        "context": "both",
+        "created_at": "2026-12-26T05:08:03.538Z",
+        "source_locator": "hip-bump-sweep listed possible landing",
+        "extraction_method": "cross_connection_build",
+        "source_ref": "SRC-GRAPPLEPEDIA",
+        "verification_status": "Reviewed",
+        "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/hip-bump-sweep/",
+        "source_title": "Grapplepedia: The BJJ & Grappling Technique Encyclopedia"
+      }
+    }
+  ],
+  "mapping": {
+    "TECH-GP-ARMBAR-FROM-CLOSED-GUARD": "TECH-ARMBAR-CLOSED-GUARD",
+    "TECH-GP-KIMURA-CLOSED-GUARD": "TECH-KIMURA-CLOSED-GUARD",
+    "TECH-GP-HIP-BUMP-SWEEP": "TECH-HIP-BUMP-SWEEP",
+    "ALIAS-FULL-GUARD": "POS-CLOSED-GUARD",
+    "ALIAS-GUARDA-FECHADA": "POS-CLOSED-GUARD",
+    "ALIAS-CROSS-ARMBAR": "TECH-ARMBAR-CLOSED-GUARD"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "labels": [
+    "Position",
+    "Technique",
+    "TechniqueCategory",
+    "Concept",
+    "Grip",
+    "Control",
+    "BodyMechanic",
+    "OpponentReaction",
+    "Ruleset",
+    "Source",
+    "Alias",
+    "Person",
+    "Resource",
+    "Athlete",
+    "TrainingSession",
+    "TechniqueAttempt",
+    "SkillAssessment"
+  ],
+  "relationship_types": [
+    "SUBPOSITION_OF",
+    "VARIANT_OF",
+    "AVAILABLE_FROM",
+    "RESULTS_IN",
+    "CLASSIFIED_AS",
+    "VARIATION_OF",
+    "SET_UPS",
+    "CHAINS_TO",
+    "COUNTERS",
+    "DEFENDED_BY",
+    "REQUIRES",
+    "USES_GRIP",
+    "USES_CONTROL",
+    "APPLIES_MECHANIC",
+    "SUPPORTED_IN",
+    "PERMITTED_UNDER",
+    "ALIASED_AS",
+    "DOCUMENTED_BY",
+    "ASSOCIATED_WITH_POSITION",
+    "RESPONDS_TO",
+    "TRANSITIONS_TO"
+  ],
+  "node_color_map": {
+    "Position": "#2563EB",
+    "Technique": "#16A34A",
+    "OpponentReaction": "#D97706",
+    "Defense": "#DC2626",
+    "Transition": "#7C3AED",
+    "Concept": "#64748B",
+    "Outcome": "#0D9488"
+  },
+  "principles": [
+    "Positions and techniques are independent entities.",
+    "A technique may be available from multiple positions.",
+    "Use VARIATION_OF only for mechanically meaningful variants; use Alias for alternate names of the same mechanics.",
+    "Do not infer ruleset legality from technique name.",
+    "Store provenance on every source-derived claim.",
+    "Judo/wrestling techniques are tagged by origin and should not automatically be treated as standard BJJ techniques.",
+    "The initial seed is partial and must not be described as a complete BJJ catalogue."
+  ]
+}

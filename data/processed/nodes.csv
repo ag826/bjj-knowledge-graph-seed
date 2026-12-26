@@ -1,0 +1,166 @@
+id,label,name,category,description,applicability,source_id,verification_status,url,access_notes,instructors,source_position,player_role,martial_art,taxonomy_group
+SRC-GRAPPLEPEDIA,Source,Grapplepedia: The BJJ & Grappling Technique Encyclopedia,public_web_reference,"BJJ positions, techniques, aliases, start/end states, counters",both,SRC-GRAPPLEPEDIA,source_registered,https://jiujitsuauthority.com/grapplepedia/,Public interactive encyclopedia; use for entity discovery and relationship cross-reference. Record exact page-level locators during subsequent ingestion.,,,,,
+SRC-WBC,Source,White Belt Club Technique Library,public_web_reference,"Technique names, categories, instructor credits, Gi/No-Gi tags, positional context",both,SRC-WBC,source_registered,https://www.whitebeltclub.com/technique-library,Public library currently reports 85 techniques across seven categories. Only entries visible in the retrieved public page are seeded here; additional pages require further extraction.,,,,,
+SRC-BJJFLOW,Source,BJJFlowCharts,public_web_reference,"Decision-tree modeling, opponent responses, instructional system maps",both,SRC-BJJFLOW,source_registered,https://www.bjjflowcharts.com/,Public product descriptions explain the opponent-action/next-action flowchart model. Paid charts are not copied into this dataset.,,,,,
+SRC-KODOKAN,Source,Kodokan: Names of Judo Techniques,official_public_reference,Kodokan nage-waza and katame-waza technique taxonomy,both,SRC-KODOKAN,source_registered,https://www.kodokan.org/en/techniques/names-of-judo-techniques/,"Official public taxonomy. Judo techniques are included as cross-training candidates, not automatically asserted to be standard BJJ techniques.",,,,,
+SRC-IBJJF-RULES,Source,IBJJF Rule Book and Rules Updates,official_rules_reference,Ruleset-specific legality and competition constraints,both,SRC-IBJJF-RULES,source_registered,https://ibjjf.com/books-videos/,Rules should be versioned and imported from the applicable rulebook; no blanket legality assertions are made in this seed.,,,,,
+SRC-IJF-JUDO,Source,International Judo Federation: Judo Techniques,official_public_reference,Judo technique names and demonstrations,both,SRC-IJF-JUDO,source_registered,https://judo.ijf.org/,Supplementary official judo technique reference.,,,,,
+CAT-SUBMISSION,TechniqueCategory,Submission,,,both,SRC-WBC,taxonomy_seed,,,,,,,
+CAT-SWEEP,TechniqueCategory,Sweep,,,both,SRC-WBC,taxonomy_seed,,,,,,,
+CAT-TAKEDOWN,TechniqueCategory,Takedown,,,both,SRC-WBC,taxonomy_seed,,,,,,,
+CAT-CONTROL,TechniqueCategory,Control,,,both,SRC-WBC,taxonomy_seed,,,,,,,
+CAT-PASSING,TechniqueCategory,Passing,,,both,SRC-WBC,taxonomy_seed,,,,,,,
+CAT-GUARD,TechniqueCategory,Guard,,,both,SRC-WBC,taxonomy_seed,,,,,,,
+CAT-ESCAPE,TechniqueCategory,Escape,,,both,SRC-WBC,taxonomy_seed,,,,,,,
+CAT-THROW,TechniqueCategory,Throw,,,both,SRC-KODOKAN,taxonomy_seed,,,,,,,
+CAT-PIN,TechniqueCategory,Pin,,,both,SRC-KODOKAN,taxonomy_seed,,,,,,,
+CAT-CHOKE,TechniqueCategory,Choke,,,both,SRC-KODOKAN,taxonomy_seed,,,,,,,
+CAT-JOINT-LOCK,TechniqueCategory,Joint lock,,,both,SRC-KODOKAN,taxonomy_seed,,,,,,,
+CAT-COUNTER,TechniqueCategory,Counter,,,both,SRC-KODOKAN,taxonomy_seed,,,,,,,
+CAT-TRANSITION,TechniqueCategory,Transition,,,both,SRC-KODOKAN,taxonomy_seed,,,,,,,
+CAT-DEFENSE,TechniqueCategory,Defense,,,both,SRC-KODOKAN,taxonomy_seed,,,,,,,
+CAT-REACTION,TechniqueCategory,Opponent reaction,,,both,SRC-KODOKAN,taxonomy_seed,,,,,,,
+POS-STANDING,Position,Standing,position,,both,,taxonomy_seed,,,,,,,
+POS-CLOSED-GUARD,Position,Closed guard,position,,both,SRC-WBC,taxonomy_seed,,,,,,,
+POS-OPEN-GUARD,Position,Open guard,position,,both,,taxonomy_seed,,,,,,,
+POS-HALF-GUARD,Position,Half guard,position,,both,SRC-WBC,taxonomy_seed,,,,,,,
+POS-KNEE-SHIELD,Position,Knee shield half guard,position,,both,,taxonomy_seed,,,,,,,
+POS-BUTTERFLY-GUARD,Position,Butterfly guard,position,,both,,taxonomy_seed,,,,,,,
+POS-DE-LA-RIVA,Position,De la Riva guard,position,,both,,taxonomy_seed,,,,,,,
+POS-REVERSE-DE-LA-RIVA,Position,Reverse De la Riva guard,position,,both,,taxonomy_seed,,,,,,,
+POS-X-GUARD,Position,X-guard,position,,both,,taxonomy_seed,,,,,,,
+POS-SINGLE-LEG-X,Position,Single-leg X-guard,position,,both,,taxonomy_seed,,,,,,,
+POS-SEATED-GUARD,Position,Seated guard,position,,both,,taxonomy_seed,,,,,,,
+POS-SPIDER-GUARD,Position,Spider guard,position,,both,,taxonomy_seed,,,,,,,
+POS-LASSO-GUARD,Position,Lasso guard,position,,both,,taxonomy_seed,,,,,,,
+POS-OPEN-GUARD-TOP,Position,Open guard top,position,,both,SRC-WBC,taxonomy_seed,,,,,,,
+POS-CLOSED-GUARD-TOP,Position,Closed guard top,position,,both,,taxonomy_seed,,,,,,,
+POS-HALF-GUARD-TOP,Position,Half guard top,position,,both,,taxonomy_seed,,,,,,,
+POS-SIDE-CONTROL,Position,Side control,position,,both,SRC-WBC,taxonomy_seed,,,,,,,
+POS-MOUNT,Position,Mount,position,,both,SRC-WBC,taxonomy_seed,,,,,,,
+POS-S-MOUNT,Position,S-mount,position,,both,,taxonomy_seed,,,,,,,
+POS-BACK-CONTROL,Position,Back control,position,,both,,taxonomy_seed,,,,,,,
+POS-BACK-TAKEN,Position,Back taken,position,,both,SRC-WBC,taxonomy_seed,,,,,,,
+POS-TURTLE,Position,Turtle,position,,both,,taxonomy_seed,,,,,,,
+POS-KNEE-ON-BELLY,Position,Knee on belly,position,,both,,taxonomy_seed,,,,,,,
+POS-NORTH-SOUTH,Position,North-south,position,,both,,taxonomy_seed,,,,,,,
+POS-LEG-ENTANGLEMENT,Position,Leg entanglement,position,,both,,taxonomy_seed,,,,,,,
+POS-50-50,Position,50/50,position,,both,,taxonomy_seed,,,,,,,
+POS-ASHI-GARAMI,Position,Ashi garami,position,,both,,taxonomy_seed,,,,,,,
+POS-SCRAMBLE,Position,Scramble,position,,both,,taxonomy_seed,,,,,,,
+TECH-WBC-001,Technique,Kimura from side control,Submission,,both,SRC-WBC,source_listed,,,John Danaher; Bernardo Faria,Side control,top,,
+TECH-WBC-002,Technique,Kimura sweep from closed guard,Sweep,,both,SRC-WBC,source_listed,,,Nick Albin,Closed guard,bottom,,
+TECH-WBC-003,Technique,Passing the knee shield,Passing,,both,SRC-WBC,source_listed,,,Lachlan Giles,Half guard,top,,
+TECH-WBC-004,Technique,Escape collar choke from mount,Escape,,gi,SRC-WBC,source_listed,,,Todd Margolis; Bernardo Faria,Mount,bottom,,
+TECH-WBC-005,Technique,Mount escape to half-guard back take,Escape,,both,SRC-WBC,source_listed,,,Eric Burdo,Mount,bottom,,
+TECH-WBC-006,Technique,Basic mount escape to closed guard,Escape,,both,SRC-WBC,source_listed,,,John Danaher; Bernardo Faria,Mount,bottom,,
+TECH-WBC-007,Technique,X pass basics,Passing,,both,SRC-WBC,source_listed,,,Aaron Benzrihem,Open guard,top,,
+TECH-WBC-008,Technique,Holding side control,Control,,both,SRC-WBC,source_listed,,,Nick Albin,Side control,top,,
+TECH-WBC-009,Technique,Armbar from Mount,Submission,,both,SRC-WBC,source_listed,,,John Danaher; Bernardo Faria,Mount,top,,
+TECH-WBC-010,Technique,Reverse armbar from closed guard,Submission,,both,SRC-WBC,source_listed,,,Miguel Torres,Closed guard,bottom,,
+TECH-WBC-011,Technique,Triangle from closed guard,Submission,,both,SRC-WBC,source_listed,,,Gordon Ryan,Closed guard,bottom,,
+TECH-WBC-012,Technique,Controlling mount,Control,,both,SRC-WBC,source_listed,,,Gordon Ryan; Bernardo Faria,Mount,top,,
+TECH-WBC-013,Technique,Americana from mount,Submission,,both,SRC-WBC,source_listed,,,Henry Akins; Bernardo Faria,Mount,top,,
+TECH-WBC-014,Technique,John Wayne sweep,Sweep,,both,SRC-WBC,source_listed,,,Shintaro Higashi; Brian Glick,Half guard,bottom,,
+TECH-WBC-015,Technique,Escape the back,Escape,,both,SRC-WBC,source_listed,,,Henry Akins; Bernardo Faria,Back taken,bottom,,
+TECH-JUDO-001,Technique,Seoi-nage,Te-waza,,gi,SRC-KODOKAN,source_listed,,,,,,Judo,Te-waza
+TECH-JUDO-002,Technique,Ippon-seoi-nage,Te-waza,,gi,SRC-KODOKAN,source_listed,,,,,,Judo,Te-waza
+TECH-JUDO-003,Technique,Seoi-otoshi,Te-waza,,gi,SRC-KODOKAN,source_listed,,,,,,Judo,Te-waza
+TECH-JUDO-004,Technique,Tai-otoshi,Te-waza,,gi,SRC-KODOKAN,source_listed,,,,,,Judo,Te-waza
+TECH-JUDO-005,Technique,Kata-guruma,Te-waza,,gi,SRC-KODOKAN,source_listed,,,,,,Judo,Te-waza
+TECH-JUDO-006,Technique,Sukui-nage,Te-waza,,gi,SRC-KODOKAN,source_listed,,,,,,Judo,Te-waza
+TECH-JUDO-007,Technique,Obi-otoshi,Te-waza,,gi,SRC-KODOKAN,source_listed,,,,,,Judo,Te-waza
+TECH-JUDO-008,Technique,Uki-otoshi,Te-waza,,gi,SRC-KODOKAN,source_listed,,,,,,Judo,Te-waza
+TECH-JUDO-009,Technique,Sumi-otoshi,Te-waza,,gi,SRC-KODOKAN,source_listed,,,,,,Judo,Te-waza
+TECH-JUDO-010,Technique,Yama-arashi,Te-waza,,gi,SRC-KODOKAN,source_listed,,,,,,Judo,Te-waza
+TECH-JUDO-011,Technique,Obi-tori-gaeshi,Te-waza,,gi,SRC-KODOKAN,source_listed,,,,,,Judo,Te-waza
+TECH-JUDO-012,Technique,Morote-gari,Te-waza,,gi,SRC-KODOKAN,source_listed,,,,,,Judo,Te-waza
+TECH-JUDO-013,Technique,Kuchiki-taoshi,Te-waza,,gi,SRC-KODOKAN,source_listed,,,,,,Judo,Te-waza
+TECH-JUDO-014,Technique,Kibisu-gaeshi,Te-waza,,gi,SRC-KODOKAN,source_listed,,,,,,Judo,Te-waza
+TECH-JUDO-015,Technique,Uchi-mata-sukashi,Te-waza,,gi,SRC-KODOKAN,source_listed,,,,,,Judo,Te-waza
+TECH-JUDO-016,Technique,Ko-uchi-gaeshi,Te-waza,,gi,SRC-KODOKAN,source_listed,,,,,,Judo,Te-waza
+TECH-JUDO-017,Technique,Uki-goshi,Koshi-waza,,gi,SRC-KODOKAN,source_listed,,,,,,Judo,Koshi-waza
+TECH-JUDO-018,Technique,O-goshi,Koshi-waza,,gi,SRC-KODOKAN,source_listed,,,,,,Judo,Koshi-waza
+TECH-JUDO-019,Technique,Koshi-guruma,Koshi-waza,,gi,SRC-KODOKAN,source_listed,,,,,,Judo,Koshi-waza
+TECH-JUDO-020,Technique,Tsurikomi-goshi,Koshi-waza,,gi,SRC-KODOKAN,source_listed,,,,,,Judo,Koshi-waza
+TECH-JUDO-021,Technique,Sode-tsurikomi-goshi,Koshi-waza,,gi,SRC-KODOKAN,source_listed,,,,,,Judo,Koshi-waza
+TECH-JUDO-022,Technique,Harai-goshi,Koshi-waza,,gi,SRC-KODOKAN,source_listed,,,,,,Judo,Koshi-waza
+TECH-JUDO-023,Technique,Tsuri-goshi,Koshi-waza,,gi,SRC-KODOKAN,source_listed,,,,,,Judo,Koshi-waza
+TECH-JUDO-024,Technique,Hane-goshi,Koshi-waza,,gi,SRC-KODOKAN,source_listed,,,,,,Judo,Koshi-waza
+TECH-JUDO-025,Technique,Utsuri-goshi,Koshi-waza,,gi,SRC-KODOKAN,source_listed,,,,,,Judo,Koshi-waza
+TECH-JUDO-026,Technique,Ushiro-goshi,Koshi-waza,,gi,SRC-KODOKAN,source_listed,,,,,,Judo,Koshi-waza
+TECH-JUDO-027,Technique,De-ashi-harai,Ashi-waza,,gi,SRC-KODOKAN,source_listed,,,,,,Judo,Ashi-waza
+TECH-JUDO-028,Technique,Hiza-guruma,Ashi-waza,,gi,SRC-KODOKAN,source_listed,,,,,,Judo,Ashi-waza
+TECH-JUDO-029,Technique,Sasae-tsurikomi-ashi,Ashi-waza,,gi,SRC-KODOKAN,source_listed,,,,,,Judo,Ashi-waza
+TECH-JUDO-030,Technique,O-soto-gari,Ashi-waza,,gi,SRC-KODOKAN,source_listed,,,,,,Judo,Ashi-waza
+TECH-JUDO-031,Technique,O-uchi-gari,Ashi-waza,,gi,SRC-KODOKAN,source_listed,,,,,,Judo,Ashi-waza
+TECH-JUDO-032,Technique,Ko-soto-gari,Ashi-waza,,gi,SRC-KODOKAN,source_listed,,,,,,Judo,Ashi-waza
+TECH-JUDO-033,Technique,Ko-uchi-gari,Ashi-waza,,gi,SRC-KODOKAN,source_listed,,,,,,Judo,Ashi-waza
+TECH-JUDO-034,Technique,Okuri-ashi-harai,Ashi-waza,,gi,SRC-KODOKAN,source_listed,,,,,,Judo,Ashi-waza
+TECH-JUDO-035,Technique,Uchi-mata,Ashi-waza,,gi,SRC-KODOKAN,source_listed,,,,,,Judo,Ashi-waza
+TECH-JUDO-036,Technique,Ko-soto-gake,Ashi-waza,,gi,SRC-KODOKAN,source_listed,,,,,,Judo,Ashi-waza
+TECH-JUDO-037,Technique,Ashi-guruma,Ashi-waza,,gi,SRC-KODOKAN,source_listed,,,,,,Judo,Ashi-waza
+TECH-JUDO-038,Technique,Harai-tsurikomi-ashi,Ashi-waza,,gi,SRC-KODOKAN,source_listed,,,,,,Judo,Ashi-waza
+TECH-JUDO-039,Technique,O-guruma,Ashi-waza,,gi,SRC-KODOKAN,source_listed,,,,,,Judo,Ashi-waza
+TECH-JUDO-040,Technique,O-soto-guruma,Ashi-waza,,gi,SRC-KODOKAN,source_listed,,,,,,Judo,Ashi-waza
+TECH-JUDO-041,Technique,O-soto-otoshi,Ashi-waza,,gi,SRC-KODOKAN,source_listed,,,,,,Judo,Ashi-waza
+TECH-JUDO-042,Technique,Tsubame-gaeshi,Ashi-waza,,gi,SRC-KODOKAN,source_listed,,,,,,Judo,Ashi-waza
+TECH-JUDO-043,Technique,O-soto-gaeshi,Ashi-waza,,gi,SRC-KODOKAN,source_listed,,,,,,Judo,Ashi-waza
+TECH-JUDO-044,Technique,O-uchi-gaeshi,Ashi-waza,,gi,SRC-KODOKAN,source_listed,,,,,,Judo,Ashi-waza
+TECH-JUDO-045,Technique,Hane-goshi-gaeshi,Ashi-waza,,gi,SRC-KODOKAN,source_listed,,,,,,Judo,Ashi-waza
+TECH-JUDO-046,Technique,Harai-goshi-gaeshi,Ashi-waza,,gi,SRC-KODOKAN,source_listed,,,,,,Judo,Ashi-waza
+TECH-JUDO-047,Technique,Uchi-mata-gaeshi,Ashi-waza,,gi,SRC-KODOKAN,source_listed,,,,,,Judo,Ashi-waza
+TECH-JUDO-048,Technique,Tomoe-nage,Ma-sutemi-waza,,gi,SRC-KODOKAN,source_listed,,,,,,Judo,Ma-sutemi-waza
+TECH-JUDO-049,Technique,Sumi-gaeshi,Ma-sutemi-waza,,gi,SRC-KODOKAN,source_listed,,,,,,Judo,Ma-sutemi-waza
+TECH-JUDO-050,Technique,Hikikomi-gaeshi,Ma-sutemi-waza,,gi,SRC-KODOKAN,source_listed,,,,,,Judo,Ma-sutemi-waza
+TECH-JUDO-051,Technique,Tawara-gaeshi,Ma-sutemi-waza,,gi,SRC-KODOKAN,source_listed,,,,,,Judo,Ma-sutemi-waza
+TECH-JUDO-052,Technique,Ura-nage,Ma-sutemi-waza,,gi,SRC-KODOKAN,source_listed,,,,,,Judo,Ma-sutemi-waza
+TECH-JUDO-053,Technique,Yoko-otoshi,Yoko-sutemi-waza,,gi,SRC-KODOKAN,source_listed,,,,,,Judo,Yoko-sutemi-waza
+TECH-JUDO-054,Technique,Tani-otoshi,Yoko-sutemi-waza,,gi,SRC-KODOKAN,source_listed,,,,,,Judo,Yoko-sutemi-waza
+TECH-JUDO-055,Technique,Hane-makikomi,Yoko-sutemi-waza,,gi,SRC-KODOKAN,source_listed,,,,,,Judo,Yoko-sutemi-waza
+TECH-JUDO-056,Technique,Soto-makikomi,Yoko-sutemi-waza,,gi,SRC-KODOKAN,source_listed,,,,,,Judo,Yoko-sutemi-waza
+TECH-JUDO-057,Technique,Uchi-makikomi,Yoko-sutemi-waza,,gi,SRC-KODOKAN,source_listed,,,,,,Judo,Yoko-sutemi-waza
+TECH-JUDO-058,Technique,Uki-waza,Yoko-sutemi-waza,,gi,SRC-KODOKAN,source_listed,,,,,,Judo,Yoko-sutemi-waza
+TECH-JUDO-059,Technique,Yoko-wakare,Yoko-sutemi-waza,,gi,SRC-KODOKAN,source_listed,,,,,,Judo,Yoko-sutemi-waza
+TECH-JUDO-060,Technique,Yoko-guruma,Yoko-sutemi-waza,,gi,SRC-KODOKAN,source_listed,,,,,,Judo,Yoko-sutemi-waza
+TECH-JUDO-061,Technique,Yoko-gake,Yoko-sutemi-waza,,gi,SRC-KODOKAN,source_listed,,,,,,Judo,Yoko-sutemi-waza
+TECH-JUDO-062,Technique,Daki-wakare,Yoko-sutemi-waza,,gi,SRC-KODOKAN,source_listed,,,,,,Judo,Yoko-sutemi-waza
+TECH-JUDO-063,Technique,O-soto-makikomi,Yoko-sutemi-waza,,gi,SRC-KODOKAN,source_listed,,,,,,Judo,Yoko-sutemi-waza
+TECH-JUDO-064,Technique,Uchi-mata-makikomi,Yoko-sutemi-waza,,gi,SRC-KODOKAN,source_listed,,,,,,Judo,Yoko-sutemi-waza
+TECH-JUDO-065,Technique,Harai-makikomi,Yoko-sutemi-waza,,gi,SRC-KODOKAN,source_listed,,,,,,Judo,Yoko-sutemi-waza
+TECH-JUDO-066,Technique,Ko-uchi-makikomi,Yoko-sutemi-waza,,gi,SRC-KODOKAN,source_listed,,,,,,Judo,Yoko-sutemi-waza
+TECH-JUDO-067,Technique,Kani-basami,Yoko-sutemi-waza,,gi,SRC-KODOKAN,source_listed,,,,,,Judo,Yoko-sutemi-waza
+TECH-JUDO-068,Technique,Kawazu-gake,Yoko-sutemi-waza,,gi,SRC-KODOKAN,source_listed,,,,,,Judo,Yoko-sutemi-waza
+TECH-JUDO-069,Technique,Kesa-gatame,Osaekomi-waza,,gi,SRC-KODOKAN,source_listed,,,,,,Judo,Osaekomi-waza
+TECH-JUDO-070,Technique,Kuzure-kesa-gatame,Osaekomi-waza,,gi,SRC-KODOKAN,source_listed,,,,,,Judo,Osaekomi-waza
+TECH-JUDO-071,Technique,Ushiro-kesa-gatame,Osaekomi-waza,,gi,SRC-KODOKAN,source_listed,,,,,,Judo,Osaekomi-waza
+TECH-JUDO-072,Technique,Kata-gatame,Osaekomi-waza,,gi,SRC-KODOKAN,source_listed,,,,,,Judo,Osaekomi-waza
+TECH-JUDO-073,Technique,Kami-shiho-gatame,Osaekomi-waza,,gi,SRC-KODOKAN,source_listed,,,,,,Judo,Osaekomi-waza
+TECH-JUDO-074,Technique,Kuzure-kami-shiho-gatame,Osaekomi-waza,,gi,SRC-KODOKAN,source_listed,,,,,,Judo,Osaekomi-waza
+TECH-JUDO-075,Technique,Yoko-shiho-gatame,Osaekomi-waza,,gi,SRC-KODOKAN,source_listed,,,,,,Judo,Osaekomi-waza
+TECH-JUDO-076,Technique,Tate-shiho-gatame,Osaekomi-waza,,gi,SRC-KODOKAN,source_listed,,,,,,Judo,Osaekomi-waza
+TECH-JUDO-077,Technique,Uki-gatame,Osaekomi-waza,,gi,SRC-KODOKAN,source_listed,,,,,,Judo,Osaekomi-waza
+TECH-JUDO-078,Technique,Ura-gatame,Osaekomi-waza,,gi,SRC-KODOKAN,source_listed,,,,,,Judo,Osaekomi-waza
+TECH-JUDO-079,Technique,Nami-juji-jime,Shime-waza,,gi,SRC-KODOKAN,source_listed,,,,,,Judo,Shime-waza
+TECH-JUDO-080,Technique,Gyaku-juji-jime,Shime-waza,,gi,SRC-KODOKAN,source_listed,,,,,,Judo,Shime-waza
+TECH-JUDO-081,Technique,Kata-juji-jime,Shime-waza,,gi,SRC-KODOKAN,source_listed,,,,,,Judo,Shime-waza
+TECH-JUDO-082,Technique,Hadaka-jime,Shime-waza,,gi,SRC-KODOKAN,source_listed,,,,,,Judo,Shime-waza
+TECH-JUDO-083,Technique,Okuri-eri-jime,Shime-waza,,gi,SRC-KODOKAN,source_listed,,,,,,Judo,Shime-waza
+TECH-JUDO-084,Technique,Kataha-jime,Shime-waza,,gi,SRC-KODOKAN,source_listed,,,,,,Judo,Shime-waza
+TECH-JUDO-085,Technique,Katate-jime,Shime-waza,,gi,SRC-KODOKAN,source_listed,,,,,,Judo,Shime-waza
+TECH-JUDO-086,Technique,Ryote-jime,Shime-waza,,gi,SRC-KODOKAN,source_listed,,,,,,Judo,Shime-waza
+TECH-JUDO-087,Technique,Sode-guruma-jime,Shime-waza,,gi,SRC-KODOKAN,source_listed,,,,,,Judo,Shime-waza
+TECH-JUDO-088,Technique,Tsukkomi-jime,Shime-waza,,gi,SRC-KODOKAN,source_listed,,,,,,Judo,Shime-waza
+TECH-JUDO-089,Technique,Sankaku-jime,Shime-waza,,gi,SRC-KODOKAN,source_listed,,,,,,Judo,Shime-waza
+TECH-JUDO-090,Technique,Do-jime,Shime-waza,,gi,SRC-KODOKAN,source_listed,,,,,,Judo,Shime-waza
+TECH-JUDO-091,Technique,Ude-garami,Kansetsu-waza,,gi,SRC-KODOKAN,source_listed,,,,,,Judo,Kansetsu-waza
+TECH-JUDO-092,Technique,Ude-hishigi-juji-gatame,Kansetsu-waza,,gi,SRC-KODOKAN,source_listed,,,,,,Judo,Kansetsu-waza
+TECH-JUDO-093,Technique,Ude-hishigi-ude-gatame,Kansetsu-waza,,gi,SRC-KODOKAN,source_listed,,,,,,Judo,Kansetsu-waza
+TECH-JUDO-094,Technique,Ude-hishigi-hiza-gatame,Kansetsu-waza,,gi,SRC-KODOKAN,source_listed,,,,,,Judo,Kansetsu-waza
+TECH-JUDO-095,Technique,Ude-hishigi-waki-gatame,Kansetsu-waza,,gi,SRC-KODOKAN,source_listed,,,,,,Judo,Kansetsu-waza
+TECH-JUDO-096,Technique,Ude-hishigi-hara-gatame,Kansetsu-waza,,gi,SRC-KODOKAN,source_listed,,,,,,Judo,Kansetsu-waza
+TECH-JUDO-097,Technique,Ude-hishigi-ashi-gatame,Kansetsu-waza,,gi,SRC-KODOKAN,source_listed,,,,,,Judo,Kansetsu-waza
+TECH-JUDO-098,Technique,Ude-hishigi-te-gatame,Kansetsu-waza,,gi,SRC-KODOKAN,source_listed,,,,,,Judo,Kansetsu-waza
+TECH-JUDO-099,Technique,Ude-hishigi-sankaku-gatame,Kansetsu-waza,,gi,SRC-KODOKAN,source_listed,,,,,,Judo,Kansetsu-waza
+TECH-JUDO-100,Technique,Ashi-garami,Kansetsu-waza,,gi,SRC-KODOKAN,source_listed,,,,,,Judo,Kansetsu-waza
+POS-NE-WAZA,Position,Ground grappling (ne-waza),position,Broad ground-grappling context in Kodokan judo; not a specific BJJ positional state.,gi,SRC-KODOKAN,taxonomy_seed,,,,,,,
