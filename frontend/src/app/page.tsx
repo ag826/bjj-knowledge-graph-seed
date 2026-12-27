@@ -51,7 +51,7 @@ export default function Home() {
   const [learning,setLearning]=useState<Learning>(emptyLearning),[ready,setReady]=useState(false);
   const [treeRoot,setTreeRoot]=useState<Node|null>(null);
   const [from,setFrom]=useState<Node|null>(null),[target,setTarget]=useState<Node|null>(null);
-  const [mode,setMode]=useState('shortest'),[depth,setDepth]=useState(3),[pathContext,setPathContext]=useState('any'),[unverified,setUnverified]=useState(false);
+  const [mode,setMode]=useState('shortest'),[depth,setDepth]=useState(3),[pathContext,setPathContext]=useState<'any'|'gi'|'nogi'>('gi'),[unverified,setUnverified]=useState(false);
   const [rules,setRules]=useState(''),[version,setVersion]=useState(''),[age,setAge]=useState(''),[belt,setBelt]=useState('');
   const [excluded,setExcluded]=useState<Node[]>([]),[categories,setCategories]=useState<string[]>([]);
   const [routes,setRoutes]=useState<{transitions:number;steps:{from:string;technique:Node;result:Node|null;defenses:Node[];start_evidence:Record<string,unknown>;result_evidence:Record<string,unknown>}[]}[]|null>(null);
@@ -89,7 +89,7 @@ export default function Home() {
     if(!ids.length)return;
     const claimIds=steps.flatMap(s=>[s.start_evidence.claim_id,s.result_evidence.claim_id])
       .filter((id):id is string=>typeof id==='string'&&Boolean(id));
-    setFocusRequest({id:ids[0],serial:Date.now(),route:ids,claimIds});
+    setFocusRequest({id:ids[0],serial:Date.now(),route:ids,claimIds,context:pathContext==='any'?'all':pathContext});
     setSection('graph');setInspector(false);setError('');
   }
   function navigate(id:Section){setSection(id);setInspector(false);setError('')}
@@ -135,7 +135,7 @@ export default function Home() {
           {(treeRoot||(detail?.label==='Position'?detail:null))?<TreeBranch node={(treeRoot||detail)!} depth={0} ancestors={[]} onSelect={id=>openGraph(id)}/>:<p className="muted">Select a starting position to explore.</p>}</section>}
         {section==='route'&&<section className="panel"><h2>Find a route</h2><div className="formGrid"><Picker label="Starting position" selected={from} onPick={setFrom} positionsOnly/><Picker label="Target position or technique" selected={target} onPick={setTarget}/></div>
           <div className="formGrid"><label>Optimization<select value={mode} onChange={e=>setMode(e.target.value)}>{[['shortest','Shortest path'],['personal','Strongest personal game'],['defensive','Defensive route'],['alternatives','Explore alternatives'],['ruleset','Ruleset constrained']].map(([v,l])=><option key={v} value={v}>{l}</option>)}</select></label>
-          <label>Training context<select value={pathContext} onChange={e=>setPathContext(e.target.value)}><option value="any">Any</option><option value="gi">Gi</option><option value="nogi">No-Gi</option></select></label>
+          <label>Training context<select value={pathContext} onChange={e=>setPathContext(e.target.value as 'any'|'gi'|'nogi')}><option value="any">Any</option><option value="gi">Gi</option><option value="nogi">No-Gi</option></select></label>
           <label>Maximum transitions<input type="number" min={1} max={6} value={depth} onChange={e=>setDepth(Math.min(6,Math.max(1,+e.target.value)))}/></label></div>
           <details><summary>Technique preferences</summary><Picker label="Exclude technique" onPick={n=>setExcluded(prev=>prev.some(x=>x.id===n.id)?prev:[...prev,n])}/>
           {excluded.map(n=><button key={n.id} onClick={()=>setExcluded(prev=>prev.filter(x=>x.id!==n.id))}>{n.name} ×</button>)}

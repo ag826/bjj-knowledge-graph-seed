@@ -19,7 +19,8 @@ def test_complete_network_is_connected():
 
 def test_judo_taxonomy_is_explicitly_broad():
     nodes, edges = load_data()
-    judo = {n["id"] for n in nodes if n["id"].startswith("TECH-JUDO-")}
+    judo = {n["id"] for n in nodes if n["id"].startswith("TECH-JUDO-")
+            or any(old.startswith("TECH-JUDO-") for old in n.get("merged_ids", []))}
     assert len(judo) == 100
     for kind in ("AVAILABLE_FROM", "RESULTS_IN"):
         claims = [e for e in edges if e["source_id"] in judo and e["type"] == kind

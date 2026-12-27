@@ -7,9 +7,15 @@ MERGES = {
     "TECH-GP-ARMBAR-FROM-CLOSED-GUARD": "TECH-ARMBAR-CLOSED-GUARD",
     "TECH-GP-KIMURA-CLOSED-GUARD": "TECH-KIMURA-CLOSED-GUARD",
     "TECH-GP-HIP-BUMP-SWEEP": "TECH-HIP-BUMP-SWEEP",
+    "TECH-JUDO-082": "TECH-GP-REAR-NAKED-CHOKE",
     "ALIAS-FULL-GUARD": "POS-CLOSED-GUARD",
     "ALIAS-GUARDA-FECHADA": "POS-CLOSED-GUARD",
     "ALIAS-CROSS-ARMBAR": "TECH-ARMBAR-CLOSED-GUARD",
+}
+# These cross-catalogue identities have matching English and Japanese names.
+# A generic family and a named variant are kept separate.
+CROSS_CATALOGUE_IDENTITIES = {
+    "TECH-JUDO-082": ("Hadaka-jime", "Rear naked choke"),
 }
 # Descriptive English display names for Kodokan techniques. These are
 # descriptive translations, not assertions of equivalence to BJJ variants.
@@ -136,7 +142,16 @@ def canonicalize(nodes, edges):
             raise ValueError(f"Invalid merge {old} -> {new}")
         a, b = by_id[old], by_id[new]
         if a["label"] == "Technique":
-            if b["label"] != "Technique" or a["name"].casefold() != b["name"].casefold():
+            if old in CROSS_CATALOGUE_IDENTITIES:
+                old_name, new_name = CROSS_CATALOGUE_IDENTITIES[old]
+                if b["label"] != "Technique" or a["name"] != old_name or b["name"] != new_name:
+                    raise ValueError(f"Cross-catalogue identity mismatch: {old} -> {new}")
+                b["alternate_names"] = list(dict.fromkeys([*b.get("alternate_names", []), old_name]))
+                b["martial_arts"] = sorted({x for x in [a.get("martial_art"), b.get("martial_art")] if x})
+                b["merged_categories"] = sorted({x for x in [a.get("category"), b.get("category")] if x})
+                b["merged_source_urls"] = list(dict.fromkeys(
+                    [*b.get("merged_source_urls", []), "https://www.kodokan.org/en/techniques/names-of-judo-techniques/"]))
+            elif b["label"] != "Technique" or a["name"].casefold() != b["name"].casefold():
                 raise ValueError(f"Technique identity mismatch: {old} -> {new}")
         elif a["label"] != "Alias" or b["label"] not in ("Position", "Technique"):
             raise ValueError(f"Alias identity mismatch: {old} -> {new}")
@@ -158,8 +173,8 @@ def canonicalize(nodes, edges):
         e["source_id"], e["target_id"] = MERGES.get(a, a), MERGES.get(b, b)
         if e.get("via_technique") in MERGES:
             e["via_technique"] = MERGES[e["via_technique"]]
-        if e["source_id"] == e["target_id"] and e["type"] == "ALIASED_AS":
-            continue  # The alias is now a property of the canonical node.
+        if e["source_id"] == e["target_id"] and e["type"] in ("ALIASED_AS", "SHARES_TECHNIQUE_FAMILY", "CORRESPONDS_TO"):
+            continue  # Identity links become redundant after consolidation.
         identity = repr(sorted(e.items()))
         if identity not in seen_edges:
             seen_edges.add(identity)
@@ -182,7 +197,8 @@ def canonicalize(nodes, edges):
         n["canonical_name"] = original_name
         if n["id"].startswith("TECH-JUDO-"):
             index = int(n["id"].rsplit("-", 1)[1]) - 1
-            english = JUDO_ENGLISH[index]
+            english = {"TECH-JUDO-020": "Lifting-pulling hip throw",
+                       "TECH-JUDO-079": "Normal cross collar choke"}.get(n["id"], JUDO_ENGLISH[index])
             n["canonical_name"] = english
             n["english_name"] = english
             n["alternate_names"] = list(dict.fromkeys([*n.get("alternate_names", []), original_name]))

@@ -1,5 +1,6 @@
 'use client';
 import { GraphOverview } from './GraphOverview';
+import { NodeIllustration } from './NodeIllustration';
 import { filterGraphContext, type GraphContext } from './graphContext';
 import { relationshipGroups, relationshipGroup, ringPositions, routeEdges, routeEdgeKey, routeColor, routePositions, type RelationshipGroup } from './exploration';
 import { palette, group, color } from './graphColors';
@@ -21,7 +22,7 @@ import { Icon } from './Icons';
 
 type UniverseData = {nodes:Node[]; edges:Edge[]; total_nodes:number; truncated:boolean};
 export type Section = 'graph'|'tree'|'route'|'book'|'activity';
-export type GraphRequest = {id:string; serial:number; route?:string[]; claimIds?:string[]};
+export type GraphRequest = {id:string; serial:number; route?:string[]; claimIds?:string[]; context?:GraphContext};
 type Tab = 'general'|'info'|'analysis';
 const linkPalette:Record<string,string> = {
   AVAILABLE_FROM:'#7472a5', RESULTS_IN:'#6d9da9', HAS_DEFENSIVE_RESPONSE:'#c66b68',
@@ -101,34 +102,35 @@ export function Universe({onNavigate,onTool,focusRequest,toolsOpen,currentTool}:
 }) {
   const [data,setData]=useState<UniverseData|null>(null),[error,setError]=useState(''),[cap,setCap]=useState(2000);
   const [tab,setTab]=useState<Tab>('general'),[selected,setSelected]=useState(''),[hover,setHover]=useState('');
-  const [nodeSize,setNodeSize]=useState(1),[linkSize,setLinkSize]=useState(1),[arrow,setArrow]=useState(0);
-  const [nodeMode,setNodeMode]=useState('degree'),[labelMode,setLabelMode]=useState('key');
+  const [nodeSize,setNodeSize]=useState(1),[linkSize,setLinkSize]=useState(1),[arrow,setArrow]=useState(20);
+  const [nodeMode,setNodeMode]=useState('uniform'),[labelMode,setLabelMode]=useState('key');
   const [linkMode,setLinkMode]=useState('type'),[linkWidth,setLinkWidth]=useState('default');
-  const [hidden,setHidden]=useState<string[]>([]),[search,setSearch]=useState(''),[panel,setPanel]=useState(true);
-  const [labelSize,setLabelSize]=useState(100);
+  const [hidden,setHidden]=useState<string[]>(['Reference']),[search,setSearch]=useState(''),[panel,setPanel]=useState(true);
+  const [labelSize,setLabelSize]=useState(65);
   const [scope,setScope]=useState<'grappling'|'all'>('all');
-  const [context,setContext]=useState<GraphContext>('all');
+  const [context,setContext]=useState<GraphContext>('gi');
   const [includeUnclassified,setIncludeUnclassified]=useState(true);
   const [neighborhoodRoot,setNeighborhoodRoot]=useState('');
   const [dimension,setDimension]=useState<'3d'|'2d'>('3d'),[fly,setFly]=useState(false);
   const [depth,setDepth]=useState<1|2>(1),[history,setHistory]=useState<string[]>([]),[forward,setForward]=useState<string[]>([]);
   const [pins,setPins]=useState<string[]>([]),[pinsReady,setPinsReady]=useState(false);
-  const [enabledGroups,setEnabledGroups]=useState<RelationshipGroup[]>([...relationshipGroups]);
+  const [enabledGroups,setEnabledGroups]=useState<RelationshipGroup[]>(relationshipGroups.filter(g=>g!=='References / taxonomy'));
   const [edgeHover,setEdgeHover]=useState(''),[overview,setOverview]=useState(true),[pinsOpen,setPinsOpen]=useState(false);
   useEffect(()=>{
     try{const saved=JSON.parse(localStorage.getItem('grappling-graph-pins')||'[]');if(Array.isArray(saved))setPins(saved.filter((x):x is string=>typeof x==='string'))}catch{}
-    try{const saved=Number(localStorage.getItem('grappling-label-size'));if(saved>=60&&saved<=180)setLabelSize(saved)}catch{}
+    try{const saved=Number(localStorage.getItem('grappling-label-size-v2'));if(saved>=60&&saved<=180)setLabelSize(saved)}catch{}
     setPinsReady(true);
   },[]);
   useEffect(()=>{if(pinsReady)try{localStorage.setItem('grappling-graph-pins',JSON.stringify(pins))}catch{}},[pins,pinsReady]);
-  useEffect(()=>{if(pinsReady)try{localStorage.setItem('grappling-label-size',String(labelSize))}catch{}},[labelSize,pinsReady]);
+  useEffect(()=>{if(pinsReady)try{localStorage.setItem('grappling-label-size-v2',String(labelSize))}catch{}},[labelSize,pinsReady]);
   const [routeClaimIds,setRouteClaimIds]=useState<string[]>([]);
   const [route,setRoute]=useState<string[]>([]),[routeIndex,setRouteIndex]=useState(0),[playingRoute,setPlayingRoute]=useState(false);
+  const [loopRoute,setLoopRoute]=useState(true);
   const [direction,setDirection]=useState<'all'|'out'|'in'>('all'),[relationFilter,setRelationFilter]=useState('all');
   const spatialRef=useRef<SpatialControls|null>(null);
   const [spatialNotice,setSpatialNotice]=useState(false);
-  const [legendOpen,setLegendOpen]=useState(true),[showLabels,setShowLabels]=useState(true),[showEdgeLabels,setShowEdgeLabels]=useState(true);
-  const [labelDensity,setLabelDensity]=useState<'adaptive'|'all'>('adaptive');
+  const [legendOpen,setLegendOpen]=useState(true),[showLabels,setShowLabels]=useState(true),[showEdgeLabels,setShowEdgeLabels]=useState(false);
+  const [labelDensity,setLabelDensity]=useState<'adaptive'|'all'>('all');
   const labelFitZoom=useRef(1);
   const exploring=Boolean(neighborhoodRoot||route.length);
   const focusRoot=route.length?route[0]:neighborhoodRoot;
@@ -141,7 +143,7 @@ export function Universe({onNavigate,onTool,focusRequest,toolsOpen,currentTool}:
   useEffect(()=>{if(window.matchMedia('(max-width: 700px)').matches){setPanel(false);setLegendOpen(false);setOverview(false)}},[]);
   useEffect(()=>{
     let active=true;setError('');
-    api<UniverseData>('/api/graph/universe?limit='+cap+'&edge_limit=25000').then(r=>{if(active)setData(r)}).catch(()=>{if(active)setError('Unable to load the whole graph. Restart the API and check Neo4j is running.')});
+    api<UniverseData>('/api/graph/universe?limit='+cap+'&edge_limit=25000').then(r=>{if(active)setData(r)}).catch(()=>{if(active)setError(process.env.NEXT_PUBLIC_STATIC_GRAPH === '1' ? 'Unable to load the bundled graph snapshot.' : 'Unable to load the whole graph. Restart the API and check Neo4j is running.')});
     return()=>{active=false};
   },[cap]);
   const contextData=useMemo(()=>data?filterGraphContext(data,context,includeUnclassified):null,[data,context,includeUnclassified]);
@@ -182,6 +184,7 @@ export function Universe({onNavigate,onTool,focusRequest,toolsOpen,currentTool}:
   },[contextData,scope,focusRoot,depth,pins,route,enabledGroups]);
   const byId=useMemo(()=>new Map((view?.nodes||[]).map(n=>[n.id,n])),[view]);
   const node=byId.get(selected);
+  const illustrationNodes=useMemo(()=>new Map((data?.nodes||[]).map(n=>[n.id,n])),[data]);
   const degree=useMemo(()=>{
     const m=new Map<string,number>();
     view?.edges.forEach(e=>{m.set(e.source,(m.get(e.source)||0)+1);m.set(e.target,(m.get(e.target)||0)+1)});
@@ -298,7 +301,7 @@ export function Universe({onNavigate,onTool,focusRequest,toolsOpen,currentTool}:
   function inspectNode(id:string){setSelected(id);setInfoOpen(true)}
   useEffect(()=>{
     if(!focusRequest||!data)return;
-    if(focusRequest.route?.length)setContext('all');
+    if(focusRequest.route?.length)setContext(focusRequest.context||'all');
     setNeighborhoodRoot(focusRequest.id);
     setScope('all');setHistory([]);setForward([]);
     setRoute(focusRequest.route||[]);setRouteClaimIds(focusRequest.claimIds||[]);setRouteIndex(0);setPlayingRoute(false);
@@ -341,13 +344,16 @@ export function Universe({onNavigate,onTool,focusRequest,toolsOpen,currentTool}:
   useEffect(()=>{
     if(!playingRoute||route.length<2)return;
     const timer=setTimeout(()=>{
-      if(routeIndex>=route.length-1){setPlayingRoute(false);return}
-      setRouteIndex(routeIndex+1);setNeighborhoodRoot(route[routeIndex+1]);
-      setSelected(route[routeIndex+1]);setInfoOpen(false);
-    },1700);
+      const next=routeIndex>=route.length-1?(loopRoute?0:-1):routeIndex+1;
+      if(next<0){setPlayingRoute(false);return}
+      setRouteIndex(next);setNeighborhoodRoot(route[next]);
+      setSelected(route[next]);setInfoOpen(false);
+    },3400);
     return()=>clearTimeout(timer);
-  },[playingRoute,route,routeIndex]);
+  },[playingRoute,route,routeIndex,loopRoute]);
   function zoom(f:number){if(dimension==='3d'){spatialRef.current?.zoom(f);return}const cy=cyRef.current;if(cy)cy.animate({zoom:{level:Math.max(.08,Math.min(5,cy.zoom()*f)),renderedPosition:{x:cy.width()/2,y:cy.height()/2}},duration:150})}
+  const routeNextPositions=useMemo(()=>route.slice(routeIndex+1).filter(id=>illustrationNodes.get(id)?.label==='Position'),[route,routeIndex,illustrationNodes]);
+  const routeNode=illustrationNodes.get(route[routeIndex]);
   const matches=search.trim()?(contextData?.nodes||[]).filter(n=>n.name.toLowerCase().includes(search.toLowerCase())).slice(0,8):[];
   const neighbors=useMemo(()=>{
     const seen=new Set<string>();
@@ -411,7 +417,7 @@ export function Universe({onNavigate,onTool,focusRequest,toolsOpen,currentTool}:
           <label className="uCheck"><input type="checkbox" checked={showLabels} onChange={e=>setShowLabels(e.target.checked)}/> Node labels</label>
           <label className="uCheck"><input type="checkbox" checked={showEdgeLabels} onChange={e=>setShowEdgeLabels(e.target.checked)}/> Edge labels</label>
           <label className="uField">Label size <b>{labelSize}%</b><input type="range" min="60" max="180" step="5" value={labelSize} onChange={e=>setLabelSize(Number(e.target.value))}/></label>
-          <button onClick={()=>setLabelSize(100)}>Reset label size</button>
+          <button onClick={()=>setLabelSize(65)}>Reset label size</button>
           <label className="uField">Label density<select value={labelDensity} onChange={e=>setLabelDensity(e.target.value as 'adaptive'|'all')}>
             <option value="adaptive">Adaptive</option><option value="all">All labels</option></select></label>
           <label className="uField">Training context<select value={context} onChange={e=>changeContext(e.target.value as GraphContext)}>
@@ -485,13 +491,16 @@ export function Universe({onNavigate,onTool,focusRequest,toolsOpen,currentTool}:
           <button onClick={()=>togglePin(id)} aria-label="Unpin node">×</button></div>):<p>Pin nodes from the inspector to keep them nearby.</p>}
       </aside>}
       {overview&&contextData&&<GraphOverview nodes={contextData.nodes} edges={contextData.edges} focus={neighborhoodRoot||selected} pins={pins} onFocus={showNeighborhood}/>}
-      {route.length>0&&<div className="spatialRoute">
+      {route.length>0&&!toolsOpen&&<div className="spatialRoute">
         <b>Route · {routeIndex+1} / {route.length}</b>
         <div><button disabled={routeIndex===0} onClick={()=>{setPlayingRoute(false);routeStep(routeIndex-1)}}>Previous</button>
           <button onClick={()=>{if(routeIndex===route.length-1)routeStep(0);setPlayingRoute(!playingRoute)}}>{playingRoute?'Pause':'Play'}</button>
           <button disabled={routeIndex===route.length-1} onClick={()=>{setPlayingRoute(false);routeStep(routeIndex+1)}}>Next</button></div>
         <select aria-label="Route step" value={routeIndex} onChange={e=>{setPlayingRoute(false);routeStep(+e.target.value)}}>
-          {route.map((id,i)=><option key={i} value={i}>{i+1} · {data?.nodes.find(n=>n.id===id)?.name||id}</option>)}</select>
+          {route.map((id,i)=><option key={i} value={i}>{i+1} · {illustrationNodes.get(id)?.name||id}</option>)}</select>
+        <label className="routeLoopToggle"><input type="checkbox" checked={loopRoute} onChange={e=>setLoopRoute(e.target.checked)}/> Loop route</label>
+        {routeNode&&data&&<><div className="routeCurrentNode">{routeNode.name}</div>
+          <NodeIllustration node={routeNode} edges={data.edges} nodes={illustrationNodes} nextPositions={routeNextPositions} gi={context==='gi'}/></>}
       </div>}
       {neighborhoodRoot&&!route.length&&<div className="spatialContext" style={route.length?{top:215}:undefined}>
         <b>{data?.nodes.find(n=>n.id===neighborhoodRoot)?.name||neighborhoodRoot}</b>
@@ -517,7 +526,7 @@ export function Universe({onNavigate,onTool,focusRequest,toolsOpen,currentTool}:
           <><span>Relationship</span><div>{edgeHover}</div></>}
       </div>}
       {node&&infoOpen&&!toolsOpen&&<aside className="uInspector"><div className="uInspectorHead"><span>{node.label}</span><button onClick={()=>setInfoOpen(false)} aria-label="Close inspector"><Icon name="close" size={16}/></button></div>
-        <h2>{node.name}</h2><p>{node.description||node.category||'Graph entity'}</p><p>{degree.get(node.id)||0} connections</p>
+        <h2>{node.name}</h2>{data&&<NodeIllustration node={node} edges={data.edges} nodes={illustrationNodes} gi={context==='gi'}/>}<p>{node.description||node.category||'Graph entity'}</p><p>{degree.get(node.id)||0} connections</p>
         {node.source_url&&<a href={node.source_url} target="_blank" rel="noreferrer">Source ↗</a>}
         <button onClick={()=>showNeighborhood(node.id)}>Open neighborhood</button>
         <button onClick={()=>togglePin(node.id)}>{pins.includes(node.id)?'Unpin node':'Pin node'}</button>

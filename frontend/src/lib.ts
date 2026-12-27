@@ -4,6 +4,10 @@ export type Neighborhood = { center: string; nodes: Node[]; edges: Edge[] };
 export type Relation = Edge & { neighbor: Node };
 export const API = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000';
 export async function api<T>(path: string, body?: unknown): Promise<T> {
+  if (process.env.NEXT_PUBLIC_STATIC_GRAPH === '1') {
+    const { staticApi } = await import('./staticGraph');
+    return staticApi(path, body) as T;
+  }
   const res = await fetch(API + path, body === undefined ? {} : { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
   if (!res.ok) throw new Error('The graph service could not complete this request.');
   return res.json();

@@ -35,3 +35,16 @@ the transaction. It refuses to overwrite an existing backup.
 
 The import updates all display names and remapped claims. Keep the backup
 until you have checked the graph. The script does not delete unrelated nodes.
+
+## Cross-catalogue review
+
+Rear naked choke / Hadaka-jime is consolidated into the BJJ canonical
+record. The Judo ID, source URL, category and martial-art origin are retained.
+Related families with different scope, including generic cross collar choke
+and Nami-juji-jime, remain separate. Their display names distinguish the
+named Judo variant. Tsurikomi-goshi and Tsuri-goshi also retain separate IDs.
+
+For an existing database, run `python -m app.merge_duplicates` from the
+backend with the project environment loaded. Applying requires
+`--apply --backup /path/to/new-backup.json`. The backup includes the affected
+nodes and relationships. Reimport the seed afterward to synchronize labels.

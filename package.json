@@ -1,0 +1,10 @@
+{
+  "name": "bjj-knowledge-graph-seed",
+  "private": true,
+  "scripts": {
+    "setup": "node scripts/local.mjs setup",
+    "seed": "node scripts/local.mjs seed",
+    "dev": "node scripts/local.mjs dev"
+  },
+  "engines": { "node": ">=22" }
+}
