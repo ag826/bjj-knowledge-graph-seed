@@ -86,12 +86,13 @@ def neighborhood(node_id: str, types: str | None = None, limit: int = Query(35, 
     return {"center": node_id, "nodes": list(nodes.values()), "edges": edges}
 
 @app.get("/api/graph/search")
-def search(q: str = Query("", max_length=100), limit: int = Query(20, ge=1, le=100)):
-    return _search(q, limit)
+def search(q: str = Query("", max_length=100), limit: int = Query(20, ge=1, le=100), label: str = ""):
+    return _search(q, limit, label)
 
-def _search(q, limit):
+def _search(q, limit, label=""):
     return [r["node"] for r in query(f"""
       MATCH (n:Entity) WHERE any(l IN labels(n) WHERE l IN $labels)
+      AND ($label='' OR $label IN labels(n))
       AND (toLower(n.name) CONTAINS toLower($q) OR toLower(coalesce(n.canonical_name,'')) CONTAINS toLower($q)
       OR replace(replace(toLower(n.name),'-',''),' ','') CONTAINS $normalized
       OR toLower(coalesce(n.category,'')) CONTAINS toLower($q)
@@ -100,7 +101,7 @@ def _search(q, limit):
       OR EXISTS {{ MATCH (n)-[:DOCUMENTED_BY|DOCUMENTS]-(s:Source) WHERE toLower(s.name) CONTAINS toLower($q) }})
       RETURN {node_projection('n')} AS node
       ORDER BY CASE WHEN toLower(n.name)=toLower($q) THEN 0 ELSE 1 END, n.name LIMIT $limit
-    """, q=q, normalized=re.sub(r"[\s-]+", "", q.lower()), labels=list(PUBLIC_LABELS), limit=limit)]
+    """, q=q, normalized=re.sub(r"[\s-]+", "", q.lower()), labels=list(PUBLIC_LABELS), limit=limit, label=label)]
 
 def catalogue(label, q, category, context, offset, limit):
     rows = query(f"""
@@ -146,6 +147,7 @@ def sources():
 class PathRequest(BaseModel):
     start: str
     target: str
+    reaction: str = ""
     context: Literal["any", "gi", "nogi"] = "any"
     mode: Literal["shortest", "personal", "defensive", "alternatives", "ruleset"] = "shortest"
     max_depth: int = Field(default=3, ge=1, le=6)
@@ -164,7 +166,25 @@ def eligible_status(props, allow):
 def applicable(node, context):
     return context == "any" or node.get("applicability") in ("both", context)
 
-def find_routes(req, expand):
+def apply_reaction_rows(rows, branches, req):
+    """Expand the first technique through the selected reaction, keeping trigger scope."""
+    seen = set()
+    for row in rows:
+        tech = row["tech"]
+        key = (tech["id"], row["start_edge"].get("claim_id"))
+        if key in seen:
+            continue
+        seen.add(key)
+        for branch in branches.get(tech["id"], []):
+            response = branch["response"]
+            if response["id"] in req.excluded or not applicable(response, req.context):
+                continue
+            # A constrained route must have verified legality for both techniques.
+            if req.ruleset or req.mode == "ruleset":
+                continue
+            yield {**row, **branch}
+
+def find_routes(req, expand, reaction_rows=None):
     """Bounded state search. Every step requires an actual start and result edge."""
     queue = deque([(req.start, [], frozenset([req.start]))])
     routes, visits = [], 0
@@ -173,7 +193,10 @@ def find_routes(req, expand):
         visits += 1
         if len(steps) >= req.max_depth:
             continue
-        for row in expand(position):
+        rows = expand(position)
+        if req.reaction and not steps:
+            rows = apply_reaction_rows(rows, reaction_rows or {}, req)
+        for row in rows:
             tech, start_edge, end, end_edge, legal, defenses = (row[k] for k in
                 ("tech", "start_edge", "end", "end_edge", "legal", "defenses"))
             if tech["id"] in req.excluded or not applicable(tech, req.context) or (end is not None and not applicable(end, req.context)):
@@ -182,10 +205,17 @@ def find_routes(req, expand):
                 continue
             if not eligible_status(start_edge, req.include_unverified):
                 continue
+            if row.get("reaction") and not all(eligible_status(row[k], req.include_unverified)
+                                                for k in ("reaction_edge", "response_edge")):
+                continue
+            extra = {k: row[k] for k in ("reaction", "response", "reaction_edge", "response_edge") if k in row}
+            effective_tech = row.get("response") or tech
             if end is None:
-                if tech["id"] == req.target and not (req.ruleset or req.mode == "ruleset"):
+                if effective_tech["id"] == req.target and not (req.ruleset or req.mode == "ruleset"):
                     routes.append(steps + [{"from": position, "technique": tech, "result": None,
-                                           "start_evidence": start_edge, "result_evidence": {}, "defenses": defenses}])
+                                           "start_evidence": start_edge, "result_evidence": {}, "defenses": defenses, **extra}])
+                continue
+            if end_edge.get("outcome_stage") == "follow_up":
                 continue
             if not eligible_status(end_edge, req.include_unverified):
                 continue
@@ -198,9 +228,9 @@ def find_routes(req, expand):
                            and l.get("verification_status") == "Verified" for l in legal):
                     continue
             step = {"from": position, "technique": tech, "result": end, "start_evidence": start_edge,
-                    "result_evidence": end_edge, "defenses": defenses}
+                    "result_evidence": end_edge, "defenses": defenses, **extra}
             new_steps = steps + [step]
-            if end["id"] == req.target or tech["id"] == req.target:
+            if end["id"] == req.target or effective_tech["id"] == req.target:
                 routes.append(new_steps)
             if end["id"] not in seen and end.get("label") == "Position":
                 queue.append((end["id"], new_steps, seen | {end["id"]}))
@@ -213,7 +243,7 @@ def find_routes(req, expand):
     routes.sort(key=rank)
     unique, seen_routes = [], set()
     for route in routes:
-        signature = tuple((s["technique"]["id"], (s["result"] or {}).get("id")) for s in route)
+        signature = tuple((s["technique"]["id"], (s.get("response") or {}).get("id"), (s["result"] or {}).get("id")) for s in route)
         if signature not in seen_routes:
             seen_routes.add(signature)
             unique.append(route)
@@ -241,7 +271,30 @@ def paths(req: PathRequest):
               LIMIT 200
             """, id=id, labels=list(PUBLIC_LABELS))
         return cache[id]
-    return {"routes": find_routes(req, expand), "note": "Routes use documented start and result edges. Legality requires an exact verified division match."}
+    reaction_rows = {}
+    if req.reaction:
+        reaction = node_or_404(req.reaction)
+        if reaction["label"] != "OpponentReaction":
+            raise HTTPException(422, "Reaction must be an opponent reaction")
+        rows = query(f"""
+          MATCH (r:OpponentReaction {{id:$reaction}})
+          MATCH (t:Technique)-[a:HAS_DEFENSIVE_RESPONSE|ON_REACTION]->(r)
+          MATCH (r)-[b:RESPONDED_TO_BY]->(response:Technique)
+          OPTIONAL MATCH (response)-[c:RESULTS_IN]->(end:Entity)
+          WHERE end:Position OR end:Outcome
+          RETURN t.id AS trigger, {node_projection('r')} AS reaction,
+            properties(a) AS reaction_edge, properties(b) AS response_edge,
+            {node_projection('response')} AS response,
+            CASE WHEN end IS NULL THEN null ELSE {node_projection('end')} END AS end,
+            coalesce(properties(c), {{}}) AS end_edge
+        """, reaction=req.reaction, labels=list(PUBLIC_LABELS))
+        origins = {row["trigger"] for row in rows}
+        for row in rows:
+            scope = row["response_edge"].get("trigger_technique_id")
+            if (scope and scope != row["trigger"]) or (not scope and len(origins) != 1):
+                continue
+            reaction_rows.setdefault(row["trigger"], []).append(row)
+    return {"routes": find_routes(req, expand, reaction_rows), "note": "Routes use documented start and result edges. Legality requires an exact verified division match."}
 
 @app.get("/api/graph/universe")
 def universe(limit: int = Query(2000, ge=1, le=5000),

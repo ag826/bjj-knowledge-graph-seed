@@ -1,22 +1,27 @@
 'use client';
 import { useCallback, useEffect, useMemo, useRef, useState, type MutableRefObject } from 'react';
+import { Vector3, type PerspectiveCamera } from 'three';
 import ForceGraph3D, { type ForceGraphMethods, type NodeObject } from 'react-force-graph-3d';
 import { type Node, type Edge } from './lib';
+import type { OverviewFrame } from './GraphOverview';
 import { connectionSectors, relationshipGroups, routeEdges, routeEdgeKey, routeColor, routePositions } from './exploration';
+import { edgePattern, edgeDescription, type EdgePattern } from './edgePattern';
 import { edgeLabelColor, nodeLabelColor, labelVisualScale, relationshipLabel } from './graphLabelStyle';
 
 type Point = {x:number;y:number;z:number};
 type Datum = {id:string; name:string; tint:string; degree:number; ring:number; x?:number;y?:number;z?:number;fx?:number;fy?:number;fz?:number};
-type Link = {source:string;target:string;type:string;tint:string;weight:number;label:string;onRoute:boolean};
+type Link = {source:string;target:string;type:string;tint:string;weight:number;label:string;onRoute:boolean;pattern:EdgePattern;description:string};
 export type SpatialControls = {
-  fit:()=>void; zoom:(factor:number)=>void; move:(x:number,y:number,z:number)=>void;
+  fit:()=>void; zoom:(factor:number,duration?:number)=>void;
+  orbit:(dx:number,dy:number)=>void; pan:(dx:number,dy:number)=>void; pickAt:(x:number,y:number)=>string|null;
+  overview:()=>OverviewFrame|null; panOverview:(dx:number,dy:number)=>void;
 };
 type Props = {
   nodes:Node[]; edges:Edge[]; root:string; selected:string;
   colors:Map<string,string>; degrees:Map<string,number>;
   hidden:Set<string>; nodeGroups:Map<string,string>;
   nodeScale:number; linkScale:number; nodeMode:string; labelMode:string; linkMode:string; linkWidth:string; arrow:number; showLabels:boolean; showEdgeLabels:boolean; labelInset:number; labelSize:number; labelDensity:'adaptive'|'all';
-  fly:boolean; apiRef:MutableRefObject<SpatialControls|null>;
+  layoutMode:'original'|'fixed'; apiRef:MutableRefObject<SpatialControls|null>;
   onSelect:(id:string)=>void; onFocus:(id:string)=>void; onHover:(id:string)=>void;
   onEdgeHover:(text:string)=>void; routeIds:string[]; routeClaimIds:string[]; linkColors:Record<string,string>;
 };
@@ -72,9 +77,9 @@ function wrapLabel(text:string,max=30){
 }
 // Project labels into the viewport and place them without covering one
 // another. Any labels that cannot fit remain available in the label list.
-function SpatialLabels({graph,data,root,size,inset,onSelect,onFocus,showLabels,showEdgeLabels,routeIds,zoomBase,labelDensity,labelSize}:{
+function SpatialLabels({graph,data,root,size,inset,onSelect,onFocus,showLabels,showEdgeLabels,routeIds,zoomBase,labelDensity,labelSize,fixed}:{
   graph:MutableRefObject<ForceGraphMethods<Datum,Link>|undefined>;data:SpatialData;root:string;
-  size:{width:number;height:number};inset:number;onSelect:(id:string)=>void;onFocus:(id:string)=>void;showLabels:boolean;showEdgeLabels:boolean;routeIds:string[];zoomBase:MutableRefObject<number>;labelDensity:'adaptive'|'all';labelSize:number
+  size:{width:number;height:number};inset:number;onSelect:(id:string)=>void;onFocus:(id:string)=>void;showLabels:boolean;showEdgeLabels:boolean;routeIds:string[];zoomBase:MutableRefObject<number>;labelDensity:'adaptive'|'all';labelSize:number;fixed:boolean
 }){
   const [layout,setLayout]=useState<{boxes:LabelBox[];overflow:LabelBox[]}>({boxes:[],overflow:[]});
   const selectRef=useRef(onSelect);selectRef.current=onSelect;
@@ -138,7 +143,19 @@ function SpatialLabels({graph,data,root,size,inset,onSelect,onFocus,showLabels,s
           const a=points.get(source),b=points.get(target);
           if(a&&b&&(a.x+b.x)/2>=0&&(a.x+b.x)/2<=size.width&&(a.y+b.y)/2>=100&&(a.y+b.y)/2<=size.height-48)make('e:'+i,relationshipLabel(l.label),(a.x+b.x)/2,(a.y+b.y)/2,'edge',undefined,(names.get(source)||source)+' → '+(names.get(target)||target),l.onRoute?routeColor:edgeLabelColor);
         }
-        const boxes:LabelBox[]=[],overflow:LabelBox[]=[];
+        let boxes:LabelBox[]=[],overflow:LabelBox[]=[];
+        if(fixed){
+        // Anchor labels to their own node or edge. Camera movement only
+        // projects the anchor; labels never jump between collision slots.
+        const right=size.width-(size.width>700?inset+10:8),bottom=size.height-48,top=100;
+        for(const item of items){
+          const x=item.ax;
+          const y=item.ay+(item.kind==='node'?-item.h/2-(item.anchorRadius||6)-3*scale:-12*scale);
+          if(x-item.w/2<8||x+item.w/2>right||y-item.h/2<top||y+item.h/2>bottom)continue;
+          boxes.push({...item,x,y});
+        }
+        }else{
+
         const right=size.width-(size.width>700?inset+10:8),bottom=size.height-48,top=100;
         const overlaps=(a:LabelBox,b:LabelBox)=>Math.abs(a.x-b.x)<(a.w+b.w)/2+4&&Math.abs(a.y-b.y)<(a.h+b.h)/2+3;
         for(const item of items){
@@ -163,13 +180,14 @@ function SpatialLabels({graph,data,root,size,inset,onSelect,onFocus,showLabels,s
           }
           if(!placed)overflow.push(item);
         }
+        }
         const next=JSON.stringify([boxes.map(b=>[b.key,Math.round(b.x),Math.round(b.y),Math.round(b.ax),Math.round(b.ay),b.scale]),overflow.map(b=>b.key)]);
         if(next!==signature){signature=next;setLayout({boxes,overflow})}
       }
       frame=requestAnimationFrame(tick);
     };
     frame=requestAnimationFrame(tick);return()=>cancelAnimationFrame(frame);
-  },[graph,data,root,size.width,size.height,inset,showLabels,showEdgeLabels,routeIds,zoomBase,labelDensity,labelSize]);
+  },[graph,data,root,size.width,size.height,inset,showLabels,showEdgeLabels,routeIds,zoomBase,labelDensity,labelSize,fixed]);
   return <>
     <svg className="spatialLabels" width={size.width} height={size.height} aria-label="Graph labels">
       {layout.boxes.filter(b=>b.kind==='node'&&Math.hypot(b.x-b.ax,b.y-b.ay)>28).map(b=><line key={'line:'+b.key} x1={b.ax} y1={b.ay} x2={b.x} y2={b.y}
@@ -259,10 +277,11 @@ function SpatialConnections({graph,data,size,root,nodeMode,nodeScale,linkScale,a
           const br=Math.min(d*.49,silhouetteReach(b.shape,-ux,-uy));
           const x1=a.x+ux*ar,y1=a.y+uy*ar,x2=b.x-ux*br,y2=b.y-uy*br;
           const onRoute=l.onRoute;
-          hits.push({x1,y1,x2,y2,text:(names.get(source)||source)+' → '+l.label.replaceAll('\n',' / ')+' → '+(names.get(target)||target)});
+          hits.push({x1,y1,x2,y2,text:(names.get(source)||source)+' → '+l.label.replaceAll('\n',' / ')+' → '+(names.get(target)||target)+(l.description?' · '+l.description:'')});
           ctx.globalAlpha=routeIds.length?(onRoute?1:.15):root?.9:.56;ctx.strokeStyle=onRoute?routeColor:l.tint;ctx.fillStyle=onRoute?routeColor:l.tint;
           ctx.lineWidth=Math.max(.8,Math.min(4,linkScale*l.weight*(onRoute?3.8:root?1.8:1.05)));
-          ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
+          ctx.setLineDash(onRoute?[]:l.pattern==='dashed'?[7,5]:l.pattern==='dotted'?[1,5]:[]);
+          ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();ctx.setLineDash([]);
           if(onRoute||(!routeIds.length&&(root||arrow>0))){
             const length=Math.min(Math.max(1,d-ar-br),Math.max(5,arrow*.055));
             const reverse=onRoute&&routeIds.some((id,i)=>id===target&&routeIds[i+1]===source);
@@ -291,10 +310,11 @@ function SpatialConnections({graph,data,size,root,nodeMode,nodeScale,linkScale,a
   return <canvas ref={canvas} className="spatialConnections" aria-hidden="true"/>;
 }
 export default function SpatialGraph(props:Props){
-  const {nodes,edges,root,selected,colors,degrees,hidden,nodeGroups,nodeScale,linkScale,nodeMode,labelMode,linkMode,linkWidth,arrow,showLabels,showEdgeLabels,labelInset,labelDensity,labelSize,fly,apiRef,onSelect,onFocus,onHover,onEdgeHover,routeIds,routeClaimIds,linkColors}=props;
+  const {nodes,edges,root,selected,colors,degrees,hidden,nodeGroups,nodeScale,linkScale,nodeMode,labelMode,linkMode,linkWidth,arrow,showLabels,showEdgeLabels,labelInset,labelDensity,labelSize,layoutMode,apiRef,onSelect,onFocus,onHover,onEdgeHover,routeIds,routeClaimIds,linkColors}=props;
   const host=useRef<HTMLDivElement>(null);
   const graph=useRef<ForceGraphMethods<Datum,Link>|undefined>(undefined);
   const labelZoomBase=useRef(0);
+  const fixedPositions=useRef(new Map<string,Point>());
   const baselineTimer=useRef<ReturnType<typeof setTimeout>|undefined>(undefined);
   const captureFitZoom=useCallback(()=>{
     clearTimeout(baselineTimer.current);
@@ -358,20 +378,20 @@ export default function SpatialGraph(props:Props){
       }
     }
     const ns=nodes.filter(n=>n.id===root||routeIds.includes(n.id)||!hidden.has(nodeGroups.get(n.id)||'')).map(n=>{
-      const p=points.get(n.id);
+      const p=(layoutMode==='fixed'?fixedPositions.current.get(n.id):undefined)||points.get(n.id);
       return {id:n.id,name:n.name,tint:colors.get(n.id)||'#8895a5',degree:degrees.get(n.id)||0,ring:rings.get(n.id)??-1,
         ...(p?{x:p.x,y:p.y,z:p.z,fx:p.x,fy:p.y,fz:p.z}:{})};
     });
     const ids=new Set(ns.map(n=>n.id));
     // One rendered link per directed pair. Multiple relationship types remain
     // visible in its label without stacking coincident cylinders and arrows.
-    const pairs=new Map<string,{source:string;target:string;types:Set<string>;evidence:boolean}>();
+    const pairs=new Map<string,{source:string;target:string;types:Set<string>;evidence:boolean;claims:Edge[]}>();
     for(const e of edges){
       if(!ids.has(e.source)||!ids.has(e.target)||e.source===e.target)continue;
       const key=JSON.stringify([e.source,e.target]);
       let pair=pairs.get(key);
-      if(!pair){pair={source:e.source,target:e.target,types:new Set(),evidence:false};pairs.set(key,pair)}
-      pair.types.add(e.type);
+      if(!pair){pair={source:e.source,target:e.target,types:new Set(),evidence:false,claims:[]};pairs.set(key,pair)}
+      pair.types.add(e.type);pair.claims.push(e);
       pair.evidence ||= e.props.verification_status==='Reviewed'||e.props.verification_status==='Verified';
     }
     const chosen=routeEdges(edges,routeIds,new Map(nodes.map(n=>[n.id,n])),routeClaimIds);
@@ -379,31 +399,94 @@ export default function SpatialGraph(props:Props){
       const types=[...p.types].sort(),type=types.join(' / ');
       const routeTypes=types.filter(type=>chosen.has(routeEdgeKey({source:p.source,target:p.target,type})));
       const labelTypes=routeIds.length&&routeTypes.length?routeTypes:types;
+      const relevant=p.claims.filter(e=>labelTypes.includes(e.type));
+      const patterns=relevant.map(edgePattern);
+      const pattern:EdgePattern=patterns.includes('solid')?'solid':patterns.includes('dashed')?'dashed':'dotted';
+      const description=[...new Set(relevant.map(edgeDescription).filter(Boolean))].join(' | ');
       const base=linkMode==='type'?(linkColors[types[0]]||'#8796bc'):linkMode==='evidence'?(p.evidence?'#79b7a4':'#8796a8'):'#8796a8';
       return {source:p.source,target:p.target,type,label:labelTypes.map(t=>t.replaceAll('_',' ')).join('\n'),
-        onRoute:routeTypes.length>0,tint:base,weight:linkWidth==='degree'?Math.min(3,.7+Math.log2(1+(degrees.get(p.source)||0))/3):1};
+        onRoute:routeTypes.length>0,pattern,description,tint:base,weight:linkWidth==='degree'?Math.min(3,.7+Math.log2(1+(degrees.get(p.source)||0))/3):1};
     });
     return {nodes:ns,links};
-  },[nodes,edges,root,colors,degrees,hidden,nodeGroups,linkColors,linkMode,linkWidth,routeIds,routeClaimIds]);
+  },[nodes,edges,root,colors,degrees,hidden,nodeGroups,linkColors,linkMode,linkWidth,routeIds,routeClaimIds,layoutMode]);
+  const currentData=useRef(graphData);
+  currentData.current=graphData;
   useEffect(()=>{
     const controls:SpatialControls={
       fit:()=>{graph.current?.zoomToFit(450,55);captureFitZoom()},
-      zoom:(factor)=>{
+      overview:()=>{
+        const g=graph.current;if(!g)return null;
+        const camera=g.camera() as unknown as {position:Point;fov:number;aspect:number};
+        const target=(g.controls() as {target:Point}).target;
+        const p=camera.position;
+        const length=Math.hypot(target.x-p.x,target.y-p.y,target.z-p.z)||1;
+        const f={x:(target.x-p.x)/length,y:(target.y-p.y)/length,z:(target.z-p.z)/length};
+        const flat=Math.hypot(f.x,f.z)||1;
+        const right={x:-f.z/flat,y:0,z:f.x/flat};
+        const up={x:-f.y*f.x/flat,y:flat,z:-f.y*f.z/flat};
+        const dot=(a:Point,b:Point)=>a.x*b.x+a.y*b.y+a.z*b.z;
+        const project=(v:Point)=>({x:dot(v,right),y:dot(v,up)});
+        const points=new Map<string,{x:number;y:number}>();
+        for(const [id,v] of fixedPositions.current)points.set(id,project(v));
+        for(const n of currentData.current.nodes){
+          if(n.x!==undefined&&n.y!==undefined&&n.z!==undefined)points.set(n.id,project({x:n.x,y:n.y,z:n.z}));
+        }
+        const halfHeight=length*Math.tan((camera.fov||50)*Math.PI/360);
+        return {points,target:project(target),halfHeight,halfWidth:halfHeight*(camera.aspect||1)};
+      },
+      panOverview:(dx,dy)=>{
+        const g=graph.current;if(!g)return;
+        const p=(g.camera() as unknown as {position:Point}).position;
+        const t=(g.controls() as {target:Point}).target;
+        const len=Math.hypot(t.x-p.x,t.y-p.y,t.z-p.z)||1;
+        const fx=(t.x-p.x)/len,fy=(t.y-p.y)/len,fz=(t.z-p.z)/len,flat=Math.hypot(fx,fz)||1;
+        const x=(-fz/flat)*dx+(-fy*fx/flat)*dy,y=flat*dy,z=(fx/flat)*dx+(-fy*fz/flat)*dy;
+        g.cameraPosition({x:p.x+x,y:p.y+y,z:p.z+z},{x:t.x+x,y:t.y+y,z:t.z+z},0);
+      },
+      orbit:(dx,dy)=>{
+        const g=graph.current;if(!g)return;
+        const p=(g.camera() as unknown as {position:Point}).position,t=(g.controls() as {target:Point}).target;
+        const x=p.x-t.x,y=p.y-t.y,z=p.z-t.z,r=Math.max(.01,Math.hypot(x,y,z));
+        const az=Math.atan2(x,z)-dx*Math.PI*2;
+        const el=Math.max(-1.45,Math.min(1.45,Math.asin(Math.max(-1,Math.min(1,y/r)))+dy*Math.PI));
+        g.cameraPosition({x:t.x+r*Math.cos(el)*Math.sin(az),y:t.y+r*Math.sin(el),
+          z:t.z+r*Math.cos(el)*Math.cos(az)},t,0);
+      },
+      pan:(dx,dy)=>{
+        const g=graph.current;if(!g)return;
+        const camera=g.camera() as unknown as PerspectiveCamera,p=camera.position,t=(g.controls() as {target:Point}).target;
+        const forward=new Vector3(t.x-p.x,t.y-p.y,t.z-p.z),distance=forward.length();forward.normalize();
+        const right=new Vector3().crossVectors(forward,new Vector3(0,1,0)).normalize();
+        const up=new Vector3().crossVectors(right,forward).normalize();
+        const height=2*distance*Math.tan((camera.fov||50)*Math.PI/360);
+        const shift=right.multiplyScalar(-dx*height*(camera.aspect||1)).addScaledVector(up,dy*height);
+        g.cameraPosition({x:p.x+shift.x,y:p.y+shift.y,z:p.z+shift.z},
+          {x:t.x+shift.x,y:t.y+shift.y,z:t.z+shift.z},0);
+      },
+      pickAt:(x,y)=>{
+        const g=graph.current,el=host.current;if(!g||!el)return null;
+        const camera=g.camera() as unknown as PerspectiveCamera;
+        camera.updateMatrixWorld();
+        const w=el.clientWidth,h=el.clientHeight;
+        let best=26,id:string|null=null,depth=Infinity;
+        for(const n of currentData.current.nodes){
+          const pos=n.x!==undefined&&n.y!==undefined&&n.z!==undefined?{x:n.x,y:n.y,z:n.z}:fixedPositions.current.get(n.id);
+          if(!pos)continue;
+          const p=new Vector3(pos.x,pos.y,pos.z).project(camera);
+          if(p.z < -1||p.z>1)continue;
+          const distance=Math.hypot((p.x*.5+.5-x)*w,(-p.y*.5+.5-y)*h);
+          if(distance<best-1||(Math.abs(distance-best)<=1&&p.z<depth)){best=distance;depth=p.z;id=n.id}
+        }
+        return id;
+      },
+      zoom:(factor,duration=200)=>{
         const g=graph.current;if(!g)return;
         const cam=g.camera() as unknown as {position:Point};
         const ctl=g.controls() as {target:Point};
         const p=cam.position,t=ctl.target;
-        g.cameraPosition({x:t.x+(p.x-t.x)/factor,y:t.y+(p.y-t.y)/factor,z:t.z+(p.z-t.z)/factor},t,200);
+        g.cameraPosition({x:t.x+(p.x-t.x)/factor,y:t.y+(p.y-t.y)/factor,z:t.z+(p.z-t.z)/factor},t,duration);
       },
-      move:(x,y,z)=>{
-        const g=graph.current;if(!g)return;
-        const p=(g.camera() as unknown as {position:Point}).position;
-        const t=(g.controls() as {target:Point}).target;
-        const dx=t.x-p.x,dy=t.y-p.y,dz=t.z-p.z,len=Math.hypot(dx,dy,dz)||1;
-        const fx=dx/len,fy=dy/len,fz=dz/len,flat=Math.hypot(fx,fz)||1;
-        const mx=fx*z+(-fz/flat)*x,my=fy*z+y,mz=fz*z+(fx/flat)*x;
-        g.cameraPosition({x:p.x+mx,y:p.y+my,z:p.z+mz},{x:t.x+mx,y:t.y+my,z:t.z+mz},0);
-      }
+
     };
     apiRef.current=controls;return()=>{apiRef.current=null};
   },[apiRef,captureFitZoom]);
@@ -426,28 +509,7 @@ export default function SpatialGraph(props:Props){
     },120);
     return()=>{clearTimeout(timer);clearTimeout(baselineTimer.current)};
   },[graphData,root,nodes.length,size.width,size.height,routeIds,captureFitZoom]);
-  useEffect(()=>{
-    if(!fly)return;
-    const keys=new Set<string>();let frame=0;
-    const valid=new Set(['w','a','s','d','q','e']);
-    const down=(e:KeyboardEvent)=>{
-      if((e.target as HTMLElement)?.closest('input,select,textarea,button,[contenteditable=true]'))return;
-      const k=e.key.toLowerCase();if(valid.has(k)){e.preventDefault();keys.add(k)}
-    };
-    const up=(e:KeyboardEvent)=>keys.delete(e.key.toLowerCase());
-    const blur=()=>keys.clear();
-    let last=0;
-    const tick=(time:number)=>{
-      const speed=Math.min(2,(time-(last||time))/16)*1.8;last=time;
-      if(keys.size)apiRef.current?.move(((keys.has('d')?1:0)-(keys.has('a')?1:0))*speed,
-        ((keys.has('e')?1:0)-(keys.has('q')?1:0))*speed,
-        ((keys.has('w')?1:0)-(keys.has('s')?1:0))*speed);
-      frame=requestAnimationFrame(tick);
-    };
-    window.addEventListener('keydown',down);window.addEventListener('keyup',up);window.addEventListener('blur',blur);
-    frame=requestAnimationFrame(tick);
-    return()=>{cancelAnimationFrame(frame);window.removeEventListener('keydown',down);window.removeEventListener('keyup',up);window.removeEventListener('blur',blur)};
-  },[fly,apiRef]);
+
   const lastClick=useRef({id:'',time:0});
   function selectNode(id:string){
     const now=Date.now(),last=lastClick.current;
@@ -456,7 +518,7 @@ export default function SpatialGraph(props:Props){
   }
   return <div className="spatialCanvas" ref={host} aria-label="Interactive 3D graph">
     <ForceGraph3D<Datum,Link> ref={graph} graphData={graphData} width={size.width} height={size.height}
-      backgroundColor="#303b46" controlType="orbit" showNavInfo={false} enableNodeDrag={!root}
+      backgroundColor="#303b46" controlType="orbit" showNavInfo={false} enableNodeDrag={layoutMode==='original'&&!root&&!routeIds.length}
       nodeColor={n=>routeIds.length&&!routeIds.includes(n.id)?dimNodeColor(n.tint):n.tint}
       nodeVal={n=>(n.id===root?12:nodeMode==='degree'?Math.min(8,1.2+Math.sqrt(n.degree)*.45):2)*nodeScale*(routeIds.includes(n.id)?5:1)}
       nodeRelSize={3} nodeOpacity={1} nodeResolution={12}
@@ -464,11 +526,22 @@ export default function SpatialGraph(props:Props){
       linkVisibility={false} linkColor={l=>l.tint} linkWidth={l=>Math.max(.45,linkScale*(root?1.35:.7)*l.weight)} linkOpacity={root?.95:.55}
       linkDirectionalArrowLength={0} linkDirectionalArrowRelPos={.9}
       linkLabel={l=>escapeHtml(l.label).replaceAll('\n','<br>')}
-      cooldownTicks={root?2:140} onEngineStop={()=>{if(!root){graph.current?.zoomToFit(450,55);captureFitZoom()}}}
+      cooldownTicks={root||routeIds.length?2:140} onEngineStop={()=>{
+        if(root||routeIds.length){
+          graph.current?.zoomToFit(450,55);captureFitZoom();return;
+        }
+        for(const n of graphData.nodes){
+          if(n.x===undefined||n.y===undefined||n.z===undefined)continue;
+          const p={x:n.x,y:n.y,z:n.z};
+          fixedPositions.current.set(n.id,p);
+          if(layoutMode==='fixed'){n.fx=p.x;n.fy=p.y;n.fz=p.z}
+        }
+        graph.current?.zoomToFit(450,55);captureFitZoom();
+      }}
       onNodeClick={n=>selectNode(String(n.id))} onNodeHover={n=>onHover(n?String(n.id):'')}
     />
     <SpatialConnections graph={graph} data={graphData} size={size} root={root} nodeMode={nodeMode} nodeScale={nodeScale} linkScale={linkScale} arrow={arrow} onEdgeHover={onEdgeHover} routeIds={routeIds}/>
     {(showLabels||showEdgeLabels)&&(Boolean(root)||labelMode!=='none')&&<SpatialLabels graph={graph} data={graphData} root={root} size={size}
-      inset={labelInset} onSelect={selectNode} onFocus={onFocus} showLabels={showLabels} showEdgeLabels={showEdgeLabels} routeIds={routeIds} zoomBase={labelZoomBase} labelDensity={labelDensity} labelSize={labelSize}/>}
+      inset={labelInset} onSelect={selectNode} onFocus={onFocus} showLabels={showLabels} showEdgeLabels={showEdgeLabels} routeIds={routeIds} zoomBase={labelZoomBase} labelDensity={labelDensity} labelSize={labelSize} fixed={layoutMode==='fixed'}/>}
   </div>;
 }

@@ -9,6 +9,7 @@ const sections: {id:Section; label:string}[] = [
   {id:'graph',label:'Graph Explorer'}, {id:'tree',label:'Decision Tree'},
   {id:'route',label:'Path Finder'}, {id:'book',label:'Technique Library'}, {id:'activity',label:'My Training'}
 ];
+type RouteStep = {from:string;technique:Node;result:Node|null;defenses:Node[];start_evidence:Record<string,unknown>;result_evidence:Record<string,unknown>;reaction?:Node;response?:Node;reaction_edge?:Record<string,unknown>;response_edge?:Record<string,unknown>};
 type Skill = {id:string; context:string; side:string; intent:string; level:number};
 type Attempt = {date:string; partner:string; position:string; technique:string; response:string; success:boolean; resistance:string; followup:string; notes:string};
 type Plan = {name:string; nodes:Node[]; conditions?:string[]; fallback?:Node|null};
@@ -18,9 +19,9 @@ const levels=['Unexplored','Recognized','Understood','Drilled','Practiced','Reli
 const nice=(s:string)=>s.toLowerCase().replaceAll('_',' ').replace(/^./,c=>c.toUpperCase());
 const start='POS-CLOSED-GUARD';
 
-function Picker({label,onPick,selected,positionsOnly=false}:{label:string;onPick:(n:Node)=>void;selected?:Node|null;positionsOnly?:boolean}) {
+function Picker({label,onPick,selected,positionsOnly=false,reactionsOnly=false}:{label:string;onPick:(n:Node)=>void;selected?:Node|null;positionsOnly?:boolean;reactionsOnly?:boolean}) {
   const [q,setQ]=useState(''),[results,setResults]=useState<Node[]>([]),[open,setOpen]=useState(false);
-  useEffect(()=>{if(!open)return; const t=setTimeout(()=>{api<Node[]>('/api/graph/search?q='+encodeURIComponent(q)+'&limit=30').then(r=>setResults(positionsOnly?r.filter(n=>n.label==='Position'):r)).catch(()=>setResults([]));},180);return()=>clearTimeout(t)},[q,open,positionsOnly]);
+  useEffect(()=>{if(!open)return; const t=setTimeout(()=>{api<Node[]>('/api/graph/search?q='+encodeURIComponent(q)+'&limit=100&label='+ (positionsOnly?'Position':reactionsOnly?'OpponentReaction':'')).then(r=>setResults(positionsOnly?r.filter(n=>n.label==='Position'):reactionsOnly?r.filter(n=>n.label==='OpponentReaction'):r)).catch(()=>setResults([]));},180);return()=>clearTimeout(t)},[q,open,positionsOnly,reactionsOnly]);
   return <div className="picker"><label>{label}<input value={open?q:(selected?.name||'')} placeholder="Search graph…" onFocus={()=>{setOpen(true);setQ('')}} onChange={e=>setQ(e.target.value)} onBlur={()=>setTimeout(()=>setOpen(false),160)}/></label>
     {open&&<div className="pickerResults">{results.map(n=><button key={n.id} onMouseDown={()=>{onPick(n);setOpen(false)}}>{n.name}<small>{n.label}</small></button>)}</div>}</div>;
 }
@@ -50,11 +51,11 @@ export default function Home() {
   const [error,setError]=useState(''),[inspector,setInspector]=useState(false);
   const [learning,setLearning]=useState<Learning>(emptyLearning),[ready,setReady]=useState(false);
   const [treeRoot,setTreeRoot]=useState<Node|null>(null);
-  const [from,setFrom]=useState<Node|null>(null),[target,setTarget]=useState<Node|null>(null);
+  const [from,setFrom]=useState<Node|null>(null),[target,setTarget]=useState<Node|null>(null),[pathReaction,setPathReaction]=useState<Node|null>(null);
   const [mode,setMode]=useState('shortest'),[depth,setDepth]=useState(3),[pathContext,setPathContext]=useState<'any'|'gi'|'nogi'>('gi'),[unverified,setUnverified]=useState(false);
   const [rules,setRules]=useState(''),[version,setVersion]=useState(''),[age,setAge]=useState(''),[belt,setBelt]=useState('');
   const [excluded,setExcluded]=useState<Node[]>([]),[categories,setCategories]=useState<string[]>([]);
-  const [routes,setRoutes]=useState<{transitions:number;steps:{from:string;technique:Node;result:Node|null;defenses:Node[];start_evidence:Record<string,unknown>;result_evidence:Record<string,unknown>}[]}[]|null>(null);
+  const [routes,setRoutes]=useState<{transitions:number;steps:RouteStep[]}[]|null>(null);
   const [libPosition,setLibPosition]=useState<Node|null>(null),[libInstructor,setLibInstructor]=useState(''),[libSource,setLibSource]=useState(''),[libDifficulty,setLibDifficulty]=useState(''),[libSort,setLibSort]=useState('name'),[libSkill,setLibSkill]=useState('');
   const [libQ,setLibQ]=useState(''),[libCat,setLibCat]=useState(''),[libContext,setLibContext]=useState(''),[libOffset,setLibOffset]=useState(0),[library,setLibrary]=useState<Node[]>([]);
   const [trainingTab,setTrainingTab]=useState('skills'),[skillContext,setSkillContext]=useState('gi'),[side,setSide]=useState('bottom'),[intent,setIntent]=useState('offense'),[level,setLevel]=useState(0);
@@ -81,15 +82,15 @@ export default function Home() {
     setSection('graph');setInspector(false);setError('');
     setSelected(id);setFocusRequest({id,serial:Date.now()});
   }
-  function exploreRoute(steps:{from:string;technique:Node;result:Node|null;start_evidence:Record<string,unknown>;result_evidence:Record<string,unknown>}[]){
+  function exploreRoute(steps:RouteStep[]){
     const ids:string[]=[];
-    for(const step of steps)for(const id of [step.from,step.technique.id,step.result?.id]){
+    for(const step of steps)for(const id of [step.from,step.technique.id,step.reaction?.id,step.response?.id,step.result?.id]){
       if(id&&ids[ids.length-1]!==id)ids.push(id);
     }
     if(!ids.length)return;
-    const claimIds=steps.flatMap(s=>[s.start_evidence.claim_id,s.result_evidence.claim_id])
+    const claimIds=steps.flatMap(s=>[s.start_evidence.claim_id,s.reaction_edge?.claim_id,s.response_edge?.claim_id,s.result_evidence.claim_id])
       .filter((id):id is string=>typeof id==='string'&&Boolean(id));
-    setFocusRequest({id:ids[0],serial:Date.now(),route:ids,claimIds,context:pathContext==='any'?'all':pathContext});
+    setFocusRequest({id:ids[0],serial:Date.now(),route:ids,claimIds,context:pathContext==='any'?undefined:pathContext});
     setSection('graph');setInspector(false);setError('');
   }
   function navigate(id:Section){setSection(id);setInspector(false);setError('')}
@@ -115,8 +116,9 @@ export default function Home() {
   async function runPath(){
     setError('');setRoutes(null);
     if(!from||!target){setError('Choose a starting position and target.');return}
+    if(pathReaction&&(rules||version||age||belt||mode==='ruleset')){setError('Reaction routes do not yet support ruleset constraints. Clear those constraints to continue.');return}
     const proficiency=Object.fromEntries(learning.skills.filter(s=>pathContext==='any'||s.context===pathContext).map(s=>[s.id,Math.max(s.level+1,...learning.skills.filter(x=>x.id===s.id&&(pathContext==='any'||x.context===pathContext)).map(x=>x.level+1))]));
-    try {const r=await api<{routes:NonNullable<typeof routes>}>('/api/paths/find',{start:from.id,target:target.id,context:pathContext,mode,max_depth:depth,include_unverified:unverified,proficiency,excluded:excluded.map(n=>n.id),categories,ruleset:rules,version,age,belt});setRoutes(r.routes)}
+    try {const r=await api<{routes:NonNullable<typeof routes>}>('/api/paths/find',{start:from.id,target:target.id,reaction:pathReaction?.id||'',context:pathContext,mode,max_depth:depth,include_unverified:unverified,proficiency,excluded:excluded.map(n=>n.id),categories,ruleset:rules,version,age,belt});setRoutes(r.routes)}
     catch{setError('Path search could not be completed.')}
   }
   const title=sections.find(s=>s.id===section)!.label;
@@ -134,6 +136,8 @@ export default function Home() {
         {section==='tree'&&<section className="panel"><h2>Decision branches</h2><Picker label="Starting position" selected={treeRoot||((detail?.label==='Position')?detail:null)} positionsOnly onPick={setTreeRoot}/>
           {(treeRoot||(detail?.label==='Position'?detail:null))?<TreeBranch node={(treeRoot||detail)!} depth={0} ancestors={[]} onSelect={id=>openGraph(id)}/>:<p className="muted">Select a starting position to explore.</p>}</section>}
         {section==='route'&&<section className="panel"><h2>Find a route</h2><div className="formGrid"><Picker label="Starting position" selected={from} onPick={setFrom} positionsOnly/><Picker label="Target position or technique" selected={target} onPick={setTarget}/></div>
+          <div className="formGrid"><Picker label="Opponent reaction (optional, first transition)" selected={pathReaction} onPick={setPathReaction} reactionsOnly/>{pathReaction&&<button onClick={()=>setPathReaction(null)}>Clear reaction</button>}</div>
+          {pathReaction&&<p className="muted">Branches are scoped to the triggering technique. Source-listed branches require Include unverified evidence.</p>}
           <div className="formGrid"><label>Optimization<select value={mode} onChange={e=>setMode(e.target.value)}>{[['shortest','Shortest path'],['personal','Strongest personal game'],['defensive','Defensive route'],['alternatives','Explore alternatives'],['ruleset','Ruleset constrained']].map(([v,l])=><option key={v} value={v}>{l}</option>)}</select></label>
           <label>Training context<select value={pathContext} onChange={e=>setPathContext(e.target.value as 'any'|'gi'|'nogi')}><option value="any">Any</option><option value="gi">Gi</option><option value="nogi">No-Gi</option></select></label>
           <label>Maximum transitions<input type="number" min={1} max={6} value={depth} onChange={e=>setDepth(Math.min(6,Math.max(1,+e.target.value)))}/></label></div>
@@ -143,8 +147,10 @@ export default function Home() {
           <details><summary>Ruleset constraints</summary><div className="formGrid">{[['Organization',rules,setRules],['Version',version,setVersion],['Age division',age,setAge],['Belt',belt,setBelt]].map(([l,v,set])=><label key={l as string}>{l as string}<input value={v as string} onChange={e=>(set as (s:string)=>void)(e.target.value)}/></label>)}</div></details>
           <label className="check"><input type="checkbox" checked={unverified} onChange={e=>setUnverified(e.target.checked)}/> Include unverified evidence</label>
           <button className="primary" onClick={runPath}>Find routes <Icon name="route" size={17}/></button>
-          {routes!==null&&<div className="routeResults"><h3>Route results</h3>{routes.length===0?<p className="muted">No supported route matches these constraints.</p>:routes.map((r,i)=><div className="routeResult" key={i}><b>Route {i+1} · {r.transitions} transitions</b><button onClick={()=>exploreRoute(r.steps)}>Explore route in graph</button>{r.steps.map((s,j)=><div key={j}><button className="textButton" onClick={()=>openGraph(s.technique.id)}>{s.technique.name}</button> → {(s.result?.name||'Target technique')}<small>{String(s.start_evidence.verification_status||'Unverified')+' start · '+String(s.result_evidence.verification_status||'Unknown')+' result'}</small>
-          {s.defenses.length>0&&<small>Documented defenses · {s.defenses.map(d=>d.name).join(', ')}</small>}
+          {routes!==null&&<div className="routeResults"><h3>Route results</h3>{routes.length===0?<p className="muted">No supported route matches these constraints.</p>:routes.map((r,i)=><div className="routeResult" key={i}><b>Route {i+1} · {r.transitions} transitions</b><button onClick={()=>exploreRoute(r.steps)}>Explore route in graph</button>{r.steps.map((s,j)=><div key={j}><button className="textButton" onClick={()=>openGraph(s.technique.id)}>{s.technique.name}</button>{s.reaction&&<> → {s.reaction.name} → <button className="textButton" onClick={()=>openGraph(s.response!.id)}>{s.response?.name}</button></>} → {(s.result?.name||'Target technique')}<small>{String(s.start_evidence.verification_status||'Unverified')+' start · '+String(s.result_evidence.verification_status||'Unknown')+' result'}</small>
+          {typeof s.response_edge?.condition==='string'&&<small>Branch condition · {String(s.response_edge.condition)}</small>}
+          {!s.reaction&&s.defenses.length>0&&<small>Documented defenses · {s.defenses.map(d=>d.name).join(', ')}</small>}
+          {typeof s.response_edge?.source_url==='string'&&<a className="sourceLink" href={s.response_edge.source_url} target="_blank" rel="noreferrer">Reaction source <Icon name="external" size={13}/></a>}
           {typeof s.result_evidence.source_url==='string'&&<a className="sourceLink" href={s.result_evidence.source_url} target="_blank" rel="noreferrer">Route source <Icon name="external" size={13}/></a>}</div>)}</div>)}</div>}
         </section>}
         {section==='book'&&<section className="panel"><h2>Technique catalogue</h2><div className="formGrid"><label>Search<input value={libQ} onChange={e=>{setLibQ(e.target.value);setLibOffset(0)}} placeholder="Technique name"/></label>
@@ -190,6 +196,15 @@ export default function Home() {
         <div className="infoSection"><h3>Overview</h3><p>{detail.description||'Explore the connected entities to see the documented context for this entry.'}</p>
           <div className="facts"><div><span>Category</span><b>{detail.category||detail.label}</b></div><div><span>Applicability</span><b>{detail.applicability==='both'?'Gi & No-Gi':detail.applicability||'Unknown'}</b></div>
           <div><span>Evidence</span><b>{detail.verification_status||'Unknown'}</b></div></div></div>
+        {detail.label==='Technique'&&rels.some(r=>r.source===detail.id&&r.type==='RESULTS_IN')&&
+          <div className="infoSection"><h3>Resulting positions</h3>
+            <div className="related">{rels.filter(r=>r.source===detail.id&&r.type==='RESULTS_IN'&&r.neighbor.label==='Position').map((r,i)=>
+              <div key={i} className="record">
+                <button className="textButton" onClick={()=>setSelected(r.neighbor.id)}>{r.neighbor.name}</button>
+                <small>{r.props.outcome_stage==='follow_up'?'After a follow-up':'Possible landing'}</small>
+                {r.props.condition&&<p>{String(r.props.condition)}</p>}
+                {r.props.source_url&&<a className="sourceLink" href={String(r.props.source_url)} target="_blank" rel="noreferrer">Reference <Icon name="external" size={12}/></a>}
+              </div>)}</div></div>}
         <div className="infoSection"><h3>Connected entities <em>{rels.filter(r=>!['DOCUMENTS','DOCUMENTED_BY'].includes(r.type)).length}</em></h3>
           <div className="related">{rels.filter(r=>!['DOCUMENTS','DOCUMENTED_BY'].includes(r.type)).slice(0,10).map((r,i)=><button key={i} onClick={()=>{setSelected(r.neighbor.id)}}><i style={{background:color(r.neighbor)}}/><span><b>{r.neighbor.name}</b><small>{nice(r.type)}</small></span><Icon name="chevron" size={14}/></button>)}</div>
           {!rels.some(r=>!['DOCUMENTS','DOCUMENTED_BY'].includes(r.type))&&<p className="muted">No documented connections yet.</p>}

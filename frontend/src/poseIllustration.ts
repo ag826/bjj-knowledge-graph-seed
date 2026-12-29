@@ -61,7 +61,7 @@ const poses:Record<string,Pose>={
 const positionMap:Record<string,string>={
   'POS-STANDING':'standing','POS-CLINCH':'standing','POS-CLOSED-GUARD':'closed','POS-CLOSED-GUARD-TOP':'closed',
   'POS-OPEN-GUARD':'open','POS-OPEN-GUARD-TOP':'open','POS-HALF-GUARD':'half','POS-HALF-GUARD-TOP':'half',
-  'POS-KNEE-SHIELD':'half','POS-DEEP-HALF':'half','POS-BUTTERFLY-GUARD':'butterfly','POS-SEATED-GUARD':'seated',
+  'POS-KNEE-SHIELD':'kneeShield','POS-DEEP-HALF':'deepHalf','POS-RUBBER-GUARD':'rubber','POS-BUTTERFLY-GUARD':'butterfly','POS-SEATED-GUARD':'seated',
   'POS-MOUNT':'mount','POS-S-MOUNT':'mount','POS-SIDE-CONTROL':'side','POS-KESA-GATAME':'side',
   'POS-NORTH-SOUTH':'side','POS-BACK-CONTROL':'back','POS-BACK-TAKEN':'back','POS-TURTLE':'turtle',
 };
@@ -170,7 +170,46 @@ const lowTop:Athlete={...guardTop,
   elbows:pair(V(.21,.46,-.34),V(.21,.46,.34)),
   wrists:pair(V(-.04,.41,-.24),V(-.04,.41,.24))};
 
+// Guard-specific endpoints. These are authored schematics based on the
+// publicly described positions, not reconstructions of third-party footage.
+const butterflyBottom:Athlete={...seated,
+  knees:pair(V(-.28,.51,-.47),V(-.28,.51,.47)),
+  ankles:pair(V(.13,.43,-.16),V(.13,.43,.16))};
+const butterflyTop:Athlete=translated(guardTop,[-.12,0,0]);
+const halfTop:Athlete={...lowTop,
+  head:V(.02,.87,.08),shoulder:V(.22,.65,.12),hip:V(.64,.47,.22),
+  knees:pair(V(.35,.15,.04),V(.72,.14,.58)),
+  ankles:pair(V(.58,.09,-.08),V(1.06,.09,.63))};
+const halfRecovered:Athlete={...halfBottom,
+  head:V(-1,.32,-.18),shoulder:V(-.68,.29,-.15),hip:V(-.04,.25,-.1),
+  knees:pair(V(.28,.49,-.31),V(.32,.24,.19)),
+  ankles:pair(V(.58,.27,.09),V(.57,.1,-.14))};
+const kneeShieldBottom:Athlete={...halfRecovered,
+  knees:pair(V(.23,.68,-.35),V(.32,.25,.19)),
+  ankles:pair(V(.58,.55,.1),V(.57,.1,-.14))};
+const deepHalfBottom:Athlete={...halfRecovered,
+  head:V(-.05,.27,-.38),shoulder:V(-.37,.25,-.32),hip:V(-.84,.23,-.22),
+  elbows:pair(V(-.23,.43,-.35),V(-.18,.38,-.06)),
+  wrists:pair(V(.12,.46,-.12),V(.12,.42,.05)),
+  knees:pair(V(.02,.46,-.18),V(.02,.24,.23)),
+  ankles:pair(V(.48,.29,.12),V(.43,.11,-.13))};
+const deepHalfTop:Athlete={...halfTop,
+  head:V(-.05,.88,.17),shoulder:V(.16,.67,.15),hip:V(.48,.45,.22),
+  knees:pair(V(.23,.17,-.06),V(.74,.14,.48)),
+  ankles:pair(V(.5,.09,-.09),V(1.12,.09,.5))};
+const rubberBottom:Athlete={...guardBottom,
+  knees:pair(V(.23,.72,-.37),V(.35,.46,.37)),
+  ankles:pair(V(.44,.73,.22),V(.55,.59,.15)),
+  elbows:pair(V(-.36,.45,-.34),V(-.28,.48,.35)),
+  wrists:pair(V(-.03,.55,-.19),V(.04,.59,.17))};
+const rubberTop:Athlete={...lowTop,
+  head:V(.24,.73,.04),shoulder:V(.47,.62,.04),hip:V(.91,.36,.04)};
 Object.assign(poses,{
+  butterfly:{name:'Butterfly guard',athletes:[butterflyBottom,butterflyTop]},
+  half:{name:'Half guard',athletes:[halfRecovered,halfTop]},
+  kneeShield:{name:'Knee shield',athletes:[kneeShieldBottom,halfTop]},
+  deepHalf:{name:'Deep half guard',athletes:[deepHalfBottom,deepHalfTop]},
+  rubber:{name:'Rubber guard',athletes:[rubberBottom,rubberTop]},
   dlr:{name:'De la Riva guard',athletes:[dlr,standingGuard]},
   reverseDlr:{name:'Reverse De la Riva guard',athletes:[reverseDlr,standingGuard]},
   spider:{name:'Spider guard',athletes:[spider,guardTop]},
@@ -337,7 +376,91 @@ const frontControl:TechniqueMotion={frames:[
   frame('Front control',{...headBottom,head:V(-.83,.35,-.1)},
     {...headTop,head:V(-.94,.74),shoulder:V(-.58,.68)})
 ]};
+const butterflyToHalf:TechniqueMotion={frames:[
+  frame('Butterfly guard',butterflyBottom,butterflyTop),
+  frame('Guard shifts to one side',{...halfRecovered,hip:V(-.29,.29,-.08),
+    shoulder:V(-.74,.46,-.1),head:V(-.98,.65,-.1)},halfTop),
+  frame('Half guard',halfRecovered,halfTop)
+]};
+const butterflyToDeepHalf:TechniqueMotion={frames:[
+  frame('Butterfly guard',butterflyBottom,butterflyTop),
+  frame('Move underneath',{...deepHalfBottom,hip:V(-.68,.26,-.2),
+    shoulder:V(-.34,.33,-.25),head:V(-.04,.36,-.3)},deepHalfTop),
+  frame('Deep half guard',deepHalfBottom,deepHalfTop)
+]};
+const butterflyToX:TechniqueMotion={frames:[
+  frame('Butterfly guard',butterflyBottom,butterflyTop),
+  frame('Leg position changes',{...xGuard,hip:V(-.48,.28,-.04),
+    shoulder:V(-.79,.38,-.04),head:V(-1.04,.43,-.04)},standingGuard),
+  frame('X-guard',xGuard,standingGuard)
+]};
+// An optional guard-context preview for the shared guillotine node.
+const guardGuillotineBottom:Athlete={...guardBottom,
+  head:V(-.58,.92,-.08),shoulder:V(-.55,.65,-.06),hip:V(-.15,.27,-.02),
+  elbows:pair(V(-.27,.71,-.22),V(-.25,.68,.18)),
+  wrists:pair(V(-.09,.79,-.08),V(-.08,.76,.05)),
+  knees:pair(V(.22,.58,-.39),V(.22,.57,.39)),
+  ankles:pair(V(.69,.43,-.18),V(.69,.43,.18))};
+const guardGuillotineTop:Athlete={...lowTop,
+  head:V(-.12,.77,.04),shoulder:V(.22,.61,.04),hip:V(.81,.36,.04),
+  elbows:pair(V(.17,.4,-.27),V(.17,.4,.3)),
+  wrists:pair(V(-.05,.38,-.2),V(-.05,.38,.21)),
+  knees:pair(V(.63,.14,-.3),V(.63,.14,.34)),
+  ankles:pair(V(1.12,.09,-.3),V(1.12,.09,.34))};
+const rubberToGuillotine:TechniqueMotion={frames:[
+  frame('Rubber guard',rubberBottom,rubberTop),
+  frame('Guard opens',{...guardGuillotineBottom,head:V(-.76,.63,-.08),
+    shoulder:V(-.63,.46,-.06),hip:V(-.13,.25,-.02)},guardGuillotineTop),
+  frame('Seated guillotine context',guardGuillotineBottom,guardGuillotineTop)
+]};
+export function guardContextMotion(id:string,position:string):TechniqueMotion|undefined {
+  return id==='TECH-GP-GUILLOTINE-CHOKE'&&position==='POS-RUBBER-GUARD'?rubberToGuillotine:undefined;
+}
+const kneeOnBellyEscape:TechniqueMotion={frames:[
+  frame('Knee on belly',supine,kneeTop),
+  frame('Turn to the side',{...halfRecovered,hip:V(.02,.26,-.08),
+    head:V(-1,.3,-.13),shoulder:V(-.68,.28,-.12),
+    knees:pair(V(.08,.49,-.35),V(.3,.26,.2))},
+    {...kneeTop,hip:V(.52,.54,.35),knees:pair(V(.24,.34,.1),V(.78,.14,.69))}),
+  frame('Knee shield recovered',kneeShieldBottom,halfTop)
+]};
+// Contextual previews for the curriculum additions. These show possible
+// movements and do not imply a guaranteed outcome.
+const standingArmDrag:TechniqueMotion={frames:[
+  frame('Standing engagement',standing(1),standing(-1)),
+  frame('Angle changes',{...standing(1),hip:V(.65,.87,-.15),shoulder:V(.42,1.37,-.19),
+    head:V(.39,1.7,-.2),wrists:pair(V(-.06,1.26,-.17),V(.03,1.23,-.06))},
+    {...standing(-1),shoulder:V(-.36,1.36,-.2),head:V(-.32,1.69,-.25),hip:V(-.75,.87,.02)}),
+  frame('Side angle',{...standing(1),hip:V(.33,.87,-.43),shoulder:V(.04,1.35,-.44),
+    head:V(-.02,1.68,-.44),wrists:pair(V(-.35,1.22,-.29),V(-.29,1.23,-.2))},
+    {...standing(-1),hip:V(-.72,.87,.03),shoulder:V(-.37,1.36,-.12),head:V(-.35,1.69,-.13)})
+]};
+const kimuraBackTake:TechniqueMotion={frames:[
+  frame('Closed guard context',guardBottom,guardTop),
+  frame('Angle toward the back',{...seated,hip:V(-.46,.29,-.2),
+    shoulder:V(-.55,.73,-.18),head:V(-.56,1.02,-.18)},lowTop),
+  frame('Back control if established',seated,seatedBackRider)
+]};
+const trianglePosture:TechniqueMotion={frames:[
+  frame('Early triangle context',triangleBottom,lowTop),
+  frame('Posture attempt',triangleBottom,{...guardTop,head:V(.46,1.04),shoulder:V(.57,.8)}),
+  frame('Posture recovered if successful',guardBottom,guardTop)
+]};
+const kneeBellySingle:TechniqueMotion={frames:[
+  frame('Knee on belly',supine,kneeTop),
+  frame('Come up',{...seated,hip:V(-.56,.29),head:V(-.62,1.12),shoulder:V(-.61,.82)},
+    {...kneeTop,hip:V(.57,.66,.48)}),
+  frame('Single-leg entry',shot,standing(-1))
+]};
 const motionMap:Record<string,TechniqueMotion>={
+  'TECH-ARM-DRAG':standingArmDrag,
+  'TECH-KIMURA-BACK-TAKE':kimuraBackTake,
+  'TECH-TRIANGLE-POSTURE-RECOVERY':trianglePosture,
+  'TECH-KNEE-ON-BELLY-SINGLE-LEG-ENTRY':kneeBellySingle,
+  'TECH-KNEE-ON-BELLY-ESCAPE':kneeOnBellyEscape,
+  'TECH-BUTTERFLY-TO-HALF-GUARD':butterflyToHalf,
+  'TECH-BUTTERFLY-TO-DEEP-HALF':butterflyToDeepHalf,
+  'TECH-GP-X-GUARD-ENTRY':butterflyToX,
   'TECH-GP-STANDING-GUARD-BREAK':guardBreak,
   'TECH-HIP-BUMP-SWEEP':sittingSweep,
   'TECH-ARMBAR-CLOSED-GUARD':closedArmbar,

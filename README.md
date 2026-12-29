@@ -48,6 +48,28 @@ Open [http://localhost:3000](http://localhost:3000). Stop the app with Ctrl+C. R
 - **Find routes** between positions and techniques using stored start and result relationships. Context and evidence settings narrow the search.
 - **Browse the technique library** and keep training notes and proficiency in your browser.
 
+## Optional hand gestures
+
+Select **Hand gestures** in the graph, then **Enable camera**. Allow camera access when the browser asks. The camera remains off until enabled.
+
+With two hands visible, controls switch automatically after a short delay.
+
+- Hold both palms open and move them together to pan.
+- Spread the palms apart to zoom in or bring them together to zoom out.
+- Turn the line between the palms to rotate the view in 3D.
+- Point at a node with one hand and pinch with the other to focus it.
+
+With one hand visible, the original controls remain available.
+
+- Open palm and move to orbit in 3D or pan in 2D.
+- Pinch thumb and index finger and move to pan.
+- Make a fist and move vertically to zoom.
+- Point at a node and hold still for about a second to focus it.
+
+Use the sensitivity slider if needed. **Stop camera** or close the panel to stop tracking. Camera frames are processed in the browser. Camera access requires localhost or HTTPS and a compatible browser. Mouse, keyboard and touch controls remain available.
+
+The frontend bundles Google's MediaPipe hand landmark model and generates its local WebAssembly files during `npm run dev` and `npm run build`. After pulling this change, run `npm install --prefix frontend` before starting the app.
+
 ## How it works
 
 The Next.js frontend renders the graph. Local development uses a FastAPI backend that queries Neo4j for nodes, relationships and routes. The GitHub Pages build uses the bundled snapshot and runs search, filtering and route finding in the browser. The API documentation is available at [http://localhost:8000/docs](http://localhost:8000/docs) while the app is running.

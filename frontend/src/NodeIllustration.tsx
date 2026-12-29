@@ -2,12 +2,25 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Edge, Node } from './lib';
 import { MannequinScene } from './mannequinScene';
-import { poseForPosition, poseForTechnique, motionForTechnique, reactionPose, referenceAthlete, type Athlete, type Vec } from './poseIllustration';
+import { poseForPosition, poseForTechnique, motionForTechnique, guardContextMotion, reactionPose, referenceAthlete, type Athlete, type Vec } from './poseIllustration';
 
 type Screen={x:number;y:number;depth:number;scale:number};
 type Primitive={depth:number;draw:()=>void};
 type Camera={yaw:number;pitch:number;zoom:number};
 const initial:Camera={yaw:.34,pitch:.38,zoom:1};
+const illustrationReferences:Record<string,string>={
+  'TECH-ARM-DRAG':'https://cheatsheets.davidveksler.com/brazilian-jiu-jitsu.html#curriculum',
+  'TECH-KIMURA-BACK-TAKE':'https://cheatsheets.davidveksler.com/brazilian-jiu-jitsu.html#curriculum',
+  'TECH-TRIANGLE-POSTURE-RECOVERY':'https://cheatsheets.davidveksler.com/brazilian-jiu-jitsu.html#curriculum',
+  'TECH-KNEE-ON-BELLY-SINGLE-LEG-ENTRY':'https://cheatsheets.davidveksler.com/brazilian-jiu-jitsu.html#curriculum',
+  'TECH-KNEE-ON-BELLY-ESCAPE':'https://cheatsheets.davidveksler.com/brazilian-jiu-jitsu.html#curriculum',
+  'POS-KNEE-SHIELD':'https://cheatsheets.davidveksler.com/brazilian-jiu-jitsu.html#curriculum',
+  'TECH-BUTTERFLY-TO-HALF-GUARD':'https://submissionsearcher.com/technique-type/butterfly-to-half-guard-transition/',
+  'TECH-BUTTERFLY-TO-DEEP-HALF':'https://submissionsearcher.com/technique-type/butterfly-to-deep-half-guard-entry/',
+  'TECH-GP-X-GUARD-ENTRY':'https://submissionsearcher.com/technique-type/butterfly-to-x-guard-transition/',
+  'POS-RUBBER-GUARD':'https://www.grapplearts.com/a-glossary-of-guards-part-1-the-closed-guard/'
+};
+
 const mix=(a:Vec,b:Vec,t:number):Vec=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t];
 const offset=(a:Vec,b:Vec,k:number):Vec=>[a[0]+b[0]*k,a[1]+b[1]*k,a[2]+b[2]*k];
 function resolvePose(node:Node,edges:Edge[],nodes:Map<string,Node>) {
@@ -212,7 +225,11 @@ function blendAthletes(a:Athlete[],b:Athlete[],t:number):Athlete[] {
 
 export function NodeIllustration({node,edges,nodes,nextPositions,gi=false}:{node:Node;edges:Edge[];nodes:Map<string,Node>;nextPositions?:string[];gi?:boolean}) {
   const result=useMemo(()=>resolvePose(node,edges,nodes),[node,edges,nodes]);
-  const motion=useMemo(()=>node.label==='Technique'?motionForTechnique(node.id):undefined,[node.id,node.label]);
+  const [poseContext,setPoseContext]=useState('');
+  const contexts=useMemo(()=>node.label==='Technique'&&edges.some(e=>e.source===node.id&&e.target==='POS-RUBBER-GUARD'&&e.type==='AVAILABLE_FROM')&&guardContextMotion(node.id,'POS-RUBBER-GUARD')
+    ?[{id:'POS-RUBBER-GUARD',name:'From rubber guard'}]:[],[node.id,node.label,edges]);
+  const motion=useMemo(()=>node.label==='Technique'?
+    guardContextMotion(node.id,poseContext)||motionForTechnique(node.id):undefined,[node.id,node.label,poseContext]);
   const playhead=useRef(0),stepRef=useRef(0);
   const [motionStep,setMotionStep]=useState(0),[seekVersion,setSeekVersion]=useState(0);
   const nextPose=useMemo(()=>{
@@ -231,7 +248,7 @@ export function NodeIllustration({node,edges,nodes,nextPositions,gi=false}:{node
   const [size,setSize]=useState({w:280,h:180});
   const drag=useRef<{x:number;y:number}|null>(null);
   useEffect(()=>{
-    setCamera(initial);playhead.current=0;stepRef.current=0;setMotionStep(0);
+    setCamera(initial);setPoseContext('');playhead.current=0;stepRef.current=0;setMotionStep(0);
   },[node.id]);
   useEffect(()=>{
     const el=canvas.current;if(!el)return;
@@ -315,11 +332,22 @@ export function NodeIllustration({node,edges,nodes,nextPositions,gi=false}:{node
         <span className="poseViews"><button onClick={()=>setCamera({yaw:0,pitch:.25,zoom:1})}>Side</button>
           <button onClick={()=>setCamera({yaw:0,pitch:1.3,zoom:1})}>Top</button>
           <button onClick={()=>setCamera(initial)}>Reset</button></span></footer>
+      {contexts.length>0&&<label className="poseContext">Illustration context
+        <select value={poseContext} onChange={e=>{setPoseContext(e.target.value);playhead.current=0;
+          stepRef.current=0;setMotionStep(0);setSeekVersion(v=>v+1)}}>
+          <option value="">Default preview</option>
+          {contexts.map(c=><option key={c.id} value={c.id}>{c.name}</option>)}
+        </select></label>}
       {(motion||nextPose)&&<div className="poseLoop"><button onClick={()=>setLoop(v=>!v)} aria-pressed={loop}>{loop?'Pause loop':'Play loop'}</button>
         {motion?<label>Step {motionStep+1} / {motion.frames.length}
           <input aria-label="Movement step" type="range" min={0} max={motion.frames.length-1} step={1} value={Math.min(motionStep,motion.frames.length-1)}
             onChange={e=>{const i=Number(e.target.value);setLoop(false);playhead.current=i*1450;stepRef.current=i;setMotionStep(i);setSeekVersion(v=>v+1)}}/></label>:
           <span>Pose preview → {nextPose?.name}</span>}</div>}
+      {(illustrationReferences[node.id]||poseContext==='POS-RUBBER-GUARD')&&<small>Pose reference ·
+        {' '}<a href={poseContext==='POS-RUBBER-GUARD'?'https://submissionsearcher.com/technique-type/rubber-guard-to-guillotine/':illustrationReferences[node.id]}
+          target="_blank" rel="noreferrer">{node.id==='POS-RUBBER-GUARD'?'Grapplearts':illustrationReferences[node.id]?.includes('cheatsheets.davidveksler.com')?'Veksler curriculum':'Submission Searcher'} ↗</a>
+        {' '}· Authored schematic
+      </small>}
       <small>{motion||nextPose?'Schematic motion · ':''}Drag to rotate · Scroll to zoom</small>
   </section>;
 }

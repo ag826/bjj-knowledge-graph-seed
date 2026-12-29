@@ -235,3 +235,43 @@ nav{display:grid;gap:4px}.navItem{background:transparent;border:0;color:#c5d2e1;
 .nodeIllustration footer{flex-wrap:wrap}
 .nodeIllustration .poseViews button{padding:3px 5px}
 .nodeIllustration.poseExpanded canvas{height:min(55dvh,420px)}
+
+/* Live network map */
+.graphOverview{width:255px}
+.graphOverview .overviewHeader{display:flex;align-items:center;gap:4px}
+.graphOverview .overviewToggle{flex:1}
+.graphOverview .overviewExpand{border:0;background:transparent;color:#cbd9e4;padding:3px 6px;cursor:pointer}
+.graphOverview .overviewCanvas{width:100%;height:auto;aspect-ratio:300/170;display:block;background:#303b46;border-radius:4px;margin-top:4px;touch-action:none;cursor:crosshair}
+.graphOverview.overviewExpanded{width:min(460px,calc(100vw - 85px))}
+.graphOverview small{display:block;min-height:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:700px){
+ .graphOverview{width:165px}
+ .graphOverview.overviewExpanded,.universe:has(.uInspector) .graphOverview.overviewExpanded{width:min(340px,calc(100vw - 16px))}
+}
+
+.gestureToggle{position:absolute;top:65px;left:16px;z-index:12;border:1px solid #526271;border-radius:8px;background:#26333f;color:#dbe8f1;padding:8px 12px;cursor:pointer}
+.gestureToggle[aria-pressed=true]{border-color:#78c9b3}
+.gesturePanel{position:absolute;top:108px;left:16px;z-index:20;width:min(280px,calc(100% - 32px));max-height:calc(100% - 125px);overflow:auto;background:#202b36;color:#dbe8f1;border:1px solid #526271;border-radius:12px;padding:14px;box-shadow:0 8px 30px #0005;font-size:13px}
+.gesturePanel header{display:flex;align-items:center;justify-content:space-between;font-size:16px}
+.gesturePanel button{cursor:pointer;border:1px solid #526271;border-radius:6px;background:#344453;color:#e3edf5;padding:6px 10px}
+.gesturePanel .gestureStart{width:100%;background:#245a50;border-color:#56a793}
+.gesturePanel label{display:grid;gap:5px;margin:12px 0}
+.gesturePanel input{width:100%}
+.gesturePanel ul{padding-left:18px;line-height:1.6}
+.gesturePanel small{display:block;color:#aebdca;line-height:1.4;margin-top:10px}
+.gestureVideo{width:100%;aspect-ratio:4/3;object-fit:cover;transform:scaleX(-1);border-radius:7px;background:#101b2b;margin-top:10px}
+.gestureVideo.hidden{display:none}
+.gesturePointer{position:absolute;z-index:15;width:42px;height:42px;transform:translate(-50%,-50%);pointer-events:none}
+.gesturePointer svg{width:100%;height:100%}
+.gesturePointer span{position:absolute;left:38px;top:8px;white-space:nowrap;background:#20313e;color:#e4f6ef;padding:4px 8px;border-radius:5px;font-size:12px}
+.gestureMode{border:0;padding:0;margin:12px 0;min-width:0}
+.gestureMode legend{color:#b9cbd8;margin-bottom:6px}
+.gestureMode>div{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.gestureMode button[aria-pressed="true"]{background:#245a50;border-color:#56a793;color:#effff9}
+
+.universe .gesturePanel{top:var(--gesture-top,110px);left:15px;max-height:calc(100% - var(--gesture-top,110px) - 12px)}
+.universe .uTopLeft button[aria-pressed="true"]{border-color:#78c9b3}
+@media(max-width:700px){
+ .universe .gesturePanel{left:9px;width:min(280px,calc(100% - 18px))}
+}
+.universe [data-gesture-hover="true"]{outline:2px solid #78c9b3;outline-offset:2px}

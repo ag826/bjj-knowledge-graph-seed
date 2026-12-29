@@ -46,3 +46,11 @@ def test_context_and_cycles():
     a["tech"]["applicability"]="both"
     b["end"]={"id":"P1","label":"Position","applicability":"both"}
     assert not find_routes(req,lambda p:[a] if p=="P1" else [b])
+
+def test_follow_up_results_do_not_shortcut_routes():
+    row = example()[0]
+    row["end_edge"] = {"verification_status":"Reviewed", "outcome_stage":"follow_up"}
+    req = PathRequest(start="P1", target="P2", include_unverified=True)
+    assert not find_routes(req, lambda p: [row] if p == "P1" else [])
+    row["end_edge"].pop("outcome_stage")
+    assert find_routes(req, lambda p: [row] if p == "P1" else [])

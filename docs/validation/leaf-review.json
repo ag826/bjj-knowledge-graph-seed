@@ -1,0 +1,4524 @@
+{
+  "definition": "Leaf means one distinct other neighbor, ignoring direction, parallel claims and self-links.",
+  "limitations": "Priorities are structural review recommendations, not independent confirmation of missing relationships. No data is changed.",
+  "full": {
+    "nodes": 301,
+    "isolated": 0,
+    "leaf_count": 21,
+    "leaves": [
+      {
+        "id": "POS-50-50",
+        "name": "50/50",
+        "label": "Position",
+        "neighbor": "POS-NE-WAZA",
+        "neighbor_name": "Ground grappling (ne-waza)",
+        "priority": "high",
+        "review": "Review documented entries, exits or options for this position. A broad parent alone gives little tactical context.",
+        "claims": [
+          {
+            "claim_id": "1c4098b1f781e4bfd2a06765",
+            "type": "SUBPOSITION_OF",
+            "source": "POS-50-50",
+            "target": "POS-NE-WAZA",
+            "status": "inferred",
+            "source_url": "https://www.kodokan.org/en/techniques/names-of-judo-techniques/",
+            "locator": "Broad ground-grappling context; BJJ position names retained"
+          }
+        ]
+      },
+      {
+        "id": "POS-ASHI-GARAMI",
+        "name": "Ashi garami",
+        "label": "Position",
+        "neighbor": "POS-NE-WAZA",
+        "neighbor_name": "Ground grappling (ne-waza)",
+        "priority": "high",
+        "review": "Review documented entries, exits or options for this position. A broad parent alone gives little tactical context.",
+        "claims": [
+          {
+            "claim_id": "c4d254204403aa53b1161e8c",
+            "type": "SUBPOSITION_OF",
+            "source": "POS-ASHI-GARAMI",
+            "target": "POS-NE-WAZA",
+            "status": "inferred",
+            "source_url": "https://www.kodokan.org/en/techniques/names-of-judo-techniques/",
+            "locator": "Broad ground-grappling context; BJJ position names retained"
+          }
+        ]
+      },
+      {
+        "id": "POS-DE-LA-RIVA",
+        "name": "De la Riva guard",
+        "label": "Position",
+        "neighbor": "POS-NE-WAZA",
+        "neighbor_name": "Ground grappling (ne-waza)",
+        "priority": "high",
+        "review": "Review documented entries, exits or options for this position. A broad parent alone gives little tactical context.",
+        "claims": [
+          {
+            "claim_id": "5326f4af34211c8f089ff0ab",
+            "type": "SUBPOSITION_OF",
+            "source": "POS-DE-LA-RIVA",
+            "target": "POS-NE-WAZA",
+            "status": "inferred",
+            "source_url": "https://www.kodokan.org/en/techniques/names-of-judo-techniques/",
+            "locator": "Broad ground-grappling context; BJJ position names retained"
+          }
+        ]
+      },
+      {
+        "id": "POS-LASSO-GUARD",
+        "name": "Lasso guard",
+        "label": "Position",
+        "neighbor": "POS-NE-WAZA",
+        "neighbor_name": "Ground grappling (ne-waza)",
+        "priority": "high",
+        "review": "Review documented entries, exits or options for this position. A broad parent alone gives little tactical context.",
+        "claims": [
+          {
+            "claim_id": "f117c4abf5edce84d5932b11",
+            "type": "SUBPOSITION_OF",
+            "source": "POS-LASSO-GUARD",
+            "target": "POS-NE-WAZA",
+            "status": "inferred",
+            "source_url": "https://www.kodokan.org/en/techniques/names-of-judo-techniques/",
+            "locator": "Broad ground-grappling context; BJJ position names retained"
+          }
+        ]
+      },
+      {
+        "id": "POS-LEG-ENTANGLEMENT",
+        "name": "Leg entanglement",
+        "label": "Position",
+        "neighbor": "POS-NE-WAZA",
+        "neighbor_name": "Ground grappling (ne-waza)",
+        "priority": "high",
+        "review": "Review documented entries, exits or options for this position. A broad parent alone gives little tactical context.",
+        "claims": [
+          {
+            "claim_id": "bf798cd3e245694cb6388823",
+            "type": "SUBPOSITION_OF",
+            "source": "POS-LEG-ENTANGLEMENT",
+            "target": "POS-NE-WAZA",
+            "status": "inferred",
+            "source_url": "https://www.kodokan.org/en/techniques/names-of-judo-techniques/",
+            "locator": "Broad ground-grappling context; BJJ position names retained"
+          }
+        ]
+      },
+      {
+        "id": "POS-REVERSE-DE-LA-RIVA",
+        "name": "Reverse De la Riva guard",
+        "label": "Position",
+        "neighbor": "POS-NE-WAZA",
+        "neighbor_name": "Ground grappling (ne-waza)",
+        "priority": "high",
+        "review": "Review documented entries, exits or options for this position. A broad parent alone gives little tactical context.",
+        "claims": [
+          {
+            "claim_id": "ad3683dcf394644608a575a7",
+            "type": "SUBPOSITION_OF",
+            "source": "POS-REVERSE-DE-LA-RIVA",
+            "target": "POS-NE-WAZA",
+            "status": "inferred",
+            "source_url": "https://www.kodokan.org/en/techniques/names-of-judo-techniques/",
+            "locator": "Broad ground-grappling context; BJJ position names retained"
+          }
+        ]
+      },
+      {
+        "id": "POS-SCRAMBLE",
+        "name": "Scramble",
+        "label": "Position",
+        "neighbor": "CTX-GRAPPLING",
+        "neighbor_name": "Grappling",
+        "priority": "high",
+        "review": "Review documented entries, exits or options for this position. A broad parent alone gives little tactical context.",
+        "claims": [
+          {
+            "claim_id": "ec6e211c409250d079163160",
+            "type": "SUPPORTED_IN",
+            "source": "POS-SCRAMBLE",
+            "target": "CTX-GRAPPLING",
+            "status": "inferred",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/",
+            "locator": "Scramble as a broad grappling context"
+          }
+        ]
+      },
+      {
+        "id": "POS-SEATED-GUARD",
+        "name": "Seated guard",
+        "label": "Position",
+        "neighbor": "POS-NE-WAZA",
+        "neighbor_name": "Ground grappling (ne-waza)",
+        "priority": "high",
+        "review": "Review documented entries, exits or options for this position. A broad parent alone gives little tactical context.",
+        "claims": [
+          {
+            "claim_id": "1122f103c57526f3018b86d8",
+            "type": "SUBPOSITION_OF",
+            "source": "POS-SEATED-GUARD",
+            "target": "POS-NE-WAZA",
+            "status": "inferred",
+            "source_url": "https://www.kodokan.org/en/techniques/names-of-judo-techniques/",
+            "locator": "Broad ground-grappling context; BJJ position names retained"
+          }
+        ]
+      },
+      {
+        "id": "POS-SPIDER-GUARD",
+        "name": "Spider guard",
+        "label": "Position",
+        "neighbor": "POS-NE-WAZA",
+        "neighbor_name": "Ground grappling (ne-waza)",
+        "priority": "high",
+        "review": "Review documented entries, exits or options for this position. A broad parent alone gives little tactical context.",
+        "claims": [
+          {
+            "claim_id": "42dd20bd83a648fbe837b6fb",
+            "type": "SUBPOSITION_OF",
+            "source": "POS-SPIDER-GUARD",
+            "target": "POS-NE-WAZA",
+            "status": "inferred",
+            "source_url": "https://www.kodokan.org/en/techniques/names-of-judo-techniques/",
+            "locator": "Broad ground-grappling context; BJJ position names retained"
+          }
+        ]
+      },
+      {
+        "id": "SRC-ADCC",
+        "name": "ADCC Championship Rules & Regulations",
+        "label": "Source",
+        "neighbor": "RULESET-ADCC",
+        "neighbor_name": "ADCC",
+        "priority": "low",
+        "review": "Likely a legitimate reference/taxonomy leaf. Review provenance; no tactical edge is required.",
+        "claims": [
+          {
+            "claim_id": "6da2748dad56a78f9e13af98",
+            "type": "DOCUMENTED_BY",
+            "source": "RULESET-ADCC",
+            "target": "SRC-ADCC",
+            "status": "inferred",
+            "source_url": "https://adcombat.com/adcc-rules-regulations/",
+            "locator": "Seed registry reference; no legality claim"
+          }
+        ]
+      },
+      {
+        "id": "SRC-BJJFLOW",
+        "name": "BJJFlowCharts",
+        "label": "Source",
+        "neighbor": "CTX-GRAPPLING",
+        "neighbor_name": "Grappling",
+        "priority": "low",
+        "review": "Likely a legitimate reference/taxonomy leaf. Review provenance; no tactical edge is required.",
+        "claims": [
+          {
+            "claim_id": "d2614919ec20f9094250714c",
+            "type": "HAS_RESOURCE",
+            "source": "CTX-GRAPPLING",
+            "target": "SRC-BJJFLOW",
+            "status": "inferred",
+            "source_url": "https://www.bjjflowcharts.com/",
+            "locator": "Decision-tree modeling reference"
+          }
+        ]
+      },
+      {
+        "id": "SRC-GENERAL-RULES",
+        "name": "General submission grappling",
+        "label": "Source",
+        "neighbor": "RULESET-GENERAL",
+        "neighbor_name": "General submission grappling",
+        "priority": "low",
+        "review": "Likely a legitimate reference/taxonomy leaf. Review provenance; no tactical edge is required.",
+        "claims": [
+          {
+            "claim_id": "46e8c1ab0f65e7532e0f1e65",
+            "type": "DOCUMENTED_BY",
+            "source": "RULESET-GENERAL",
+            "target": "SRC-GENERAL-RULES",
+            "status": "inferred",
+            "source_url": "urn:seed:source-registry",
+            "locator": "Seed registry reference; no legality claim"
+          }
+        ]
+      },
+      {
+        "id": "SRC-IBJJF-RULES",
+        "name": "IBJJF Rule Book and Rules Updates",
+        "label": "Source",
+        "neighbor": "RULESET-IBJJF",
+        "neighbor_name": "IBJJF",
+        "priority": "low",
+        "review": "Likely a legitimate reference/taxonomy leaf. Review provenance; no tactical edge is required.",
+        "claims": [
+          {
+            "claim_id": "f55a752bfda027b1a80994ac",
+            "type": "DOCUMENTED_BY",
+            "source": "RULESET-IBJJF",
+            "target": "SRC-IBJJF-RULES",
+            "status": "inferred",
+            "source_url": "https://ibjjf.com/books-videos/",
+            "locator": "Seed registry reference; no legality claim"
+          }
+        ]
+      },
+      {
+        "id": "SRC-IJF-JUDO",
+        "name": "International Judo Federation: Judo Techniques",
+        "label": "Source",
+        "neighbor": "CTX-JUDO",
+        "neighbor_name": "Judo",
+        "priority": "low",
+        "review": "Likely a legitimate reference/taxonomy leaf. Review provenance; no tactical edge is required.",
+        "claims": [
+          {
+            "claim_id": "80627a4585f60a91332d2a54",
+            "type": "HAS_RESOURCE",
+            "source": "CTX-JUDO",
+            "target": "SRC-IJF-JUDO",
+            "status": "inferred",
+            "source_url": "https://judo.ijf.org/",
+            "locator": "Registered Judo reference"
+          }
+        ]
+      },
+      {
+        "id": "SRC-JUDOINFO-COMBINE",
+        "name": "Judo Info: Combination and Counter Techniques",
+        "label": "Source",
+        "neighbor": "CTX-JUDO",
+        "neighbor_name": "Judo",
+        "priority": "low",
+        "review": "Likely a legitimate reference/taxonomy leaf. Review provenance; no tactical edge is required.",
+        "claims": [
+          {
+            "claim_id": "b9ae526e5b4a80e6d0cb0559",
+            "type": "HAS_RESOURCE",
+            "source": "CTX-JUDO",
+            "target": "SRC-JUDOINFO-COMBINE",
+            "status": "Reviewed",
+            "source_url": "https://judoinfo.com/combine/",
+            "locator": "Judo combinations reference"
+          }
+        ]
+      },
+      {
+        "id": "SRC-JUDOINFO-STANDING",
+        "name": "Judo Info: Combinations and Counter-attacks",
+        "label": "Source",
+        "neighbor": "CTX-JUDO",
+        "neighbor_name": "Judo",
+        "priority": "low",
+        "review": "Likely a legitimate reference/taxonomy leaf. Review provenance; no tactical edge is required.",
+        "claims": [
+          {
+            "claim_id": "e5c3782e560c5ecb5c2d558c",
+            "type": "HAS_RESOURCE",
+            "source": "CTX-JUDO",
+            "target": "SRC-JUDOINFO-STANDING",
+            "status": "Reviewed",
+            "source_url": "https://judoinfo.com/standingjudo/",
+            "locator": "Standing combinations reference"
+          }
+        ]
+      },
+      {
+        "id": "SRC-USAW",
+        "name": "USA Wrestling Rule Book",
+        "label": "Source",
+        "neighbor": "CTX-WRESTLING",
+        "neighbor_name": "Wrestling",
+        "priority": "low",
+        "review": "Likely a legitimate reference/taxonomy leaf. Review provenance; no tactical edge is required.",
+        "claims": [
+          {
+            "claim_id": "806c4f6c0b5a7c1d494f8273",
+            "type": "HAS_RESOURCE",
+            "source": "CTX-WRESTLING",
+            "target": "SRC-USAW",
+            "status": "inferred",
+            "source_url": "https://www.usawmembership.com/usa_wrestling_rule_book",
+            "locator": "Registered wrestling rules reference"
+          }
+        ]
+      },
+      {
+        "id": "CAT-COUNTER",
+        "name": "Counter",
+        "label": "TechniqueCategory",
+        "neighbor": "SRC-KODOKAN",
+        "neighbor_name": "Kodokan: Names of Judo Techniques",
+        "priority": "low",
+        "review": "Likely a legitimate reference/taxonomy leaf. Review provenance; no tactical edge is required.",
+        "claims": [
+          {
+            "claim_id": "49eb7511fd6233b97852939b",
+            "type": "DOCUMENTS",
+            "source": "SRC-KODOKAN",
+            "target": "CAT-COUNTER",
+            "status": "taxonomy_seed",
+            "source_url": "https://www.kodokan.org/en/techniques/names-of-judo-techniques/",
+            "locator": "Source is recorded as the discovery/provenance source for this seed entity."
+          }
+        ]
+      },
+      {
+        "id": "CAT-DEFENSE",
+        "name": "Defense",
+        "label": "TechniqueCategory",
+        "neighbor": "SRC-KODOKAN",
+        "neighbor_name": "Kodokan: Names of Judo Techniques",
+        "priority": "low",
+        "review": "Likely a legitimate reference/taxonomy leaf. Review provenance; no tactical edge is required.",
+        "claims": [
+          {
+            "claim_id": "4709b49340d9ffe7394d3206",
+            "type": "DOCUMENTS",
+            "source": "SRC-KODOKAN",
+            "target": "CAT-DEFENSE",
+            "status": "taxonomy_seed",
+            "source_url": "https://www.kodokan.org/en/techniques/names-of-judo-techniques/",
+            "locator": "Source is recorded as the discovery/provenance source for this seed entity."
+          }
+        ]
+      },
+      {
+        "id": "CAT-GUARD",
+        "name": "Guard",
+        "label": "TechniqueCategory",
+        "neighbor": "SRC-WBC",
+        "neighbor_name": "White Belt Club Technique Library",
+        "priority": "low",
+        "review": "Likely a legitimate reference/taxonomy leaf. Review provenance; no tactical edge is required.",
+        "claims": [
+          {
+            "claim_id": "24c9b9701efc6902b3f7cbb9",
+            "type": "DOCUMENTS",
+            "source": "SRC-WBC",
+            "target": "CAT-GUARD",
+            "status": "taxonomy_seed",
+            "source_url": "https://www.whitebeltclub.com/technique-library",
+            "locator": "Source is recorded as the discovery/provenance source for this seed entity."
+          }
+        ]
+      },
+      {
+        "id": "CAT-REACTION",
+        "name": "Opponent reaction",
+        "label": "TechniqueCategory",
+        "neighbor": "SRC-KODOKAN",
+        "neighbor_name": "Kodokan: Names of Judo Techniques",
+        "priority": "low",
+        "review": "Likely a legitimate reference/taxonomy leaf. Review provenance; no tactical edge is required.",
+        "claims": [
+          {
+            "claim_id": "97382557ac6b80727591c5c8",
+            "type": "DOCUMENTS",
+            "source": "SRC-KODOKAN",
+            "target": "CAT-REACTION",
+            "status": "taxonomy_seed",
+            "source_url": "https://www.kodokan.org/en/techniques/names-of-judo-techniques/",
+            "locator": "Source is recorded as the discovery/provenance source for this seed entity."
+          }
+        ]
+      }
+    ]
+  },
+  "tactical": {
+    "nodes": 301,
+    "isolated": 117,
+    "leaf_count": 74,
+    "leaves": [
+      {
+        "id": "REACTION-GP-BRIDGE-AND-RECOVER-HALF-GUARD",
+        "name": "Bridge and recover half guard",
+        "label": "OpponentReaction",
+        "neighbor": "TECH-GP-EZEKIEL-CHOKE",
+        "neighbor_name": "Ezekiel choke from mount",
+        "priority": "medium",
+        "review": "Review whether the reaction has a documented response or alternative. Keep it as a leaf if no source supports one.",
+        "claims": [
+          {
+            "claim_id": "6fb8d498c60f89134f36dfdf",
+            "type": "HAS_DEFENSIVE_RESPONSE",
+            "source": "TECH-GP-EZEKIEL-CHOKE",
+            "target": "REACTION-GP-BRIDGE-AND-RECOVER-HALF-GUARD",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/ezekiel-choke/",
+            "locator": "How opponents counter it"
+          }
+        ]
+      },
+      {
+        "id": "REACTION-GP-CATCH-HALF-GUARD-WITH-THE-KNEE",
+        "name": "Catch half guard with the knee",
+        "label": "OpponentReaction",
+        "neighbor": "TECH-GP-MOUNT-TRANSITION",
+        "neighbor_name": "Mount transition",
+        "priority": "medium",
+        "review": "Review whether the reaction has a documented response or alternative. Keep it as a leaf if no source supports one.",
+        "claims": [
+          {
+            "claim_id": "2b7baa2dc6194f99d1de8379",
+            "type": "HAS_DEFENSIVE_RESPONSE",
+            "source": "TECH-GP-MOUNT-TRANSITION",
+            "target": "REACTION-GP-CATCH-HALF-GUARD-WITH-THE-KNEE",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/mount-transition/",
+            "locator": "How opponents counter it"
+          }
+        ]
+      },
+      {
+        "id": "REACTION-GP-CLEAR-THE-KNEE-LINE",
+        "name": "Clear the knee line",
+        "label": "OpponentReaction",
+        "neighbor": "TECH-GP-INSIDE-HEEL-HOOK-SADDLE",
+        "neighbor_name": "Inside heel hook from saddle",
+        "priority": "medium",
+        "review": "Review whether the reaction has a documented response or alternative. Keep it as a leaf if no source supports one.",
+        "claims": [
+          {
+            "claim_id": "b33a9dacc259e5fab2dd831a",
+            "type": "HAS_DEFENSIVE_RESPONSE",
+            "source": "TECH-GP-INSIDE-HEEL-HOOK-SADDLE",
+            "target": "REACTION-GP-CLEAR-THE-KNEE-LINE",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/inside-heel-hook-saddle/",
+            "locator": "How opponents counter it"
+          }
+        ]
+      },
+      {
+        "id": "REACTION-GP-COLLAPSE-THE-KNEE-LINE",
+        "name": "Collapse the knee line",
+        "label": "OpponentReaction",
+        "neighbor": "TECH-GP-KNEE-SHIELD-ENTRY",
+        "neighbor_name": "Knee shield entry",
+        "priority": "medium",
+        "review": "Review whether the reaction has a documented response or alternative. Keep it as a leaf if no source supports one.",
+        "claims": [
+          {
+            "claim_id": "df59c24c9b06dc81540c5aea",
+            "type": "HAS_DEFENSIVE_RESPONSE",
+            "source": "TECH-GP-KNEE-SHIELD-ENTRY",
+            "target": "REACTION-GP-COLLAPSE-THE-KNEE-LINE",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/knee-shield-entry/",
+            "locator": "How opponents counter it"
+          }
+        ]
+      },
+      {
+        "id": "REACTION-GP-CONTROL-THE-PASSER-S-WRISTS",
+        "name": "Control the passer's wrists",
+        "label": "OpponentReaction",
+        "neighbor": "TECH-GP-TOREANDO-PASS",
+        "neighbor_name": "Toreando pass",
+        "priority": "medium",
+        "review": "Review whether the reaction has a documented response or alternative. Keep it as a leaf if no source supports one.",
+        "claims": [
+          {
+            "claim_id": "30b6fc6503feb6e82858be6c",
+            "type": "HAS_DEFENSIVE_RESPONSE",
+            "source": "TECH-GP-TOREANDO-PASS",
+            "target": "REACTION-GP-CONTROL-THE-PASSER-S-WRISTS",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/toreando-pass/",
+            "locator": "How opponents counter it"
+          }
+        ]
+      },
+      {
+        "id": "REACTION-GP-ELBOW-KNEE-ESCAPE-DURING-THE-CLIMB",
+        "name": "Elbow-knee escape during the climb",
+        "label": "OpponentReaction",
+        "neighbor": "TECH-GP-S-MOUNT-CLIMB",
+        "neighbor_name": "S-mount climb",
+        "priority": "medium",
+        "review": "Review whether the reaction has a documented response or alternative. Keep it as a leaf if no source supports one.",
+        "claims": [
+          {
+            "claim_id": "4cf5e4a2d6dac6ba3a92363b",
+            "type": "HAS_DEFENSIVE_RESPONSE",
+            "source": "TECH-GP-S-MOUNT-CLIMB",
+            "target": "REACTION-GP-ELBOW-KNEE-ESCAPE-DURING-THE-CLIMB",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/s-mount-climb/",
+            "locator": "How opponents counter it"
+          }
+        ]
+      },
+      {
+        "id": "REACTION-GP-ESTABLISH-A-KNEE-SHIELD",
+        "name": "Establish a knee shield",
+        "label": "OpponentReaction",
+        "neighbor": "TECH-GP-UNDERHOOK-HALF-GUARD-PASS",
+        "neighbor_name": "Underhook half guard pass",
+        "priority": "medium",
+        "review": "Review whether the reaction has a documented response or alternative. Keep it as a leaf if no source supports one.",
+        "claims": [
+          {
+            "claim_id": "18830e5851d5d1567a2e994c",
+            "type": "HAS_DEFENSIVE_RESPONSE",
+            "source": "TECH-GP-UNDERHOOK-HALF-GUARD-PASS",
+            "target": "REACTION-GP-ESTABLISH-A-KNEE-SHIELD",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/underhook-half-guard-pass/",
+            "locator": "How opponents counter it"
+          }
+        ]
+      },
+      {
+        "id": "REACTION-GP-FRAME-AGAINST-THE-FOREARM",
+        "name": "Frame against the forearm",
+        "label": "OpponentReaction",
+        "neighbor": "TECH-GP-PAPER-CUTTER-CHOKE",
+        "neighbor_name": "Paper cutter choke",
+        "priority": "medium",
+        "review": "Review whether the reaction has a documented response or alternative. Keep it as a leaf if no source supports one.",
+        "claims": [
+          {
+            "claim_id": "167606bf8ea378c61f3b3684",
+            "type": "HAS_DEFENSIVE_RESPONSE",
+            "source": "TECH-GP-PAPER-CUTTER-CHOKE",
+            "target": "REACTION-GP-FRAME-AGAINST-THE-FOREARM",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/paper-cutter-choke/",
+            "locator": "How opponents counter it"
+          }
+        ]
+      },
+      {
+        "id": "REACTION-GP-FRAME-AGAINST-THE-HIPS",
+        "name": "Frame against the hips",
+        "label": "OpponentReaction",
+        "neighbor": "TECH-GP-DOUBLE-UNDER-PASS",
+        "neighbor_name": "Double under pass",
+        "priority": "medium",
+        "review": "Review whether the reaction has a documented response or alternative. Keep it as a leaf if no source supports one.",
+        "claims": [
+          {
+            "claim_id": "819902a4e699480d8786cdd4",
+            "type": "HAS_DEFENSIVE_RESPONSE",
+            "source": "TECH-GP-DOUBLE-UNDER-PASS",
+            "target": "REACTION-GP-FRAME-AGAINST-THE-HIPS",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/double-under-pass/",
+            "locator": "How opponents counter it"
+          }
+        ]
+      },
+      {
+        "id": "REACTION-GP-FRAME-INSIDE-THE-BODY-LOCK",
+        "name": "Frame inside the body lock",
+        "label": "OpponentReaction",
+        "neighbor": "TECH-GP-BODY-LOCK-PASS",
+        "neighbor_name": "Body lock pass",
+        "priority": "medium",
+        "review": "Review whether the reaction has a documented response or alternative. Keep it as a leaf if no source supports one.",
+        "claims": [
+          {
+            "claim_id": "c4f4b4422a71469da17a87e1",
+            "type": "HAS_DEFENSIVE_RESPONSE",
+            "source": "TECH-GP-BODY-LOCK-PASS",
+            "target": "REACTION-GP-FRAME-INSIDE-THE-BODY-LOCK",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/body-lock-pass/",
+            "locator": "How opponents counter it"
+          }
+        ]
+      },
+      {
+        "id": "REACTION-GP-FREE-THE-TRAPPED-LEG",
+        "name": "Free the trapped leg",
+        "label": "OpponentReaction",
+        "neighbor": "TECH-GP-OVER-UNDER-PASS",
+        "neighbor_name": "Over-under pass",
+        "priority": "medium",
+        "review": "Review whether the reaction has a documented response or alternative. Keep it as a leaf if no source supports one.",
+        "claims": [
+          {
+            "claim_id": "7c50921a714e597a228b45b2",
+            "type": "HAS_DEFENSIVE_RESPONSE",
+            "source": "TECH-GP-OVER-UNDER-PASS",
+            "target": "REACTION-GP-FREE-THE-TRAPPED-LEG",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/over-under-pass/",
+            "locator": "How opponents counter it"
+          }
+        ]
+      },
+      {
+        "id": "REACTION-GP-GRAPEVINE-THE-LEGS",
+        "name": "Grapevine the legs",
+        "label": "OpponentReaction",
+        "neighbor": "TECH-GP-ELBOW-KNEE-ESCAPE",
+        "neighbor_name": "Elbow-knee escape",
+        "priority": "medium",
+        "review": "Review whether the reaction has a documented response or alternative. Keep it as a leaf if no source supports one.",
+        "claims": [
+          {
+            "claim_id": "3124f874cc75960cc5dcef92",
+            "type": "HAS_DEFENSIVE_RESPONSE",
+            "source": "TECH-GP-ELBOW-KNEE-ESCAPE",
+            "target": "REACTION-GP-GRAPEVINE-THE-LEGS",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/elbow-knee-escape/",
+            "locator": "How opponents counter it"
+          }
+        ]
+      },
+      {
+        "id": "REACTION-GP-HIDE-THE-HEEL",
+        "name": "Hide the heel",
+        "label": "OpponentReaction",
+        "neighbor": "TECH-GP-STRAIGHT-ANKLE-LOCK",
+        "neighbor_name": "Straight ankle lock",
+        "priority": "medium",
+        "review": "Review whether the reaction has a documented response or alternative. Keep it as a leaf if no source supports one.",
+        "claims": [
+          {
+            "claim_id": "46dc23ddb7f6be10f709b2d3",
+            "type": "HAS_DEFENSIVE_RESPONSE",
+            "source": "TECH-GP-STRAIGHT-ANKLE-LOCK",
+            "target": "REACTION-GP-HIDE-THE-HEEL",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/straight-ankle-lock/",
+            "locator": "How opponents counter it"
+          }
+        ]
+      },
+      {
+        "id": "REACTION-GP-HIP-ESCAPE-AND-RE-SQUARE",
+        "name": "Hip escape and re-square",
+        "label": "OpponentReaction",
+        "neighbor": "TECH-GP-LEG-DRAG-PASS",
+        "neighbor_name": "Leg drag pass",
+        "priority": "medium",
+        "review": "Review whether the reaction has a documented response or alternative. Keep it as a leaf if no source supports one.",
+        "claims": [
+          {
+            "claim_id": "8b7eecc97343e0a65a9d06c0",
+            "type": "HAS_DEFENSIVE_RESPONSE",
+            "source": "TECH-GP-LEG-DRAG-PASS",
+            "target": "REACTION-GP-HIP-ESCAPE-AND-RE-SQUARE",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/leg-drag-pass/",
+            "locator": "How opponents counter it"
+          }
+        ]
+      },
+      {
+        "id": "REACTION-GP-HITCHHIKER-ESCAPE",
+        "name": "Hitchhiker escape",
+        "label": "OpponentReaction",
+        "neighbor": "TECH-WBC-009",
+        "neighbor_name": "Armbar from Mount (Juji-gatame)",
+        "priority": "medium",
+        "review": "Review whether the reaction has a documented response or alternative. Keep it as a leaf if no source supports one.",
+        "claims": [
+          {
+            "claim_id": "a72a766bfb26eaa3e1485a71",
+            "type": "HAS_DEFENSIVE_RESPONSE",
+            "source": "TECH-WBC-009",
+            "target": "REACTION-GP-HITCHHIKER-ESCAPE",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/armbar-from-mount/",
+            "locator": "How opponents counter it"
+          }
+        ]
+      },
+      {
+        "id": "REACTION-GP-HOOK-THE-CUTTING-LEG",
+        "name": "Hook the cutting leg",
+        "label": "OpponentReaction",
+        "neighbor": "TECH-GP-KNEE-CUT-PASS",
+        "neighbor_name": "Knee cut pass",
+        "priority": "medium",
+        "review": "Review whether the reaction has a documented response or alternative. Keep it as a leaf if no source supports one.",
+        "claims": [
+          {
+            "claim_id": "67b353b344798d7f8b373b6d",
+            "type": "HAS_DEFENSIVE_RESPONSE",
+            "source": "TECH-GP-KNEE-CUT-PASS",
+            "target": "REACTION-GP-HOOK-THE-CUTTING-LEG",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/knee-cut-pass/",
+            "locator": "How opponents counter it"
+          }
+        ]
+      },
+      {
+        "id": "REACTION-GP-POST-THE-FREE-HAND",
+        "name": "Post the free hand",
+        "label": "OpponentReaction",
+        "neighbor": "TECH-GP-BUTTERFLY-SWEEP",
+        "neighbor_name": "Butterfly sweep",
+        "priority": "medium",
+        "review": "Review whether the reaction has a documented response or alternative. Keep it as a leaf if no source supports one.",
+        "claims": [
+          {
+            "claim_id": "798b89928f6ca86313780d73",
+            "type": "HAS_DEFENSIVE_RESPONSE",
+            "source": "TECH-GP-BUTTERFLY-SWEEP",
+            "target": "REACTION-GP-POST-THE-FREE-HAND",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/butterfly-sweep/",
+            "locator": "How opponents counter it"
+          }
+        ]
+      },
+      {
+        "id": "REACTION-POSTURE-STACK",
+        "name": "Posture and stack",
+        "label": "OpponentReaction",
+        "neighbor": "TECH-WBC-011",
+        "neighbor_name": "Triangle from closed guard",
+        "priority": "medium",
+        "review": "Review whether the reaction has a documented response or alternative. Keep it as a leaf if no source supports one.",
+        "claims": [
+          {
+            "claim_id": "b89e76e72a62d993c137ee22",
+            "type": "HAS_DEFENSIVE_RESPONSE",
+            "source": "TECH-WBC-011",
+            "target": "REACTION-POSTURE-STACK",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/triangle-choke/",
+            "locator": "How opponents counter it"
+          }
+        ]
+      },
+      {
+        "id": "REACTION-GP-PULL-THE-STANDING-PASSER-DOWN",
+        "name": "Pull the standing passer down",
+        "label": "OpponentReaction",
+        "neighbor": "TECH-GP-STANDING-GUARD-BREAK",
+        "neighbor_name": "Standing guard break",
+        "priority": "medium",
+        "review": "Review whether the reaction has a documented response or alternative. Keep it as a leaf if no source supports one.",
+        "claims": [
+          {
+            "claim_id": "29f30d9aba22feb36fed100b",
+            "type": "HAS_DEFENSIVE_RESPONSE",
+            "source": "TECH-GP-STANDING-GUARD-BREAK",
+            "target": "REACTION-GP-PULL-THE-STANDING-PASSER-DOWN",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/standing-guard-break/",
+            "locator": "How opponents counter it"
+          }
+        ]
+      },
+      {
+        "id": "REACTION-GP-RE-HOOK-THE-FAR-SHOULDER",
+        "name": "Re-hook the far shoulder",
+        "label": "OpponentReaction",
+        "neighbor": "TECH-GP-BACK-ESCAPE",
+        "neighbor_name": "Back escape to half guard",
+        "priority": "medium",
+        "review": "Review whether the reaction has a documented response or alternative. Keep it as a leaf if no source supports one.",
+        "claims": [
+          {
+            "claim_id": "93b8336b9b8450bd1b2fc701",
+            "type": "HAS_DEFENSIVE_RESPONSE",
+            "source": "TECH-GP-BACK-ESCAPE",
+            "target": "REACTION-GP-RE-HOOK-THE-FAR-SHOULDER",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/back-escape/",
+            "locator": "How opponents counter it"
+          }
+        ]
+      },
+      {
+        "id": "REACTION-GP-RE-SQUARE-BEHIND",
+        "name": "Re-square behind",
+        "label": "OpponentReaction",
+        "neighbor": "TECH-GP-SIT-OUT",
+        "neighbor_name": "Sit-out",
+        "priority": "medium",
+        "review": "Review whether the reaction has a documented response or alternative. Keep it as a leaf if no source supports one.",
+        "claims": [
+          {
+            "claim_id": "c7b785e9e34cadbc76531a6b",
+            "type": "HAS_DEFENSIVE_RESPONSE",
+            "source": "TECH-GP-SIT-OUT",
+            "target": "REACTION-GP-RE-SQUARE-BEHIND",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/sit-out/",
+            "locator": "How opponents counter it"
+          }
+        ]
+      },
+      {
+        "id": "REACTION-GP-RECOVER-GUARD-UNDER-THE-STEPPING-LEG",
+        "name": "Recover guard under the stepping leg",
+        "label": "OpponentReaction",
+        "neighbor": "TECH-GP-LONG-STEP-PASS",
+        "neighbor_name": "Long step pass",
+        "priority": "medium",
+        "review": "Review whether the reaction has a documented response or alternative. Keep it as a leaf if no source supports one.",
+        "claims": [
+          {
+            "claim_id": "73af0502fec2d3b4d98a7c5d",
+            "type": "HAS_DEFENSIVE_RESPONSE",
+            "source": "TECH-GP-LONG-STEP-PASS",
+            "target": "REACTION-GP-RECOVER-GUARD-UNDER-THE-STEPPING-LEG",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/long-step-pass/",
+            "locator": "How opponents counter it"
+          }
+        ]
+      },
+      {
+        "id": "REACTION-GP-RELEASE-GRIPS-AND-PASS",
+        "name": "Release grips and pass",
+        "label": "OpponentReaction",
+        "neighbor": "TECH-GP-GUARD-PULL",
+        "neighbor_name": "Guard pull",
+        "priority": "medium",
+        "review": "Review whether the reaction has a documented response or alternative. Keep it as a leaf if no source supports one.",
+        "claims": [
+          {
+            "claim_id": "ca8961a3ed3b0985affa4c84",
+            "type": "HAS_DEFENSIVE_RESPONSE",
+            "source": "TECH-GP-GUARD-PULL",
+            "target": "REACTION-GP-RELEASE-GRIPS-AND-PASS",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/guard-pull/",
+            "locator": "How opponents counter it"
+          }
+        ]
+      },
+      {
+        "id": "REACTION-GP-RETRACT-THE-TRAPPED-ELBOW",
+        "name": "Retract the trapped elbow",
+        "label": "OpponentReaction",
+        "neighbor": "TECH-GP-ARM-TRIANGLE-CHOKE",
+        "neighbor_name": "Arm triangle choke",
+        "priority": "medium",
+        "review": "Review whether the reaction has a documented response or alternative. Keep it as a leaf if no source supports one.",
+        "claims": [
+          {
+            "claim_id": "9412fe21832c47f598fe5787",
+            "type": "HAS_DEFENSIVE_RESPONSE",
+            "source": "TECH-GP-ARM-TRIANGLE-CHOKE",
+            "target": "REACTION-GP-RETRACT-THE-TRAPPED-ELBOW",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/arm-triangle-choke/",
+            "locator": "How opponents counter it"
+          }
+        ]
+      },
+      {
+        "id": "REACTION-GP-SECURE-THE-SEATBELT-GRIP",
+        "name": "Secure the seatbelt grip",
+        "label": "OpponentReaction",
+        "neighbor": "TECH-GP-GRANBY-ROLL",
+        "neighbor_name": "Granby roll",
+        "priority": "medium",
+        "review": "Review whether the reaction has a documented response or alternative. Keep it as a leaf if no source supports one.",
+        "claims": [
+          {
+            "claim_id": "5eb6916d5b3e70b32986fe26",
+            "type": "HAS_DEFENSIVE_RESPONSE",
+            "source": "TECH-GP-GRANBY-ROLL",
+            "target": "REACTION-GP-SECURE-THE-SEATBELT-GRIP",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/granby-roll/",
+            "locator": "How opponents counter it"
+          }
+        ]
+      },
+      {
+        "id": "REACTION-GP-SIT-OUT-OF-THE-SEATBELT-GRIP",
+        "name": "Sit out of the seatbelt grip",
+        "label": "OpponentReaction",
+        "neighbor": "TECH-GP-TURTLE-BACK-TAKE",
+        "neighbor_name": "Turtle back take",
+        "priority": "medium",
+        "review": "Review whether the reaction has a documented response or alternative. Keep it as a leaf if no source supports one.",
+        "claims": [
+          {
+            "claim_id": "b3df36c24716dd41c55d4f83",
+            "type": "HAS_DEFENSIVE_RESPONSE",
+            "source": "TECH-GP-TURTLE-BACK-TAKE",
+            "target": "REACTION-GP-SIT-OUT-OF-THE-SEATBELT-GRIP",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/turtle-back-take/",
+            "locator": "How opponents counter it"
+          }
+        ]
+      },
+      {
+        "id": "REACTION-GP-SNAP-DOWN-AGAIN",
+        "name": "Snap down again",
+        "label": "OpponentReaction",
+        "neighbor": "TECH-GP-FRONT-HEADLOCK-ESCAPE",
+        "neighbor_name": "Front headlock escape",
+        "priority": "medium",
+        "review": "Review whether the reaction has a documented response or alternative. Keep it as a leaf if no source supports one.",
+        "claims": [
+          {
+            "claim_id": "d4500f80a16066933370d311",
+            "type": "HAS_DEFENSIVE_RESPONSE",
+            "source": "TECH-GP-FRONT-HEADLOCK-ESCAPE",
+            "target": "REACTION-GP-SNAP-DOWN-AGAIN",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/front-headlock-escape/",
+            "locator": "How opponents counter it"
+          }
+        ]
+      },
+      {
+        "id": "REACTION-GP-SPRAWL-AGAINST-THE-ENTRY",
+        "name": "Sprawl against the entry",
+        "label": "OpponentReaction",
+        "neighbor": "TECH-GP-DOUBLE-LEG-TAKEDOWN",
+        "neighbor_name": "Double leg takedown",
+        "priority": "medium",
+        "review": "Review whether the reaction has a documented response or alternative. Keep it as a leaf if no source supports one.",
+        "claims": [
+          {
+            "claim_id": "dc2f747bea5f3382ef81aed9",
+            "type": "HAS_DEFENSIVE_RESPONSE",
+            "source": "TECH-GP-DOUBLE-LEG-TAKEDOWN",
+            "target": "REACTION-GP-SPRAWL-AGAINST-THE-ENTRY",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/double-leg-takedown/",
+            "locator": "How opponents counter it"
+          }
+        ]
+      },
+      {
+        "id": "REACTION-GP-SPRAWL-BEFORE-THE-ENTRY",
+        "name": "Sprawl before the entry",
+        "label": "OpponentReaction",
+        "neighbor": "TECH-GP-X-GUARD-ENTRY",
+        "neighbor_name": "X-guard entry",
+        "priority": "medium",
+        "review": "Review whether the reaction has a documented response or alternative. Keep it as a leaf if no source supports one.",
+        "claims": [
+          {
+            "claim_id": "dceeb1ad59e36998786562ab",
+            "type": "HAS_DEFENSIVE_RESPONSE",
+            "source": "TECH-GP-X-GUARD-ENTRY",
+            "target": "REACTION-GP-SPRAWL-BEFORE-THE-ENTRY",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/x-guard-entry/",
+            "locator": "How opponents counter it"
+          }
+        ]
+      },
+      {
+        "id": "REACTION-STACK-ARMBAR",
+        "name": "Stack before the angle",
+        "label": "OpponentReaction",
+        "neighbor": "TECH-ARMBAR-CLOSED-GUARD",
+        "neighbor_name": "Armbar from closed guard (Cross Armlock / Juji-gatame)",
+        "priority": "medium",
+        "review": "Review whether the reaction has a documented response or alternative. Keep it as a leaf if no source supports one.",
+        "claims": [
+          {
+            "claim_id": "5e513da6ebfb8b5f67cca90a",
+            "type": "HAS_DEFENSIVE_RESPONSE",
+            "source": "TECH-ARMBAR-CLOSED-GUARD",
+            "target": "REACTION-STACK-ARMBAR",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/armbar-from-closed-guard/",
+            "locator": "How opponents counter it"
+          }
+        ]
+      },
+      {
+        "id": "REACTION-GP-STRAIGHTEN-THE-ARM",
+        "name": "Straighten the arm",
+        "label": "OpponentReaction",
+        "neighbor": "TECH-GP-AMERICANA",
+        "neighbor_name": "Americana from side control (Americana lock)",
+        "priority": "medium",
+        "review": "Review whether the reaction has a documented response or alternative. Keep it as a leaf if no source supports one.",
+        "claims": [
+          {
+            "claim_id": "59bd804d6fbbff5206ada3ed",
+            "type": "HAS_DEFENSIVE_RESPONSE",
+            "source": "TECH-GP-AMERICANA",
+            "target": "REACTION-GP-STRAIGHTEN-THE-ARM",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/americana/",
+            "locator": "How opponents counter it"
+          }
+        ]
+      },
+      {
+        "id": "REACTION-GP-STRAIGHTEN-THE-LEG",
+        "name": "Straighten the leg",
+        "label": "OpponentReaction",
+        "neighbor": "TECH-GP-TOE-HOLD",
+        "neighbor_name": "Toe hold",
+        "priority": "medium",
+        "review": "Review whether the reaction has a documented response or alternative. Keep it as a leaf if no source supports one.",
+        "claims": [
+          {
+            "claim_id": "cab32bcd917fd99ee7272f16",
+            "type": "HAS_DEFENSIVE_RESPONSE",
+            "source": "TECH-GP-TOE-HOLD",
+            "target": "REACTION-GP-STRAIGHTEN-THE-LEG",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/toe-hold/",
+            "locator": "How opponents counter it"
+          }
+        ]
+      },
+      {
+        "id": "REACTION-GP-STRIP-THE-SLEEVE-GRIP",
+        "name": "Strip the sleeve grip",
+        "label": "OpponentReaction",
+        "neighbor": "TECH-GP-SCISSOR-SWEEP",
+        "neighbor_name": "Scissor sweep",
+        "priority": "medium",
+        "review": "Review whether the reaction has a documented response or alternative. Keep it as a leaf if no source supports one.",
+        "claims": [
+          {
+            "claim_id": "5969cdc431fccfb4b5647e16",
+            "type": "HAS_DEFENSIVE_RESPONSE",
+            "source": "TECH-GP-SCISSOR-SWEEP",
+            "target": "REACTION-GP-STRIP-THE-SLEEVE-GRIP",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/scissor-sweep/",
+            "locator": "How opponents counter it"
+          }
+        ]
+      },
+      {
+        "id": "REACTION-GP-SWITCH-HIPS-TO-RETAIN-THE-PIN",
+        "name": "Switch hips to retain the pin",
+        "label": "OpponentReaction",
+        "neighbor": "TECH-GP-SIDE-CONTROL-ESCAPE",
+        "neighbor_name": "Side control escape",
+        "priority": "medium",
+        "review": "Review whether the reaction has a documented response or alternative. Keep it as a leaf if no source supports one.",
+        "claims": [
+          {
+            "claim_id": "b02bb95c60db19b45dd14f98",
+            "type": "HAS_DEFENSIVE_RESPONSE",
+            "source": "TECH-GP-SIDE-CONTROL-ESCAPE",
+            "target": "REACTION-GP-SWITCH-HIPS-TO-RETAIN-THE-PIN",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/side-control-escape/",
+            "locator": "How opponents counter it"
+          }
+        ]
+      },
+      {
+        "id": "REACTION-GP-TURN-IN-TO-RECOVER-GUARD",
+        "name": "Turn in to recover guard",
+        "label": "OpponentReaction",
+        "neighbor": "TECH-GP-NORTH-SOUTH-CHOKE",
+        "neighbor_name": "North-south choke",
+        "priority": "medium",
+        "review": "Review whether the reaction has a documented response or alternative. Keep it as a leaf if no source supports one.",
+        "claims": [
+          {
+            "claim_id": "df07b486426faf5cee0105ba",
+            "type": "HAS_DEFENSIVE_RESPONSE",
+            "source": "TECH-GP-NORTH-SOUTH-CHOKE",
+            "target": "REACTION-GP-TURN-IN-TO-RECOVER-GUARD",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/north-south-choke/",
+            "locator": "How opponents counter it"
+          }
+        ]
+      },
+      {
+        "id": "REACTION-GP-TWO-ON-ONE-WRIST-DEFENSE",
+        "name": "Two-on-one wrist defense",
+        "label": "OpponentReaction",
+        "neighbor": "TECH-GP-REAR-NAKED-CHOKE",
+        "neighbor_name": "Rear naked choke (Hadaka-jime)",
+        "priority": "medium",
+        "review": "Review whether the reaction has a documented response or alternative. Keep it as a leaf if no source supports one.",
+        "claims": [
+          {
+            "claim_id": "7c8da685e0c81a31ef5f999d",
+            "type": "HAS_DEFENSIVE_RESPONSE",
+            "source": "TECH-GP-REAR-NAKED-CHOKE",
+            "target": "REACTION-GP-TWO-ON-ONE-WRIST-DEFENSE",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/rear-naked-choke/",
+            "locator": "How opponents counter it"
+          }
+        ]
+      },
+      {
+        "id": "REACTION-GP-WHIZZER-AND-RE-SQUARE",
+        "name": "Whizzer and re-square",
+        "label": "OpponentReaction",
+        "neighbor": "TECH-GP-SINGLE-LEG-TAKEDOWN",
+        "neighbor_name": "Single leg takedown",
+        "priority": "medium",
+        "review": "Review whether the reaction has a documented response or alternative. Keep it as a leaf if no source supports one.",
+        "claims": [
+          {
+            "claim_id": "e763b831341771c79c4eb28a",
+            "type": "HAS_DEFENSIVE_RESPONSE",
+            "source": "TECH-GP-SINGLE-LEG-TAKEDOWN",
+            "target": "REACTION-GP-WHIZZER-AND-RE-SQUARE",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/single-leg-takedown/",
+            "locator": "How opponents counter it"
+          }
+        ]
+      },
+      {
+        "id": "REACTION-GP-WIDEN-THE-BASE",
+        "name": "Widen the base",
+        "label": "OpponentReaction",
+        "neighbor": "TECH-GP-UPA-ESCAPE",
+        "neighbor_name": "Upa escape",
+        "priority": "medium",
+        "review": "Review whether the reaction has a documented response or alternative. Keep it as a leaf if no source supports one.",
+        "claims": [
+          {
+            "claim_id": "53f1b5551a133f61963ce352",
+            "type": "HAS_DEFENSIVE_RESPONSE",
+            "source": "TECH-GP-UPA-ESCAPE",
+            "target": "REACTION-GP-WIDEN-THE-BASE",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/upa-escape/",
+            "locator": "How opponents counter it"
+          }
+        ]
+      },
+      {
+        "id": "REACTION-GP-WIDEN-THE-FREE-LEG-BASE",
+        "name": "Widen the free-leg base",
+        "label": "OpponentReaction",
+        "neighbor": "TECH-GP-WAITER-SWEEP",
+        "neighbor_name": "Waiter sweep",
+        "priority": "medium",
+        "review": "Review whether the reaction has a documented response or alternative. Keep it as a leaf if no source supports one.",
+        "claims": [
+          {
+            "claim_id": "744429c16aae60772b1a247f",
+            "type": "HAS_DEFENSIVE_RESPONSE",
+            "source": "TECH-GP-WAITER-SWEEP",
+            "target": "REACTION-GP-WIDEN-THE-FREE-LEG-BASE",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/waiter-sweep/",
+            "locator": "How opponents counter it"
+          }
+        ]
+      },
+      {
+        "id": "REACTION-GP-WRESTLE-UP-WITH-AN-UNDERHOOK",
+        "name": "Wrestle up with an underhook",
+        "label": "OpponentReaction",
+        "neighbor": "TECH-GP-LEG-DRAG-FINISH",
+        "neighbor_name": "Leg drag finish",
+        "priority": "medium",
+        "review": "Review whether the reaction has a documented response or alternative. Keep it as a leaf if no source supports one.",
+        "claims": [
+          {
+            "claim_id": "4ee328dbaecddc60c5b7a778",
+            "type": "HAS_DEFENSIVE_RESPONSE",
+            "source": "TECH-GP-LEG-DRAG-FINISH",
+            "target": "REACTION-GP-WRESTLE-UP-WITH-AN-UNDERHOOK",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/leg-drag-finish/",
+            "locator": "How opponents counter it"
+          }
+        ]
+      },
+      {
+        "id": "POS-BACK-TAKEN",
+        "name": "Back taken",
+        "label": "Position",
+        "neighbor": "TECH-WBC-015",
+        "neighbor_name": "Escape the back",
+        "priority": "high",
+        "review": "Review documented entries, exits or options for this position. A broad parent alone gives little tactical context.",
+        "claims": [
+          {
+            "claim_id": "6d9bbb98e1fbc6d66f860fe1",
+            "type": "AVAILABLE_FROM",
+            "source": "TECH-WBC-015",
+            "target": "POS-BACK-TAKEN",
+            "status": "source_listed",
+            "source_url": "https://www.whitebeltclub.com/technique-library",
+            "locator": "Explicit positional tag in White Belt Club entry"
+          }
+        ]
+      },
+      {
+        "id": "POS-KNEE-ON-BELLY",
+        "name": "Knee on belly",
+        "label": "Position",
+        "neighbor": "TECH-GP-BASEBALL-BAT-CHOKE",
+        "neighbor_name": "Baseball bat choke",
+        "priority": "high",
+        "review": "Review documented entries, exits or options for this position. A broad parent alone gives little tactical context.",
+        "claims": [
+          {
+            "claim_id": "99e40dedabe36709e5e467f7",
+            "type": "OFFERS_SUBMISSION",
+            "source": "POS-KNEE-ON-BELLY",
+            "target": "TECH-GP-BASEBALL-BAT-CHOKE",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/baseball-bat-choke/",
+            "locator": "baseball-bat-choke possible submission from knee-on-belly"
+          },
+          {
+            "claim_id": "5deb25482e3449de4470bf96",
+            "type": "AVAILABLE_FROM",
+            "source": "TECH-GP-BASEBALL-BAT-CHOKE",
+            "target": "POS-KNEE-ON-BELLY",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/baseball-bat-choke/",
+            "locator": "Baseball bat choke start state"
+          },
+          {
+            "claim_id": "ce25753e26fccd120d682275",
+            "type": "AVAILABLE_FROM",
+            "source": "TECH-GP-BASEBALL-BAT-CHOKE",
+            "target": "POS-KNEE-ON-BELLY",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/baseball-bat-choke/",
+            "locator": "baseball-bat-choke start state"
+          }
+        ]
+      },
+      {
+        "id": "POS-SINGLE-LEG-X",
+        "name": "Single-leg X-guard",
+        "label": "Position",
+        "neighbor": "TECH-GP-STRAIGHT-ANKLE-LOCK",
+        "neighbor_name": "Straight ankle lock",
+        "priority": "high",
+        "review": "Review documented entries, exits or options for this position. A broad parent alone gives little tactical context.",
+        "claims": [
+          {
+            "claim_id": "897d762cc87763f69521da15",
+            "type": "AVAILABLE_FROM",
+            "source": "TECH-GP-STRAIGHT-ANKLE-LOCK",
+            "target": "POS-SINGLE-LEG-X",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/straight-ankle-lock/",
+            "locator": "Start state"
+          }
+        ]
+      },
+      {
+        "id": "TECH-WBC-013",
+        "name": "Americana from mount (Americana lock)",
+        "label": "Technique",
+        "neighbor": "POS-MOUNT",
+        "neighbor_name": "Mount",
+        "priority": "high",
+        "review": "Check source for RESULTS_IN. A submission may end in an outcome rather than a position.",
+        "claims": [
+          {
+            "claim_id": "2e0367a40cb698e37bc4fb1e",
+            "type": "AVAILABLE_FROM",
+            "source": "TECH-WBC-013",
+            "target": "POS-MOUNT",
+            "status": "source_listed",
+            "source_url": "https://www.whitebeltclub.com/technique-library",
+            "locator": "Explicit positional tag in White Belt Club entry"
+          }
+        ]
+      },
+      {
+        "id": "TECH-WBC-006",
+        "name": "Basic mount escape to closed guard",
+        "label": "Technique",
+        "neighbor": "POS-MOUNT",
+        "neighbor_name": "Mount",
+        "priority": "high",
+        "review": "Check source for RESULTS_IN. A submission may end in an outcome rather than a position.",
+        "claims": [
+          {
+            "claim_id": "1e20dfa38cf7f92a152e331b",
+            "type": "AVAILABLE_FROM",
+            "source": "TECH-WBC-006",
+            "target": "POS-MOUNT",
+            "status": "source_listed",
+            "source_url": "https://www.whitebeltclub.com/technique-library",
+            "locator": "Explicit positional tag in White Belt Club entry"
+          }
+        ]
+      },
+      {
+        "id": "TECH-JUDO-048",
+        "name": "Circle throw (Tomoe-nage)",
+        "label": "Technique",
+        "neighbor": "TECH-JUDO-032",
+        "neighbor_name": "Minor outer reap (Ko-soto-gari)",
+        "priority": "high",
+        "review": "Check source for AVAILABLE_FROM, RESULTS_IN. A submission may end in an outcome rather than a position.",
+        "claims": [
+          {
+            "claim_id": "bb81d2854ee33b5bdfe8010d",
+            "type": "COUNTERS",
+            "source": "TECH-JUDO-032",
+            "target": "TECH-JUDO-048",
+            "status": "Reviewed",
+            "source_url": "https://judoinfo.com/combine/",
+            "locator": "Chart counter: ko soto gari / tomoe nage"
+          }
+        ]
+      },
+      {
+        "id": "TECH-WBC-012",
+        "name": "Controlling mount",
+        "label": "Technique",
+        "neighbor": "POS-MOUNT",
+        "neighbor_name": "Mount",
+        "priority": "high",
+        "review": "Check source for RESULTS_IN. A submission may end in an outcome rather than a position.",
+        "claims": [
+          {
+            "claim_id": "b496abb14ceca97e138420b2",
+            "type": "AVAILABLE_FROM",
+            "source": "TECH-WBC-012",
+            "target": "POS-MOUNT",
+            "status": "source_listed",
+            "source_url": "https://www.whitebeltclub.com/technique-library",
+            "locator": "Explicit positional tag in White Belt Club entry"
+          }
+        ]
+      },
+      {
+        "id": "TECH-WBC-004",
+        "name": "Escape collar choke from mount",
+        "label": "Technique",
+        "neighbor": "POS-MOUNT",
+        "neighbor_name": "Mount",
+        "priority": "high",
+        "review": "Check source for RESULTS_IN. A submission may end in an outcome rather than a position.",
+        "claims": [
+          {
+            "claim_id": "169f80db5d9767fbb2f972a5",
+            "type": "AVAILABLE_FROM",
+            "source": "TECH-WBC-004",
+            "target": "POS-MOUNT",
+            "status": "source_listed",
+            "source_url": "https://www.whitebeltclub.com/technique-library",
+            "locator": "Explicit positional tag in White Belt Club entry"
+          }
+        ]
+      },
+      {
+        "id": "TECH-WBC-015",
+        "name": "Escape the back",
+        "label": "Technique",
+        "neighbor": "POS-BACK-TAKEN",
+        "neighbor_name": "Back taken",
+        "priority": "high",
+        "review": "Check source for RESULTS_IN. A submission may end in an outcome rather than a position.",
+        "claims": [
+          {
+            "claim_id": "6d9bbb98e1fbc6d66f860fe1",
+            "type": "AVAILABLE_FROM",
+            "source": "TECH-WBC-015",
+            "target": "POS-BACK-TAKEN",
+            "status": "source_listed",
+            "source_url": "https://www.whitebeltclub.com/technique-library",
+            "locator": "Explicit positional tag in White Belt Club entry"
+          }
+        ]
+      },
+      {
+        "id": "TECH-JUDO-008",
+        "name": "Floating drop (Uki-otoshi)",
+        "label": "Technique",
+        "neighbor": "TECH-JUDO-035",
+        "neighbor_name": "Inner-thigh throw (Uchi-mata)",
+        "priority": "high",
+        "review": "Check source for AVAILABLE_FROM, RESULTS_IN. A submission may end in an outcome rather than a position.",
+        "claims": [
+          {
+            "claim_id": "35da825e4c4a3020ebcb1c3d",
+            "type": "COUNTERS",
+            "source": "TECH-JUDO-008",
+            "target": "TECH-JUDO-035",
+            "status": "Reviewed",
+            "source_url": "https://judoinfo.com/standingjudo/",
+            "locator": "Countering uchi-mata example"
+          },
+          {
+            "claim_id": "3605e387e2e4ed236b20bfb7",
+            "type": "COUNTERS",
+            "source": "TECH-JUDO-008",
+            "target": "TECH-JUDO-035",
+            "status": "Reviewed",
+            "source_url": "https://judoinfo.com/combine/",
+            "locator": "Chart counter: uki otoshi / uchi mata"
+          }
+        ]
+      },
+      {
+        "id": "TECH-JUDO-058",
+        "name": "Floating technique (Uki-waza)",
+        "label": "Technique",
+        "neighbor": "TECH-JUDO-031",
+        "neighbor_name": "Major inner reap (O-uchi-gari)",
+        "priority": "high",
+        "review": "Check source for AVAILABLE_FROM, RESULTS_IN. A submission may end in an outcome rather than a position.",
+        "claims": [
+          {
+            "claim_id": "0e1544e3badc28b4a092d906",
+            "type": "COUNTERS",
+            "source": "TECH-JUDO-058",
+            "target": "TECH-JUDO-031",
+            "status": "Reviewed",
+            "source_url": "https://judoinfo.com/combine/",
+            "locator": "Chart counter: uki waza / o uchi gari"
+          }
+        ]
+      },
+      {
+        "id": "TECH-WBC-008",
+        "name": "Holding side control",
+        "label": "Technique",
+        "neighbor": "POS-SIDE-CONTROL",
+        "neighbor_name": "Side control",
+        "priority": "high",
+        "review": "Check source for RESULTS_IN. A submission may end in an outcome rather than a position.",
+        "claims": [
+          {
+            "claim_id": "a1db52cb87349dc237c1228e",
+            "type": "AVAILABLE_FROM",
+            "source": "TECH-WBC-008",
+            "target": "POS-SIDE-CONTROL",
+            "status": "source_listed",
+            "source_url": "https://www.whitebeltclub.com/technique-library",
+            "locator": "Explicit positional tag in White Belt Club entry"
+          }
+        ]
+      },
+      {
+        "id": "TECH-JUDO-047",
+        "name": "Inner-thigh throw reversal (Uchi-mata-gaeshi)",
+        "label": "Technique",
+        "neighbor": "TECH-JUDO-035",
+        "neighbor_name": "Inner-thigh throw (Uchi-mata)",
+        "priority": "high",
+        "review": "Check source for AVAILABLE_FROM, RESULTS_IN. A submission may end in an outcome rather than a position.",
+        "claims": [
+          {
+            "claim_id": "ecb4749fb0b879c34abc55f1",
+            "type": "COUNTERS",
+            "source": "TECH-JUDO-047",
+            "target": "TECH-JUDO-035",
+            "status": "Reviewed",
+            "source_url": "https://www.kodokan.org/en/techniques/names-of-judo-techniques/",
+            "locator": "Uchi-mata-gaeshi definition references Uchi-mata"
+          }
+        ]
+      },
+      {
+        "id": "TECH-JUDO-015",
+        "name": "Inner-thigh throw slip (Uchi-mata-sukashi)",
+        "label": "Technique",
+        "neighbor": "TECH-JUDO-035",
+        "neighbor_name": "Inner-thigh throw (Uchi-mata)",
+        "priority": "high",
+        "review": "Check source for AVAILABLE_FROM, RESULTS_IN. A submission may end in an outcome rather than a position.",
+        "claims": [
+          {
+            "claim_id": "d5760b5add3ca4aaf96b3b36",
+            "type": "COUNTERS",
+            "source": "TECH-JUDO-015",
+            "target": "TECH-JUDO-035",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/uchi-mata/",
+            "locator": "uchi-mata counter section"
+          }
+        ]
+      },
+      {
+        "id": "TECH-WBC-014",
+        "name": "John Wayne sweep",
+        "label": "Technique",
+        "neighbor": "POS-HALF-GUARD",
+        "neighbor_name": "Half guard",
+        "priority": "high",
+        "review": "Check source for RESULTS_IN. A submission may end in an outcome rather than a position.",
+        "claims": [
+          {
+            "claim_id": "2a570698ff192b42d45a2b9e",
+            "type": "AVAILABLE_FROM",
+            "source": "TECH-WBC-014",
+            "target": "POS-HALF-GUARD",
+            "status": "source_listed",
+            "source_url": "https://www.whitebeltclub.com/technique-library",
+            "locator": "Explicit positional tag in White Belt Club entry"
+          }
+        ]
+      },
+      {
+        "id": "TECH-WBC-001",
+        "name": "Kimura from side control (Kimura lock)",
+        "label": "Technique",
+        "neighbor": "POS-SIDE-CONTROL",
+        "neighbor_name": "Side control",
+        "priority": "high",
+        "review": "Check source for RESULTS_IN. A submission may end in an outcome rather than a position.",
+        "claims": [
+          {
+            "claim_id": "6062ad494a9e8ba39634d52d",
+            "type": "AVAILABLE_FROM",
+            "source": "TECH-WBC-001",
+            "target": "POS-SIDE-CONTROL",
+            "status": "source_listed",
+            "source_url": "https://www.whitebeltclub.com/technique-library",
+            "locator": "Explicit positional tag in White Belt Club entry"
+          }
+        ]
+      },
+      {
+        "id": "TECH-WBC-002",
+        "name": "Kimura sweep from closed guard",
+        "label": "Technique",
+        "neighbor": "POS-CLOSED-GUARD",
+        "neighbor_name": "Closed guard (Full Guard / Guarda Fechada)",
+        "priority": "high",
+        "review": "Check source for RESULTS_IN. A submission may end in an outcome rather than a position.",
+        "claims": [
+          {
+            "claim_id": "793a56f177611f94d55f02c4",
+            "type": "AVAILABLE_FROM",
+            "source": "TECH-WBC-002",
+            "target": "POS-CLOSED-GUARD",
+            "status": "source_listed",
+            "source_url": "https://www.whitebeltclub.com/technique-library",
+            "locator": "Explicit positional tag in White Belt Club entry"
+          }
+        ]
+      },
+      {
+        "id": "TECH-JUDO-044",
+        "name": "Major inner reap reversal (O-uchi-gaeshi)",
+        "label": "Technique",
+        "neighbor": "TECH-JUDO-031",
+        "neighbor_name": "Major inner reap (O-uchi-gari)",
+        "priority": "high",
+        "review": "Check source for AVAILABLE_FROM, RESULTS_IN. A submission may end in an outcome rather than a position.",
+        "claims": [
+          {
+            "claim_id": "15f36032e6913b8b62f92c31",
+            "type": "COUNTERS",
+            "source": "TECH-JUDO-044",
+            "target": "TECH-JUDO-031",
+            "status": "Reviewed",
+            "source_url": "https://www.kodokan.org/en/techniques/names-of-judo-techniques/",
+            "locator": "O-uchi-gaeshi definition references O-uchi-gari"
+          }
+        ]
+      },
+      {
+        "id": "TECH-JUDO-043",
+        "name": "Major outer reap reversal (O-soto-gaeshi)",
+        "label": "Technique",
+        "neighbor": "TECH-JUDO-030",
+        "neighbor_name": "Major outer reap (O-soto-gari)",
+        "priority": "high",
+        "review": "Check source for AVAILABLE_FROM, RESULTS_IN. A submission may end in an outcome rather than a position.",
+        "claims": [
+          {
+            "claim_id": "b69a0a403b8c479f4bcbfa57",
+            "type": "COUNTERS",
+            "source": "TECH-JUDO-043",
+            "target": "TECH-JUDO-030",
+            "status": "Reviewed",
+            "source_url": "https://www.kodokan.org/en/techniques/names-of-judo-techniques/",
+            "locator": "O-soto-gaeshi definition references O-soto-gari"
+          }
+        ]
+      },
+      {
+        "id": "TECH-JUDO-040",
+        "name": "Major outer wheel (O-soto-guruma)",
+        "label": "Technique",
+        "neighbor": "TECH-JUDO-022",
+        "neighbor_name": "Sweeping hip throw (Harai-goshi)",
+        "priority": "high",
+        "review": "Check source for AVAILABLE_FROM, RESULTS_IN. A submission may end in an outcome rather than a position.",
+        "claims": [
+          {
+            "claim_id": "8ae8a6a3fb064fed25288783",
+            "type": "COUNTERS",
+            "source": "TECH-JUDO-040",
+            "target": "TECH-JUDO-022",
+            "status": "Reviewed",
+            "source_url": "https://judoinfo.com/combine/",
+            "locator": "Chart counter: o soto guruma / harai goshi"
+          }
+        ]
+      },
+      {
+        "id": "TECH-JUDO-016",
+        "name": "Minor inner reap reversal (Ko-uchi-gaeshi)",
+        "label": "Technique",
+        "neighbor": "TECH-JUDO-033",
+        "neighbor_name": "Minor inner reap (Ko-uchi-gari)",
+        "priority": "high",
+        "review": "Check source for AVAILABLE_FROM, RESULTS_IN. A submission may end in an outcome rather than a position.",
+        "claims": [
+          {
+            "claim_id": "1a2fb5f6c80fb05c985880a3",
+            "type": "COUNTERS",
+            "source": "TECH-JUDO-016",
+            "target": "TECH-JUDO-033",
+            "status": "Reviewed",
+            "source_url": "https://www.kodokan.org/en/techniques/names-of-judo-techniques/",
+            "locator": "Ko-uchi-gaeshi definition references Ko-uchi-gari"
+          }
+        ]
+      },
+      {
+        "id": "TECH-WBC-005",
+        "name": "Mount escape to half-guard back take",
+        "label": "Technique",
+        "neighbor": "POS-MOUNT",
+        "neighbor_name": "Mount",
+        "priority": "high",
+        "review": "Check source for RESULTS_IN. A submission may end in an outcome rather than a position.",
+        "claims": [
+          {
+            "claim_id": "186a8f029c50b57bd016792c",
+            "type": "AVAILABLE_FROM",
+            "source": "TECH-WBC-005",
+            "target": "POS-MOUNT",
+            "status": "source_listed",
+            "source_url": "https://www.whitebeltclub.com/technique-library",
+            "locator": "Explicit positional tag in White Belt Club entry"
+          }
+        ]
+      },
+      {
+        "id": "TECH-OMOPLATA-SWEEP",
+        "name": "Omoplata sweep",
+        "label": "Technique",
+        "neighbor": "REACTION-NO-TAP-OMOPLATA",
+        "neighbor_name": "Opponent does not submit",
+        "priority": "high",
+        "review": "Check source for AVAILABLE_FROM, RESULTS_IN. A submission may end in an outcome rather than a position.",
+        "claims": [
+          {
+            "claim_id": "5e31248c6ea015f4551069ee",
+            "type": "RESPONDED_TO_BY",
+            "source": "REACTION-NO-TAP-OMOPLATA",
+            "target": "TECH-OMOPLATA-SWEEP",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/positions/closed-guard/",
+            "locator": "Submissions: Omoplata"
+          }
+        ]
+      },
+      {
+        "id": "TECH-JUDO-002",
+        "name": "One-arm shoulder throw (Ippon-seoi-nage)",
+        "label": "Technique",
+        "neighbor": "TECH-JUDO-003",
+        "neighbor_name": "Shoulder drop (Seoi-otoshi)",
+        "priority": "high",
+        "review": "Check source for AVAILABLE_FROM, RESULTS_IN. A submission may end in an outcome rather than a position.",
+        "claims": [
+          {
+            "claim_id": "51dc9e14e454d1eb95a3d93e",
+            "type": "CHAINS_TO",
+            "source": "TECH-JUDO-002",
+            "target": "TECH-JUDO-003",
+            "status": "Reviewed",
+            "source_url": "https://judoinfo.com/combine/",
+            "locator": "Chart combination: ippon seoi nage / seoi otoshi"
+          }
+        ]
+      },
+      {
+        "id": "TECH-WBC-003",
+        "name": "Passing the knee shield",
+        "label": "Technique",
+        "neighbor": "POS-HALF-GUARD",
+        "neighbor_name": "Half guard",
+        "priority": "high",
+        "review": "Check source for RESULTS_IN. A submission may end in an outcome rather than a position.",
+        "claims": [
+          {
+            "claim_id": "df31964dfcea0f28eb8e76bc",
+            "type": "AVAILABLE_FROM",
+            "source": "TECH-WBC-003",
+            "target": "POS-HALF-GUARD",
+            "status": "source_listed",
+            "source_url": "https://www.whitebeltclub.com/technique-library",
+            "locator": "Explicit positional tag in White Belt Club entry"
+          }
+        ]
+      },
+      {
+        "id": "TECH-WBC-010",
+        "name": "Reverse armbar from closed guard",
+        "label": "Technique",
+        "neighbor": "POS-CLOSED-GUARD",
+        "neighbor_name": "Closed guard (Full Guard / Guarda Fechada)",
+        "priority": "high",
+        "review": "Check source for RESULTS_IN. A submission may end in an outcome rather than a position.",
+        "claims": [
+          {
+            "claim_id": "4f0907020284ce94dce2e480",
+            "type": "AVAILABLE_FROM",
+            "source": "TECH-WBC-010",
+            "target": "POS-CLOSED-GUARD",
+            "status": "source_listed",
+            "source_url": "https://www.whitebeltclub.com/technique-library",
+            "locator": "Explicit positional tag in White Belt Club entry"
+          }
+        ]
+      },
+      {
+        "id": "TECH-JUDO-006",
+        "name": "Scoop throw (Sukui-nage)",
+        "label": "Technique",
+        "neighbor": "TECH-JUDO-020",
+        "neighbor_name": "Lifting-pulling hip throw (Tsurikomi-goshi)",
+        "priority": "high",
+        "review": "Check source for AVAILABLE_FROM, RESULTS_IN. A submission may end in an outcome rather than a position.",
+        "claims": [
+          {
+            "claim_id": "cce6bb114a1a9b68721b2c52",
+            "type": "CHAINS_TO",
+            "source": "TECH-JUDO-020",
+            "target": "TECH-JUDO-006",
+            "status": "Reviewed",
+            "source_url": "https://judoinfo.com/combine/",
+            "locator": "Chart combination: tsurikomi goshi / sukui nage"
+          }
+        ]
+      },
+      {
+        "id": "TECH-JUDO-072",
+        "name": "Shoulder hold (Kata-gatame)",
+        "label": "Technique",
+        "neighbor": "TECH-JUDO-069",
+        "neighbor_name": "Scarf hold (Kesa-gatame)",
+        "priority": "high",
+        "review": "Check source for AVAILABLE_FROM, RESULTS_IN. A submission may end in an outcome rather than a position.",
+        "claims": [
+          {
+            "claim_id": "7fbb875bc22a3c4ecd05c5e6",
+            "type": "CHAINS_TO",
+            "source": "TECH-JUDO-069",
+            "target": "TECH-JUDO-072",
+            "status": "Reviewed",
+            "source_url": "https://judoinfo.com/combine/",
+            "locator": "Chart combination: kesa gatame / kata gatame"
+          }
+        ]
+      },
+      {
+        "id": "TECH-JUDO-075",
+        "name": "Side four-corner hold (Yoko-shiho-gatame)",
+        "label": "Technique",
+        "neighbor": "TECH-JUDO-093",
+        "neighbor_name": "Straight arm lock (Ude-hishigi-ude-gatame)",
+        "priority": "high",
+        "review": "Check source for AVAILABLE_FROM, RESULTS_IN. A submission may end in an outcome rather than a position.",
+        "claims": [
+          {
+            "claim_id": "f49c517d12e59cdd02117484",
+            "type": "COUNTERS",
+            "source": "TECH-JUDO-093",
+            "target": "TECH-JUDO-075",
+            "status": "Reviewed",
+            "source_url": "https://judoinfo.com/combine/",
+            "locator": "Groundwork counter: yoko shiho gatame / ude hishigi ude gatame"
+          }
+        ]
+      },
+      {
+        "id": "TECH-JUDO-045",
+        "name": "Spring hip reversal (Hane-goshi-gaeshi)",
+        "label": "Technique",
+        "neighbor": "TECH-JUDO-024",
+        "neighbor_name": "Spring hip throw (Hane-goshi)",
+        "priority": "high",
+        "review": "Check source for AVAILABLE_FROM, RESULTS_IN. A submission may end in an outcome rather than a position.",
+        "claims": [
+          {
+            "claim_id": "95291143e43c6dd3605e8988",
+            "type": "COUNTERS",
+            "source": "TECH-JUDO-045",
+            "target": "TECH-JUDO-024",
+            "status": "Reviewed",
+            "source_url": "https://www.kodokan.org/en/techniques/names-of-judo-techniques/",
+            "locator": "Hane-goshi-gaeshi definition references Hane-goshi"
+          }
+        ]
+      },
+      {
+        "id": "TECH-JUDO-046",
+        "name": "Sweeping hip reversal (Harai-goshi-gaeshi)",
+        "label": "Technique",
+        "neighbor": "TECH-JUDO-022",
+        "neighbor_name": "Sweeping hip throw (Harai-goshi)",
+        "priority": "high",
+        "review": "Check source for AVAILABLE_FROM, RESULTS_IN. A submission may end in an outcome rather than a position.",
+        "claims": [
+          {
+            "claim_id": "cff665245ed5fd2aee7f24dd",
+            "type": "COUNTERS",
+            "source": "TECH-JUDO-046",
+            "target": "TECH-JUDO-022",
+            "status": "Reviewed",
+            "source_url": "https://www.kodokan.org/en/techniques/names-of-judo-techniques/",
+            "locator": "Harai-goshi-gaeshi definition references Harai-goshi"
+          }
+        ]
+      },
+      {
+        "id": "TECH-JUDO-038",
+        "name": "Sweeping lift foot throw (Harai-tsurikomi-ashi)",
+        "label": "Technique",
+        "neighbor": "TECH-JUDO-024",
+        "neighbor_name": "Spring hip throw (Hane-goshi)",
+        "priority": "high",
+        "review": "Check source for AVAILABLE_FROM, RESULTS_IN. A submission may end in an outcome rather than a position.",
+        "claims": [
+          {
+            "claim_id": "96b83edaef26eed6aee0c3c3",
+            "type": "COUNTERS",
+            "source": "TECH-JUDO-038",
+            "target": "TECH-JUDO-024",
+            "status": "Reviewed",
+            "source_url": "https://judoinfo.com/combine/",
+            "locator": "Chart counter: harai tsurikomi ashi / hane goshi"
+          }
+        ]
+      },
+      {
+        "id": "TECH-JUDO-073",
+        "name": "Upper four-corner hold (Kami-shiho-gatame)",
+        "label": "Technique",
+        "neighbor": "TECH-GP-REAR-NAKED-CHOKE",
+        "neighbor_name": "Rear naked choke (Hadaka-jime)",
+        "priority": "high",
+        "review": "Check source for AVAILABLE_FROM, RESULTS_IN. A submission may end in an outcome rather than a position.",
+        "claims": [
+          {
+            "claim_id": "5a88b582059a573cd88adc48",
+            "type": "COUNTERS",
+            "source": "TECH-GP-REAR-NAKED-CHOKE",
+            "target": "TECH-JUDO-073",
+            "status": "Reviewed",
+            "source_url": "https://judoinfo.com/combine/",
+            "locator": "Groundwork counter: kami shiho gatame / hadaka jime"
+          }
+        ]
+      },
+      {
+        "id": "TECH-WBC-007",
+        "name": "X pass basics",
+        "label": "Technique",
+        "neighbor": "POS-OPEN-GUARD",
+        "neighbor_name": "Open guard",
+        "priority": "high",
+        "review": "Check source for RESULTS_IN. A submission may end in an outcome rather than a position.",
+        "claims": [
+          {
+            "claim_id": "62441817a91cea84d8584c34",
+            "type": "AVAILABLE_FROM",
+            "source": "TECH-WBC-007",
+            "target": "POS-OPEN-GUARD",
+            "status": "source_listed",
+            "source_url": "https://www.whitebeltclub.com/technique-library",
+            "locator": "Explicit positional tag in White Belt Club entry"
+          }
+        ]
+      }
+    ]
+  },
+  "gi_tactical": {
+    "nodes": 275,
+    "isolated": 93,
+    "leaf_count": 73,
+    "leaves": [
+      {
+        "id": "REACTION-GP-BRIDGE-AND-RECOVER-HALF-GUARD",
+        "name": "Bridge and recover half guard",
+        "label": "OpponentReaction",
+        "neighbor": "TECH-GP-EZEKIEL-CHOKE",
+        "neighbor_name": "Ezekiel choke from mount",
+        "priority": "medium",
+        "review": "Review whether the reaction has a documented response or alternative. Keep it as a leaf if no source supports one.",
+        "claims": [
+          {
+            "claim_id": "6fb8d498c60f89134f36dfdf",
+            "type": "HAS_DEFENSIVE_RESPONSE",
+            "source": "TECH-GP-EZEKIEL-CHOKE",
+            "target": "REACTION-GP-BRIDGE-AND-RECOVER-HALF-GUARD",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/ezekiel-choke/",
+            "locator": "How opponents counter it"
+          }
+        ]
+      },
+      {
+        "id": "REACTION-GP-CATCH-HALF-GUARD-WITH-THE-KNEE",
+        "name": "Catch half guard with the knee",
+        "label": "OpponentReaction",
+        "neighbor": "TECH-GP-MOUNT-TRANSITION",
+        "neighbor_name": "Mount transition",
+        "priority": "medium",
+        "review": "Review whether the reaction has a documented response or alternative. Keep it as a leaf if no source supports one.",
+        "claims": [
+          {
+            "claim_id": "2b7baa2dc6194f99d1de8379",
+            "type": "HAS_DEFENSIVE_RESPONSE",
+            "source": "TECH-GP-MOUNT-TRANSITION",
+            "target": "REACTION-GP-CATCH-HALF-GUARD-WITH-THE-KNEE",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/mount-transition/",
+            "locator": "How opponents counter it"
+          }
+        ]
+      },
+      {
+        "id": "REACTION-GP-COLLAPSE-THE-KNEE-LINE",
+        "name": "Collapse the knee line",
+        "label": "OpponentReaction",
+        "neighbor": "TECH-GP-KNEE-SHIELD-ENTRY",
+        "neighbor_name": "Knee shield entry",
+        "priority": "medium",
+        "review": "Review whether the reaction has a documented response or alternative. Keep it as a leaf if no source supports one.",
+        "claims": [
+          {
+            "claim_id": "df59c24c9b06dc81540c5aea",
+            "type": "HAS_DEFENSIVE_RESPONSE",
+            "source": "TECH-GP-KNEE-SHIELD-ENTRY",
+            "target": "REACTION-GP-COLLAPSE-THE-KNEE-LINE",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/knee-shield-entry/",
+            "locator": "How opponents counter it"
+          }
+        ]
+      },
+      {
+        "id": "REACTION-GP-CONTROL-THE-PASSER-S-WRISTS",
+        "name": "Control the passer's wrists",
+        "label": "OpponentReaction",
+        "neighbor": "TECH-GP-TOREANDO-PASS",
+        "neighbor_name": "Toreando pass",
+        "priority": "medium",
+        "review": "Review whether the reaction has a documented response or alternative. Keep it as a leaf if no source supports one.",
+        "claims": [
+          {
+            "claim_id": "30b6fc6503feb6e82858be6c",
+            "type": "HAS_DEFENSIVE_RESPONSE",
+            "source": "TECH-GP-TOREANDO-PASS",
+            "target": "REACTION-GP-CONTROL-THE-PASSER-S-WRISTS",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/toreando-pass/",
+            "locator": "How opponents counter it"
+          }
+        ]
+      },
+      {
+        "id": "REACTION-GP-ELBOW-KNEE-ESCAPE-DURING-THE-CLIMB",
+        "name": "Elbow-knee escape during the climb",
+        "label": "OpponentReaction",
+        "neighbor": "TECH-GP-S-MOUNT-CLIMB",
+        "neighbor_name": "S-mount climb",
+        "priority": "medium",
+        "review": "Review whether the reaction has a documented response or alternative. Keep it as a leaf if no source supports one.",
+        "claims": [
+          {
+            "claim_id": "4cf5e4a2d6dac6ba3a92363b",
+            "type": "HAS_DEFENSIVE_RESPONSE",
+            "source": "TECH-GP-S-MOUNT-CLIMB",
+            "target": "REACTION-GP-ELBOW-KNEE-ESCAPE-DURING-THE-CLIMB",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/s-mount-climb/",
+            "locator": "How opponents counter it"
+          }
+        ]
+      },
+      {
+        "id": "REACTION-GP-ESTABLISH-A-KNEE-SHIELD",
+        "name": "Establish a knee shield",
+        "label": "OpponentReaction",
+        "neighbor": "TECH-GP-UNDERHOOK-HALF-GUARD-PASS",
+        "neighbor_name": "Underhook half guard pass",
+        "priority": "medium",
+        "review": "Review whether the reaction has a documented response or alternative. Keep it as a leaf if no source supports one.",
+        "claims": [
+          {
+            "claim_id": "18830e5851d5d1567a2e994c",
+            "type": "HAS_DEFENSIVE_RESPONSE",
+            "source": "TECH-GP-UNDERHOOK-HALF-GUARD-PASS",
+            "target": "REACTION-GP-ESTABLISH-A-KNEE-SHIELD",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/underhook-half-guard-pass/",
+            "locator": "How opponents counter it"
+          }
+        ]
+      },
+      {
+        "id": "REACTION-GP-FRAME-AGAINST-THE-FOREARM",
+        "name": "Frame against the forearm",
+        "label": "OpponentReaction",
+        "neighbor": "TECH-GP-PAPER-CUTTER-CHOKE",
+        "neighbor_name": "Paper cutter choke",
+        "priority": "medium",
+        "review": "Review whether the reaction has a documented response or alternative. Keep it as a leaf if no source supports one.",
+        "claims": [
+          {
+            "claim_id": "167606bf8ea378c61f3b3684",
+            "type": "HAS_DEFENSIVE_RESPONSE",
+            "source": "TECH-GP-PAPER-CUTTER-CHOKE",
+            "target": "REACTION-GP-FRAME-AGAINST-THE-FOREARM",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/paper-cutter-choke/",
+            "locator": "How opponents counter it"
+          }
+        ]
+      },
+      {
+        "id": "REACTION-GP-FRAME-AGAINST-THE-HIPS",
+        "name": "Frame against the hips",
+        "label": "OpponentReaction",
+        "neighbor": "TECH-GP-DOUBLE-UNDER-PASS",
+        "neighbor_name": "Double under pass",
+        "priority": "medium",
+        "review": "Review whether the reaction has a documented response or alternative. Keep it as a leaf if no source supports one.",
+        "claims": [
+          {
+            "claim_id": "819902a4e699480d8786cdd4",
+            "type": "HAS_DEFENSIVE_RESPONSE",
+            "source": "TECH-GP-DOUBLE-UNDER-PASS",
+            "target": "REACTION-GP-FRAME-AGAINST-THE-HIPS",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/double-under-pass/",
+            "locator": "How opponents counter it"
+          }
+        ]
+      },
+      {
+        "id": "REACTION-GP-FRAME-INSIDE-THE-BODY-LOCK",
+        "name": "Frame inside the body lock",
+        "label": "OpponentReaction",
+        "neighbor": "TECH-GP-BODY-LOCK-PASS",
+        "neighbor_name": "Body lock pass",
+        "priority": "medium",
+        "review": "Review whether the reaction has a documented response or alternative. Keep it as a leaf if no source supports one.",
+        "claims": [
+          {
+            "claim_id": "c4f4b4422a71469da17a87e1",
+            "type": "HAS_DEFENSIVE_RESPONSE",
+            "source": "TECH-GP-BODY-LOCK-PASS",
+            "target": "REACTION-GP-FRAME-INSIDE-THE-BODY-LOCK",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/body-lock-pass/",
+            "locator": "How opponents counter it"
+          }
+        ]
+      },
+      {
+        "id": "REACTION-GP-FREE-THE-TRAPPED-LEG",
+        "name": "Free the trapped leg",
+        "label": "OpponentReaction",
+        "neighbor": "TECH-GP-OVER-UNDER-PASS",
+        "neighbor_name": "Over-under pass",
+        "priority": "medium",
+        "review": "Review whether the reaction has a documented response or alternative. Keep it as a leaf if no source supports one.",
+        "claims": [
+          {
+            "claim_id": "7c50921a714e597a228b45b2",
+            "type": "HAS_DEFENSIVE_RESPONSE",
+            "source": "TECH-GP-OVER-UNDER-PASS",
+            "target": "REACTION-GP-FREE-THE-TRAPPED-LEG",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/over-under-pass/",
+            "locator": "How opponents counter it"
+          }
+        ]
+      },
+      {
+        "id": "REACTION-GP-GRAPEVINE-THE-LEGS",
+        "name": "Grapevine the legs",
+        "label": "OpponentReaction",
+        "neighbor": "TECH-GP-ELBOW-KNEE-ESCAPE",
+        "neighbor_name": "Elbow-knee escape",
+        "priority": "medium",
+        "review": "Review whether the reaction has a documented response or alternative. Keep it as a leaf if no source supports one.",
+        "claims": [
+          {
+            "claim_id": "3124f874cc75960cc5dcef92",
+            "type": "HAS_DEFENSIVE_RESPONSE",
+            "source": "TECH-GP-ELBOW-KNEE-ESCAPE",
+            "target": "REACTION-GP-GRAPEVINE-THE-LEGS",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/elbow-knee-escape/",
+            "locator": "How opponents counter it"
+          }
+        ]
+      },
+      {
+        "id": "REACTION-GP-HIDE-THE-HEEL",
+        "name": "Hide the heel",
+        "label": "OpponentReaction",
+        "neighbor": "TECH-GP-STRAIGHT-ANKLE-LOCK",
+        "neighbor_name": "Straight ankle lock",
+        "priority": "medium",
+        "review": "Review whether the reaction has a documented response or alternative. Keep it as a leaf if no source supports one.",
+        "claims": [
+          {
+            "claim_id": "46dc23ddb7f6be10f709b2d3",
+            "type": "HAS_DEFENSIVE_RESPONSE",
+            "source": "TECH-GP-STRAIGHT-ANKLE-LOCK",
+            "target": "REACTION-GP-HIDE-THE-HEEL",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/straight-ankle-lock/",
+            "locator": "How opponents counter it"
+          }
+        ]
+      },
+      {
+        "id": "REACTION-GP-HIP-ESCAPE-AND-RE-SQUARE",
+        "name": "Hip escape and re-square",
+        "label": "OpponentReaction",
+        "neighbor": "TECH-GP-LEG-DRAG-PASS",
+        "neighbor_name": "Leg drag pass",
+        "priority": "medium",
+        "review": "Review whether the reaction has a documented response or alternative. Keep it as a leaf if no source supports one.",
+        "claims": [
+          {
+            "claim_id": "8b7eecc97343e0a65a9d06c0",
+            "type": "HAS_DEFENSIVE_RESPONSE",
+            "source": "TECH-GP-LEG-DRAG-PASS",
+            "target": "REACTION-GP-HIP-ESCAPE-AND-RE-SQUARE",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/leg-drag-pass/",
+            "locator": "How opponents counter it"
+          }
+        ]
+      },
+      {
+        "id": "REACTION-GP-HITCHHIKER-ESCAPE",
+        "name": "Hitchhiker escape",
+        "label": "OpponentReaction",
+        "neighbor": "TECH-WBC-009",
+        "neighbor_name": "Armbar from Mount (Juji-gatame)",
+        "priority": "medium",
+        "review": "Review whether the reaction has a documented response or alternative. Keep it as a leaf if no source supports one.",
+        "claims": [
+          {
+            "claim_id": "a72a766bfb26eaa3e1485a71",
+            "type": "HAS_DEFENSIVE_RESPONSE",
+            "source": "TECH-WBC-009",
+            "target": "REACTION-GP-HITCHHIKER-ESCAPE",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/armbar-from-mount/",
+            "locator": "How opponents counter it"
+          }
+        ]
+      },
+      {
+        "id": "REACTION-GP-HOOK-THE-CUTTING-LEG",
+        "name": "Hook the cutting leg",
+        "label": "OpponentReaction",
+        "neighbor": "TECH-GP-KNEE-CUT-PASS",
+        "neighbor_name": "Knee cut pass",
+        "priority": "medium",
+        "review": "Review whether the reaction has a documented response or alternative. Keep it as a leaf if no source supports one.",
+        "claims": [
+          {
+            "claim_id": "67b353b344798d7f8b373b6d",
+            "type": "HAS_DEFENSIVE_RESPONSE",
+            "source": "TECH-GP-KNEE-CUT-PASS",
+            "target": "REACTION-GP-HOOK-THE-CUTTING-LEG",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/knee-cut-pass/",
+            "locator": "How opponents counter it"
+          }
+        ]
+      },
+      {
+        "id": "REACTION-GP-POST-THE-FREE-HAND",
+        "name": "Post the free hand",
+        "label": "OpponentReaction",
+        "neighbor": "TECH-GP-BUTTERFLY-SWEEP",
+        "neighbor_name": "Butterfly sweep",
+        "priority": "medium",
+        "review": "Review whether the reaction has a documented response or alternative. Keep it as a leaf if no source supports one.",
+        "claims": [
+          {
+            "claim_id": "798b89928f6ca86313780d73",
+            "type": "HAS_DEFENSIVE_RESPONSE",
+            "source": "TECH-GP-BUTTERFLY-SWEEP",
+            "target": "REACTION-GP-POST-THE-FREE-HAND",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/butterfly-sweep/",
+            "locator": "How opponents counter it"
+          }
+        ]
+      },
+      {
+        "id": "REACTION-POSTURE-STACK",
+        "name": "Posture and stack",
+        "label": "OpponentReaction",
+        "neighbor": "TECH-WBC-011",
+        "neighbor_name": "Triangle from closed guard",
+        "priority": "medium",
+        "review": "Review whether the reaction has a documented response or alternative. Keep it as a leaf if no source supports one.",
+        "claims": [
+          {
+            "claim_id": "b89e76e72a62d993c137ee22",
+            "type": "HAS_DEFENSIVE_RESPONSE",
+            "source": "TECH-WBC-011",
+            "target": "REACTION-POSTURE-STACK",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/triangle-choke/",
+            "locator": "How opponents counter it"
+          }
+        ]
+      },
+      {
+        "id": "REACTION-GP-PULL-THE-STANDING-PASSER-DOWN",
+        "name": "Pull the standing passer down",
+        "label": "OpponentReaction",
+        "neighbor": "TECH-GP-STANDING-GUARD-BREAK",
+        "neighbor_name": "Standing guard break",
+        "priority": "medium",
+        "review": "Review whether the reaction has a documented response or alternative. Keep it as a leaf if no source supports one.",
+        "claims": [
+          {
+            "claim_id": "29f30d9aba22feb36fed100b",
+            "type": "HAS_DEFENSIVE_RESPONSE",
+            "source": "TECH-GP-STANDING-GUARD-BREAK",
+            "target": "REACTION-GP-PULL-THE-STANDING-PASSER-DOWN",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/standing-guard-break/",
+            "locator": "How opponents counter it"
+          }
+        ]
+      },
+      {
+        "id": "REACTION-GP-RE-HOOK-THE-FAR-SHOULDER",
+        "name": "Re-hook the far shoulder",
+        "label": "OpponentReaction",
+        "neighbor": "TECH-GP-BACK-ESCAPE",
+        "neighbor_name": "Back escape to half guard",
+        "priority": "medium",
+        "review": "Review whether the reaction has a documented response or alternative. Keep it as a leaf if no source supports one.",
+        "claims": [
+          {
+            "claim_id": "93b8336b9b8450bd1b2fc701",
+            "type": "HAS_DEFENSIVE_RESPONSE",
+            "source": "TECH-GP-BACK-ESCAPE",
+            "target": "REACTION-GP-RE-HOOK-THE-FAR-SHOULDER",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/back-escape/",
+            "locator": "How opponents counter it"
+          }
+        ]
+      },
+      {
+        "id": "REACTION-GP-RE-SQUARE-BEHIND",
+        "name": "Re-square behind",
+        "label": "OpponentReaction",
+        "neighbor": "TECH-GP-SIT-OUT",
+        "neighbor_name": "Sit-out",
+        "priority": "medium",
+        "review": "Review whether the reaction has a documented response or alternative. Keep it as a leaf if no source supports one.",
+        "claims": [
+          {
+            "claim_id": "c7b785e9e34cadbc76531a6b",
+            "type": "HAS_DEFENSIVE_RESPONSE",
+            "source": "TECH-GP-SIT-OUT",
+            "target": "REACTION-GP-RE-SQUARE-BEHIND",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/sit-out/",
+            "locator": "How opponents counter it"
+          }
+        ]
+      },
+      {
+        "id": "REACTION-GP-RECOVER-GUARD-UNDER-THE-STEPPING-LEG",
+        "name": "Recover guard under the stepping leg",
+        "label": "OpponentReaction",
+        "neighbor": "TECH-GP-LONG-STEP-PASS",
+        "neighbor_name": "Long step pass",
+        "priority": "medium",
+        "review": "Review whether the reaction has a documented response or alternative. Keep it as a leaf if no source supports one.",
+        "claims": [
+          {
+            "claim_id": "73af0502fec2d3b4d98a7c5d",
+            "type": "HAS_DEFENSIVE_RESPONSE",
+            "source": "TECH-GP-LONG-STEP-PASS",
+            "target": "REACTION-GP-RECOVER-GUARD-UNDER-THE-STEPPING-LEG",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/long-step-pass/",
+            "locator": "How opponents counter it"
+          }
+        ]
+      },
+      {
+        "id": "REACTION-GP-RELEASE-GRIPS-AND-PASS",
+        "name": "Release grips and pass",
+        "label": "OpponentReaction",
+        "neighbor": "TECH-GP-GUARD-PULL",
+        "neighbor_name": "Guard pull",
+        "priority": "medium",
+        "review": "Review whether the reaction has a documented response or alternative. Keep it as a leaf if no source supports one.",
+        "claims": [
+          {
+            "claim_id": "ca8961a3ed3b0985affa4c84",
+            "type": "HAS_DEFENSIVE_RESPONSE",
+            "source": "TECH-GP-GUARD-PULL",
+            "target": "REACTION-GP-RELEASE-GRIPS-AND-PASS",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/guard-pull/",
+            "locator": "How opponents counter it"
+          }
+        ]
+      },
+      {
+        "id": "REACTION-GP-RETRACT-THE-TRAPPED-ELBOW",
+        "name": "Retract the trapped elbow",
+        "label": "OpponentReaction",
+        "neighbor": "TECH-GP-ARM-TRIANGLE-CHOKE",
+        "neighbor_name": "Arm triangle choke",
+        "priority": "medium",
+        "review": "Review whether the reaction has a documented response or alternative. Keep it as a leaf if no source supports one.",
+        "claims": [
+          {
+            "claim_id": "9412fe21832c47f598fe5787",
+            "type": "HAS_DEFENSIVE_RESPONSE",
+            "source": "TECH-GP-ARM-TRIANGLE-CHOKE",
+            "target": "REACTION-GP-RETRACT-THE-TRAPPED-ELBOW",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/arm-triangle-choke/",
+            "locator": "How opponents counter it"
+          }
+        ]
+      },
+      {
+        "id": "REACTION-GP-SECURE-THE-SEATBELT-GRIP",
+        "name": "Secure the seatbelt grip",
+        "label": "OpponentReaction",
+        "neighbor": "TECH-GP-GRANBY-ROLL",
+        "neighbor_name": "Granby roll",
+        "priority": "medium",
+        "review": "Review whether the reaction has a documented response or alternative. Keep it as a leaf if no source supports one.",
+        "claims": [
+          {
+            "claim_id": "5eb6916d5b3e70b32986fe26",
+            "type": "HAS_DEFENSIVE_RESPONSE",
+            "source": "TECH-GP-GRANBY-ROLL",
+            "target": "REACTION-GP-SECURE-THE-SEATBELT-GRIP",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/granby-roll/",
+            "locator": "How opponents counter it"
+          }
+        ]
+      },
+      {
+        "id": "REACTION-GP-SIT-OUT-OF-THE-SEATBELT-GRIP",
+        "name": "Sit out of the seatbelt grip",
+        "label": "OpponentReaction",
+        "neighbor": "TECH-GP-TURTLE-BACK-TAKE",
+        "neighbor_name": "Turtle back take",
+        "priority": "medium",
+        "review": "Review whether the reaction has a documented response or alternative. Keep it as a leaf if no source supports one.",
+        "claims": [
+          {
+            "claim_id": "b3df36c24716dd41c55d4f83",
+            "type": "HAS_DEFENSIVE_RESPONSE",
+            "source": "TECH-GP-TURTLE-BACK-TAKE",
+            "target": "REACTION-GP-SIT-OUT-OF-THE-SEATBELT-GRIP",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/turtle-back-take/",
+            "locator": "How opponents counter it"
+          }
+        ]
+      },
+      {
+        "id": "REACTION-GP-SNAP-DOWN-AGAIN",
+        "name": "Snap down again",
+        "label": "OpponentReaction",
+        "neighbor": "TECH-GP-FRONT-HEADLOCK-ESCAPE",
+        "neighbor_name": "Front headlock escape",
+        "priority": "medium",
+        "review": "Review whether the reaction has a documented response or alternative. Keep it as a leaf if no source supports one.",
+        "claims": [
+          {
+            "claim_id": "d4500f80a16066933370d311",
+            "type": "HAS_DEFENSIVE_RESPONSE",
+            "source": "TECH-GP-FRONT-HEADLOCK-ESCAPE",
+            "target": "REACTION-GP-SNAP-DOWN-AGAIN",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/front-headlock-escape/",
+            "locator": "How opponents counter it"
+          }
+        ]
+      },
+      {
+        "id": "REACTION-GP-SPRAWL-AGAINST-THE-ENTRY",
+        "name": "Sprawl against the entry",
+        "label": "OpponentReaction",
+        "neighbor": "TECH-GP-DOUBLE-LEG-TAKEDOWN",
+        "neighbor_name": "Double leg takedown",
+        "priority": "medium",
+        "review": "Review whether the reaction has a documented response or alternative. Keep it as a leaf if no source supports one.",
+        "claims": [
+          {
+            "claim_id": "dc2f747bea5f3382ef81aed9",
+            "type": "HAS_DEFENSIVE_RESPONSE",
+            "source": "TECH-GP-DOUBLE-LEG-TAKEDOWN",
+            "target": "REACTION-GP-SPRAWL-AGAINST-THE-ENTRY",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/double-leg-takedown/",
+            "locator": "How opponents counter it"
+          }
+        ]
+      },
+      {
+        "id": "REACTION-GP-SPRAWL-BEFORE-THE-ENTRY",
+        "name": "Sprawl before the entry",
+        "label": "OpponentReaction",
+        "neighbor": "TECH-GP-X-GUARD-ENTRY",
+        "neighbor_name": "X-guard entry",
+        "priority": "medium",
+        "review": "Review whether the reaction has a documented response or alternative. Keep it as a leaf if no source supports one.",
+        "claims": [
+          {
+            "claim_id": "dceeb1ad59e36998786562ab",
+            "type": "HAS_DEFENSIVE_RESPONSE",
+            "source": "TECH-GP-X-GUARD-ENTRY",
+            "target": "REACTION-GP-SPRAWL-BEFORE-THE-ENTRY",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/x-guard-entry/",
+            "locator": "How opponents counter it"
+          }
+        ]
+      },
+      {
+        "id": "REACTION-STACK-ARMBAR",
+        "name": "Stack before the angle",
+        "label": "OpponentReaction",
+        "neighbor": "TECH-ARMBAR-CLOSED-GUARD",
+        "neighbor_name": "Armbar from closed guard (Cross Armlock / Juji-gatame)",
+        "priority": "medium",
+        "review": "Review whether the reaction has a documented response or alternative. Keep it as a leaf if no source supports one.",
+        "claims": [
+          {
+            "claim_id": "5e513da6ebfb8b5f67cca90a",
+            "type": "HAS_DEFENSIVE_RESPONSE",
+            "source": "TECH-ARMBAR-CLOSED-GUARD",
+            "target": "REACTION-STACK-ARMBAR",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/armbar-from-closed-guard/",
+            "locator": "How opponents counter it"
+          }
+        ]
+      },
+      {
+        "id": "REACTION-GP-STRAIGHTEN-THE-ARM",
+        "name": "Straighten the arm",
+        "label": "OpponentReaction",
+        "neighbor": "TECH-GP-AMERICANA",
+        "neighbor_name": "Americana from side control (Americana lock)",
+        "priority": "medium",
+        "review": "Review whether the reaction has a documented response or alternative. Keep it as a leaf if no source supports one.",
+        "claims": [
+          {
+            "claim_id": "59bd804d6fbbff5206ada3ed",
+            "type": "HAS_DEFENSIVE_RESPONSE",
+            "source": "TECH-GP-AMERICANA",
+            "target": "REACTION-GP-STRAIGHTEN-THE-ARM",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/americana/",
+            "locator": "How opponents counter it"
+          }
+        ]
+      },
+      {
+        "id": "REACTION-GP-STRAIGHTEN-THE-LEG",
+        "name": "Straighten the leg",
+        "label": "OpponentReaction",
+        "neighbor": "TECH-GP-TOE-HOLD",
+        "neighbor_name": "Toe hold",
+        "priority": "medium",
+        "review": "Review whether the reaction has a documented response or alternative. Keep it as a leaf if no source supports one.",
+        "claims": [
+          {
+            "claim_id": "cab32bcd917fd99ee7272f16",
+            "type": "HAS_DEFENSIVE_RESPONSE",
+            "source": "TECH-GP-TOE-HOLD",
+            "target": "REACTION-GP-STRAIGHTEN-THE-LEG",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/toe-hold/",
+            "locator": "How opponents counter it"
+          }
+        ]
+      },
+      {
+        "id": "REACTION-GP-STRIP-THE-SLEEVE-GRIP",
+        "name": "Strip the sleeve grip",
+        "label": "OpponentReaction",
+        "neighbor": "TECH-GP-SCISSOR-SWEEP",
+        "neighbor_name": "Scissor sweep",
+        "priority": "medium",
+        "review": "Review whether the reaction has a documented response or alternative. Keep it as a leaf if no source supports one.",
+        "claims": [
+          {
+            "claim_id": "5969cdc431fccfb4b5647e16",
+            "type": "HAS_DEFENSIVE_RESPONSE",
+            "source": "TECH-GP-SCISSOR-SWEEP",
+            "target": "REACTION-GP-STRIP-THE-SLEEVE-GRIP",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/scissor-sweep/",
+            "locator": "How opponents counter it"
+          }
+        ]
+      },
+      {
+        "id": "REACTION-GP-SWITCH-HIPS-TO-RETAIN-THE-PIN",
+        "name": "Switch hips to retain the pin",
+        "label": "OpponentReaction",
+        "neighbor": "TECH-GP-SIDE-CONTROL-ESCAPE",
+        "neighbor_name": "Side control escape",
+        "priority": "medium",
+        "review": "Review whether the reaction has a documented response or alternative. Keep it as a leaf if no source supports one.",
+        "claims": [
+          {
+            "claim_id": "b02bb95c60db19b45dd14f98",
+            "type": "HAS_DEFENSIVE_RESPONSE",
+            "source": "TECH-GP-SIDE-CONTROL-ESCAPE",
+            "target": "REACTION-GP-SWITCH-HIPS-TO-RETAIN-THE-PIN",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/side-control-escape/",
+            "locator": "How opponents counter it"
+          }
+        ]
+      },
+      {
+        "id": "REACTION-GP-TURN-IN-TO-RECOVER-GUARD",
+        "name": "Turn in to recover guard",
+        "label": "OpponentReaction",
+        "neighbor": "TECH-GP-NORTH-SOUTH-CHOKE",
+        "neighbor_name": "North-south choke",
+        "priority": "medium",
+        "review": "Review whether the reaction has a documented response or alternative. Keep it as a leaf if no source supports one.",
+        "claims": [
+          {
+            "claim_id": "df07b486426faf5cee0105ba",
+            "type": "HAS_DEFENSIVE_RESPONSE",
+            "source": "TECH-GP-NORTH-SOUTH-CHOKE",
+            "target": "REACTION-GP-TURN-IN-TO-RECOVER-GUARD",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/north-south-choke/",
+            "locator": "How opponents counter it"
+          }
+        ]
+      },
+      {
+        "id": "REACTION-GP-TWO-ON-ONE-WRIST-DEFENSE",
+        "name": "Two-on-one wrist defense",
+        "label": "OpponentReaction",
+        "neighbor": "TECH-GP-REAR-NAKED-CHOKE",
+        "neighbor_name": "Rear naked choke (Hadaka-jime)",
+        "priority": "medium",
+        "review": "Review whether the reaction has a documented response or alternative. Keep it as a leaf if no source supports one.",
+        "claims": [
+          {
+            "claim_id": "7c8da685e0c81a31ef5f999d",
+            "type": "HAS_DEFENSIVE_RESPONSE",
+            "source": "TECH-GP-REAR-NAKED-CHOKE",
+            "target": "REACTION-GP-TWO-ON-ONE-WRIST-DEFENSE",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/rear-naked-choke/",
+            "locator": "How opponents counter it"
+          }
+        ]
+      },
+      {
+        "id": "REACTION-GP-WHIZZER-AND-RE-SQUARE",
+        "name": "Whizzer and re-square",
+        "label": "OpponentReaction",
+        "neighbor": "TECH-GP-SINGLE-LEG-TAKEDOWN",
+        "neighbor_name": "Single leg takedown",
+        "priority": "medium",
+        "review": "Review whether the reaction has a documented response or alternative. Keep it as a leaf if no source supports one.",
+        "claims": [
+          {
+            "claim_id": "e763b831341771c79c4eb28a",
+            "type": "HAS_DEFENSIVE_RESPONSE",
+            "source": "TECH-GP-SINGLE-LEG-TAKEDOWN",
+            "target": "REACTION-GP-WHIZZER-AND-RE-SQUARE",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/single-leg-takedown/",
+            "locator": "How opponents counter it"
+          }
+        ]
+      },
+      {
+        "id": "REACTION-GP-WIDEN-THE-BASE",
+        "name": "Widen the base",
+        "label": "OpponentReaction",
+        "neighbor": "TECH-GP-UPA-ESCAPE",
+        "neighbor_name": "Upa escape",
+        "priority": "medium",
+        "review": "Review whether the reaction has a documented response or alternative. Keep it as a leaf if no source supports one.",
+        "claims": [
+          {
+            "claim_id": "53f1b5551a133f61963ce352",
+            "type": "HAS_DEFENSIVE_RESPONSE",
+            "source": "TECH-GP-UPA-ESCAPE",
+            "target": "REACTION-GP-WIDEN-THE-BASE",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/upa-escape/",
+            "locator": "How opponents counter it"
+          }
+        ]
+      },
+      {
+        "id": "REACTION-GP-WIDEN-THE-FREE-LEG-BASE",
+        "name": "Widen the free-leg base",
+        "label": "OpponentReaction",
+        "neighbor": "TECH-GP-WAITER-SWEEP",
+        "neighbor_name": "Waiter sweep",
+        "priority": "medium",
+        "review": "Review whether the reaction has a documented response or alternative. Keep it as a leaf if no source supports one.",
+        "claims": [
+          {
+            "claim_id": "744429c16aae60772b1a247f",
+            "type": "HAS_DEFENSIVE_RESPONSE",
+            "source": "TECH-GP-WAITER-SWEEP",
+            "target": "REACTION-GP-WIDEN-THE-FREE-LEG-BASE",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/waiter-sweep/",
+            "locator": "How opponents counter it"
+          }
+        ]
+      },
+      {
+        "id": "REACTION-GP-WRESTLE-UP-WITH-AN-UNDERHOOK",
+        "name": "Wrestle up with an underhook",
+        "label": "OpponentReaction",
+        "neighbor": "TECH-GP-LEG-DRAG-FINISH",
+        "neighbor_name": "Leg drag finish",
+        "priority": "medium",
+        "review": "Review whether the reaction has a documented response or alternative. Keep it as a leaf if no source supports one.",
+        "claims": [
+          {
+            "claim_id": "4ee328dbaecddc60c5b7a778",
+            "type": "HAS_DEFENSIVE_RESPONSE",
+            "source": "TECH-GP-LEG-DRAG-FINISH",
+            "target": "REACTION-GP-WRESTLE-UP-WITH-AN-UNDERHOOK",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/leg-drag-finish/",
+            "locator": "How opponents counter it"
+          }
+        ]
+      },
+      {
+        "id": "POS-BACK-TAKEN",
+        "name": "Back taken",
+        "label": "Position",
+        "neighbor": "TECH-WBC-015",
+        "neighbor_name": "Escape the back",
+        "priority": "high",
+        "review": "Review documented entries, exits or options for this position. A broad parent alone gives little tactical context.",
+        "claims": [
+          {
+            "claim_id": "6d9bbb98e1fbc6d66f860fe1",
+            "type": "AVAILABLE_FROM",
+            "source": "TECH-WBC-015",
+            "target": "POS-BACK-TAKEN",
+            "status": "source_listed",
+            "source_url": "https://www.whitebeltclub.com/technique-library",
+            "locator": "Explicit positional tag in White Belt Club entry"
+          }
+        ]
+      },
+      {
+        "id": "POS-KNEE-ON-BELLY",
+        "name": "Knee on belly",
+        "label": "Position",
+        "neighbor": "TECH-GP-BASEBALL-BAT-CHOKE",
+        "neighbor_name": "Baseball bat choke",
+        "priority": "high",
+        "review": "Review documented entries, exits or options for this position. A broad parent alone gives little tactical context.",
+        "claims": [
+          {
+            "claim_id": "99e40dedabe36709e5e467f7",
+            "type": "OFFERS_SUBMISSION",
+            "source": "POS-KNEE-ON-BELLY",
+            "target": "TECH-GP-BASEBALL-BAT-CHOKE",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/baseball-bat-choke/",
+            "locator": "baseball-bat-choke possible submission from knee-on-belly"
+          },
+          {
+            "claim_id": "5deb25482e3449de4470bf96",
+            "type": "AVAILABLE_FROM",
+            "source": "TECH-GP-BASEBALL-BAT-CHOKE",
+            "target": "POS-KNEE-ON-BELLY",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/baseball-bat-choke/",
+            "locator": "Baseball bat choke start state"
+          },
+          {
+            "claim_id": "ce25753e26fccd120d682275",
+            "type": "AVAILABLE_FROM",
+            "source": "TECH-GP-BASEBALL-BAT-CHOKE",
+            "target": "POS-KNEE-ON-BELLY",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/baseball-bat-choke/",
+            "locator": "baseball-bat-choke start state"
+          }
+        ]
+      },
+      {
+        "id": "POS-SINGLE-LEG-X",
+        "name": "Single-leg X-guard",
+        "label": "Position",
+        "neighbor": "TECH-GP-STRAIGHT-ANKLE-LOCK",
+        "neighbor_name": "Straight ankle lock",
+        "priority": "high",
+        "review": "Review documented entries, exits or options for this position. A broad parent alone gives little tactical context.",
+        "claims": [
+          {
+            "claim_id": "897d762cc87763f69521da15",
+            "type": "AVAILABLE_FROM",
+            "source": "TECH-GP-STRAIGHT-ANKLE-LOCK",
+            "target": "POS-SINGLE-LEG-X",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/straight-ankle-lock/",
+            "locator": "Start state"
+          }
+        ]
+      },
+      {
+        "id": "TECH-WBC-013",
+        "name": "Americana from mount (Americana lock)",
+        "label": "Technique",
+        "neighbor": "POS-MOUNT",
+        "neighbor_name": "Mount",
+        "priority": "high",
+        "review": "Check source for RESULTS_IN. A submission may end in an outcome rather than a position.",
+        "claims": [
+          {
+            "claim_id": "2e0367a40cb698e37bc4fb1e",
+            "type": "AVAILABLE_FROM",
+            "source": "TECH-WBC-013",
+            "target": "POS-MOUNT",
+            "status": "source_listed",
+            "source_url": "https://www.whitebeltclub.com/technique-library",
+            "locator": "Explicit positional tag in White Belt Club entry"
+          }
+        ]
+      },
+      {
+        "id": "TECH-WBC-006",
+        "name": "Basic mount escape to closed guard",
+        "label": "Technique",
+        "neighbor": "POS-MOUNT",
+        "neighbor_name": "Mount",
+        "priority": "high",
+        "review": "Check source for RESULTS_IN. A submission may end in an outcome rather than a position.",
+        "claims": [
+          {
+            "claim_id": "1e20dfa38cf7f92a152e331b",
+            "type": "AVAILABLE_FROM",
+            "source": "TECH-WBC-006",
+            "target": "POS-MOUNT",
+            "status": "source_listed",
+            "source_url": "https://www.whitebeltclub.com/technique-library",
+            "locator": "Explicit positional tag in White Belt Club entry"
+          }
+        ]
+      },
+      {
+        "id": "TECH-JUDO-048",
+        "name": "Circle throw (Tomoe-nage)",
+        "label": "Technique",
+        "neighbor": "TECH-JUDO-032",
+        "neighbor_name": "Minor outer reap (Ko-soto-gari)",
+        "priority": "high",
+        "review": "Check source for AVAILABLE_FROM, RESULTS_IN. A submission may end in an outcome rather than a position.",
+        "claims": [
+          {
+            "claim_id": "bb81d2854ee33b5bdfe8010d",
+            "type": "COUNTERS",
+            "source": "TECH-JUDO-032",
+            "target": "TECH-JUDO-048",
+            "status": "Reviewed",
+            "source_url": "https://judoinfo.com/combine/",
+            "locator": "Chart counter: ko soto gari / tomoe nage"
+          }
+        ]
+      },
+      {
+        "id": "TECH-WBC-012",
+        "name": "Controlling mount",
+        "label": "Technique",
+        "neighbor": "POS-MOUNT",
+        "neighbor_name": "Mount",
+        "priority": "high",
+        "review": "Check source for RESULTS_IN. A submission may end in an outcome rather than a position.",
+        "claims": [
+          {
+            "claim_id": "b496abb14ceca97e138420b2",
+            "type": "AVAILABLE_FROM",
+            "source": "TECH-WBC-012",
+            "target": "POS-MOUNT",
+            "status": "source_listed",
+            "source_url": "https://www.whitebeltclub.com/technique-library",
+            "locator": "Explicit positional tag in White Belt Club entry"
+          }
+        ]
+      },
+      {
+        "id": "TECH-WBC-004",
+        "name": "Escape collar choke from mount",
+        "label": "Technique",
+        "neighbor": "POS-MOUNT",
+        "neighbor_name": "Mount",
+        "priority": "high",
+        "review": "Check source for RESULTS_IN. A submission may end in an outcome rather than a position.",
+        "claims": [
+          {
+            "claim_id": "169f80db5d9767fbb2f972a5",
+            "type": "AVAILABLE_FROM",
+            "source": "TECH-WBC-004",
+            "target": "POS-MOUNT",
+            "status": "source_listed",
+            "source_url": "https://www.whitebeltclub.com/technique-library",
+            "locator": "Explicit positional tag in White Belt Club entry"
+          }
+        ]
+      },
+      {
+        "id": "TECH-WBC-015",
+        "name": "Escape the back",
+        "label": "Technique",
+        "neighbor": "POS-BACK-TAKEN",
+        "neighbor_name": "Back taken",
+        "priority": "high",
+        "review": "Check source for RESULTS_IN. A submission may end in an outcome rather than a position.",
+        "claims": [
+          {
+            "claim_id": "6d9bbb98e1fbc6d66f860fe1",
+            "type": "AVAILABLE_FROM",
+            "source": "TECH-WBC-015",
+            "target": "POS-BACK-TAKEN",
+            "status": "source_listed",
+            "source_url": "https://www.whitebeltclub.com/technique-library",
+            "locator": "Explicit positional tag in White Belt Club entry"
+          }
+        ]
+      },
+      {
+        "id": "TECH-JUDO-008",
+        "name": "Floating drop (Uki-otoshi)",
+        "label": "Technique",
+        "neighbor": "TECH-JUDO-035",
+        "neighbor_name": "Inner-thigh throw (Uchi-mata)",
+        "priority": "high",
+        "review": "Check source for AVAILABLE_FROM, RESULTS_IN. A submission may end in an outcome rather than a position.",
+        "claims": [
+          {
+            "claim_id": "35da825e4c4a3020ebcb1c3d",
+            "type": "COUNTERS",
+            "source": "TECH-JUDO-008",
+            "target": "TECH-JUDO-035",
+            "status": "Reviewed",
+            "source_url": "https://judoinfo.com/standingjudo/",
+            "locator": "Countering uchi-mata example"
+          },
+          {
+            "claim_id": "3605e387e2e4ed236b20bfb7",
+            "type": "COUNTERS",
+            "source": "TECH-JUDO-008",
+            "target": "TECH-JUDO-035",
+            "status": "Reviewed",
+            "source_url": "https://judoinfo.com/combine/",
+            "locator": "Chart counter: uki otoshi / uchi mata"
+          }
+        ]
+      },
+      {
+        "id": "TECH-JUDO-058",
+        "name": "Floating technique (Uki-waza)",
+        "label": "Technique",
+        "neighbor": "TECH-JUDO-031",
+        "neighbor_name": "Major inner reap (O-uchi-gari)",
+        "priority": "high",
+        "review": "Check source for AVAILABLE_FROM, RESULTS_IN. A submission may end in an outcome rather than a position.",
+        "claims": [
+          {
+            "claim_id": "0e1544e3badc28b4a092d906",
+            "type": "COUNTERS",
+            "source": "TECH-JUDO-058",
+            "target": "TECH-JUDO-031",
+            "status": "Reviewed",
+            "source_url": "https://judoinfo.com/combine/",
+            "locator": "Chart counter: uki waza / o uchi gari"
+          }
+        ]
+      },
+      {
+        "id": "TECH-WBC-008",
+        "name": "Holding side control",
+        "label": "Technique",
+        "neighbor": "POS-SIDE-CONTROL",
+        "neighbor_name": "Side control",
+        "priority": "high",
+        "review": "Check source for RESULTS_IN. A submission may end in an outcome rather than a position.",
+        "claims": [
+          {
+            "claim_id": "a1db52cb87349dc237c1228e",
+            "type": "AVAILABLE_FROM",
+            "source": "TECH-WBC-008",
+            "target": "POS-SIDE-CONTROL",
+            "status": "source_listed",
+            "source_url": "https://www.whitebeltclub.com/technique-library",
+            "locator": "Explicit positional tag in White Belt Club entry"
+          }
+        ]
+      },
+      {
+        "id": "TECH-JUDO-047",
+        "name": "Inner-thigh throw reversal (Uchi-mata-gaeshi)",
+        "label": "Technique",
+        "neighbor": "TECH-JUDO-035",
+        "neighbor_name": "Inner-thigh throw (Uchi-mata)",
+        "priority": "high",
+        "review": "Check source for AVAILABLE_FROM, RESULTS_IN. A submission may end in an outcome rather than a position.",
+        "claims": [
+          {
+            "claim_id": "ecb4749fb0b879c34abc55f1",
+            "type": "COUNTERS",
+            "source": "TECH-JUDO-047",
+            "target": "TECH-JUDO-035",
+            "status": "Reviewed",
+            "source_url": "https://www.kodokan.org/en/techniques/names-of-judo-techniques/",
+            "locator": "Uchi-mata-gaeshi definition references Uchi-mata"
+          }
+        ]
+      },
+      {
+        "id": "TECH-JUDO-015",
+        "name": "Inner-thigh throw slip (Uchi-mata-sukashi)",
+        "label": "Technique",
+        "neighbor": "TECH-JUDO-035",
+        "neighbor_name": "Inner-thigh throw (Uchi-mata)",
+        "priority": "high",
+        "review": "Check source for AVAILABLE_FROM, RESULTS_IN. A submission may end in an outcome rather than a position.",
+        "claims": [
+          {
+            "claim_id": "d5760b5add3ca4aaf96b3b36",
+            "type": "COUNTERS",
+            "source": "TECH-JUDO-015",
+            "target": "TECH-JUDO-035",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/uchi-mata/",
+            "locator": "uchi-mata counter section"
+          }
+        ]
+      },
+      {
+        "id": "TECH-WBC-014",
+        "name": "John Wayne sweep",
+        "label": "Technique",
+        "neighbor": "POS-HALF-GUARD",
+        "neighbor_name": "Half guard",
+        "priority": "high",
+        "review": "Check source for RESULTS_IN. A submission may end in an outcome rather than a position.",
+        "claims": [
+          {
+            "claim_id": "2a570698ff192b42d45a2b9e",
+            "type": "AVAILABLE_FROM",
+            "source": "TECH-WBC-014",
+            "target": "POS-HALF-GUARD",
+            "status": "source_listed",
+            "source_url": "https://www.whitebeltclub.com/technique-library",
+            "locator": "Explicit positional tag in White Belt Club entry"
+          }
+        ]
+      },
+      {
+        "id": "TECH-WBC-001",
+        "name": "Kimura from side control (Kimura lock)",
+        "label": "Technique",
+        "neighbor": "POS-SIDE-CONTROL",
+        "neighbor_name": "Side control",
+        "priority": "high",
+        "review": "Check source for RESULTS_IN. A submission may end in an outcome rather than a position.",
+        "claims": [
+          {
+            "claim_id": "6062ad494a9e8ba39634d52d",
+            "type": "AVAILABLE_FROM",
+            "source": "TECH-WBC-001",
+            "target": "POS-SIDE-CONTROL",
+            "status": "source_listed",
+            "source_url": "https://www.whitebeltclub.com/technique-library",
+            "locator": "Explicit positional tag in White Belt Club entry"
+          }
+        ]
+      },
+      {
+        "id": "TECH-WBC-002",
+        "name": "Kimura sweep from closed guard",
+        "label": "Technique",
+        "neighbor": "POS-CLOSED-GUARD",
+        "neighbor_name": "Closed guard (Full Guard / Guarda Fechada)",
+        "priority": "high",
+        "review": "Check source for RESULTS_IN. A submission may end in an outcome rather than a position.",
+        "claims": [
+          {
+            "claim_id": "793a56f177611f94d55f02c4",
+            "type": "AVAILABLE_FROM",
+            "source": "TECH-WBC-002",
+            "target": "POS-CLOSED-GUARD",
+            "status": "source_listed",
+            "source_url": "https://www.whitebeltclub.com/technique-library",
+            "locator": "Explicit positional tag in White Belt Club entry"
+          }
+        ]
+      },
+      {
+        "id": "TECH-JUDO-044",
+        "name": "Major inner reap reversal (O-uchi-gaeshi)",
+        "label": "Technique",
+        "neighbor": "TECH-JUDO-031",
+        "neighbor_name": "Major inner reap (O-uchi-gari)",
+        "priority": "high",
+        "review": "Check source for AVAILABLE_FROM, RESULTS_IN. A submission may end in an outcome rather than a position.",
+        "claims": [
+          {
+            "claim_id": "15f36032e6913b8b62f92c31",
+            "type": "COUNTERS",
+            "source": "TECH-JUDO-044",
+            "target": "TECH-JUDO-031",
+            "status": "Reviewed",
+            "source_url": "https://www.kodokan.org/en/techniques/names-of-judo-techniques/",
+            "locator": "O-uchi-gaeshi definition references O-uchi-gari"
+          }
+        ]
+      },
+      {
+        "id": "TECH-JUDO-043",
+        "name": "Major outer reap reversal (O-soto-gaeshi)",
+        "label": "Technique",
+        "neighbor": "TECH-JUDO-030",
+        "neighbor_name": "Major outer reap (O-soto-gari)",
+        "priority": "high",
+        "review": "Check source for AVAILABLE_FROM, RESULTS_IN. A submission may end in an outcome rather than a position.",
+        "claims": [
+          {
+            "claim_id": "b69a0a403b8c479f4bcbfa57",
+            "type": "COUNTERS",
+            "source": "TECH-JUDO-043",
+            "target": "TECH-JUDO-030",
+            "status": "Reviewed",
+            "source_url": "https://www.kodokan.org/en/techniques/names-of-judo-techniques/",
+            "locator": "O-soto-gaeshi definition references O-soto-gari"
+          }
+        ]
+      },
+      {
+        "id": "TECH-JUDO-040",
+        "name": "Major outer wheel (O-soto-guruma)",
+        "label": "Technique",
+        "neighbor": "TECH-JUDO-022",
+        "neighbor_name": "Sweeping hip throw (Harai-goshi)",
+        "priority": "high",
+        "review": "Check source for AVAILABLE_FROM, RESULTS_IN. A submission may end in an outcome rather than a position.",
+        "claims": [
+          {
+            "claim_id": "8ae8a6a3fb064fed25288783",
+            "type": "COUNTERS",
+            "source": "TECH-JUDO-040",
+            "target": "TECH-JUDO-022",
+            "status": "Reviewed",
+            "source_url": "https://judoinfo.com/combine/",
+            "locator": "Chart counter: o soto guruma / harai goshi"
+          }
+        ]
+      },
+      {
+        "id": "TECH-JUDO-016",
+        "name": "Minor inner reap reversal (Ko-uchi-gaeshi)",
+        "label": "Technique",
+        "neighbor": "TECH-JUDO-033",
+        "neighbor_name": "Minor inner reap (Ko-uchi-gari)",
+        "priority": "high",
+        "review": "Check source for AVAILABLE_FROM, RESULTS_IN. A submission may end in an outcome rather than a position.",
+        "claims": [
+          {
+            "claim_id": "1a2fb5f6c80fb05c985880a3",
+            "type": "COUNTERS",
+            "source": "TECH-JUDO-016",
+            "target": "TECH-JUDO-033",
+            "status": "Reviewed",
+            "source_url": "https://www.kodokan.org/en/techniques/names-of-judo-techniques/",
+            "locator": "Ko-uchi-gaeshi definition references Ko-uchi-gari"
+          }
+        ]
+      },
+      {
+        "id": "TECH-WBC-005",
+        "name": "Mount escape to half-guard back take",
+        "label": "Technique",
+        "neighbor": "POS-MOUNT",
+        "neighbor_name": "Mount",
+        "priority": "high",
+        "review": "Check source for RESULTS_IN. A submission may end in an outcome rather than a position.",
+        "claims": [
+          {
+            "claim_id": "186a8f029c50b57bd016792c",
+            "type": "AVAILABLE_FROM",
+            "source": "TECH-WBC-005",
+            "target": "POS-MOUNT",
+            "status": "source_listed",
+            "source_url": "https://www.whitebeltclub.com/technique-library",
+            "locator": "Explicit positional tag in White Belt Club entry"
+          }
+        ]
+      },
+      {
+        "id": "TECH-OMOPLATA-SWEEP",
+        "name": "Omoplata sweep",
+        "label": "Technique",
+        "neighbor": "REACTION-NO-TAP-OMOPLATA",
+        "neighbor_name": "Opponent does not submit",
+        "priority": "high",
+        "review": "Check source for AVAILABLE_FROM, RESULTS_IN. A submission may end in an outcome rather than a position.",
+        "claims": [
+          {
+            "claim_id": "5e31248c6ea015f4551069ee",
+            "type": "RESPONDED_TO_BY",
+            "source": "REACTION-NO-TAP-OMOPLATA",
+            "target": "TECH-OMOPLATA-SWEEP",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/positions/closed-guard/",
+            "locator": "Submissions: Omoplata"
+          }
+        ]
+      },
+      {
+        "id": "TECH-JUDO-002",
+        "name": "One-arm shoulder throw (Ippon-seoi-nage)",
+        "label": "Technique",
+        "neighbor": "TECH-JUDO-003",
+        "neighbor_name": "Shoulder drop (Seoi-otoshi)",
+        "priority": "high",
+        "review": "Check source for AVAILABLE_FROM, RESULTS_IN. A submission may end in an outcome rather than a position.",
+        "claims": [
+          {
+            "claim_id": "51dc9e14e454d1eb95a3d93e",
+            "type": "CHAINS_TO",
+            "source": "TECH-JUDO-002",
+            "target": "TECH-JUDO-003",
+            "status": "Reviewed",
+            "source_url": "https://judoinfo.com/combine/",
+            "locator": "Chart combination: ippon seoi nage / seoi otoshi"
+          }
+        ]
+      },
+      {
+        "id": "TECH-WBC-003",
+        "name": "Passing the knee shield",
+        "label": "Technique",
+        "neighbor": "POS-HALF-GUARD",
+        "neighbor_name": "Half guard",
+        "priority": "high",
+        "review": "Check source for RESULTS_IN. A submission may end in an outcome rather than a position.",
+        "claims": [
+          {
+            "claim_id": "df31964dfcea0f28eb8e76bc",
+            "type": "AVAILABLE_FROM",
+            "source": "TECH-WBC-003",
+            "target": "POS-HALF-GUARD",
+            "status": "source_listed",
+            "source_url": "https://www.whitebeltclub.com/technique-library",
+            "locator": "Explicit positional tag in White Belt Club entry"
+          }
+        ]
+      },
+      {
+        "id": "TECH-WBC-010",
+        "name": "Reverse armbar from closed guard",
+        "label": "Technique",
+        "neighbor": "POS-CLOSED-GUARD",
+        "neighbor_name": "Closed guard (Full Guard / Guarda Fechada)",
+        "priority": "high",
+        "review": "Check source for RESULTS_IN. A submission may end in an outcome rather than a position.",
+        "claims": [
+          {
+            "claim_id": "4f0907020284ce94dce2e480",
+            "type": "AVAILABLE_FROM",
+            "source": "TECH-WBC-010",
+            "target": "POS-CLOSED-GUARD",
+            "status": "source_listed",
+            "source_url": "https://www.whitebeltclub.com/technique-library",
+            "locator": "Explicit positional tag in White Belt Club entry"
+          }
+        ]
+      },
+      {
+        "id": "TECH-JUDO-006",
+        "name": "Scoop throw (Sukui-nage)",
+        "label": "Technique",
+        "neighbor": "TECH-JUDO-020",
+        "neighbor_name": "Lifting-pulling hip throw (Tsurikomi-goshi)",
+        "priority": "high",
+        "review": "Check source for AVAILABLE_FROM, RESULTS_IN. A submission may end in an outcome rather than a position.",
+        "claims": [
+          {
+            "claim_id": "cce6bb114a1a9b68721b2c52",
+            "type": "CHAINS_TO",
+            "source": "TECH-JUDO-020",
+            "target": "TECH-JUDO-006",
+            "status": "Reviewed",
+            "source_url": "https://judoinfo.com/combine/",
+            "locator": "Chart combination: tsurikomi goshi / sukui nage"
+          }
+        ]
+      },
+      {
+        "id": "TECH-JUDO-072",
+        "name": "Shoulder hold (Kata-gatame)",
+        "label": "Technique",
+        "neighbor": "TECH-JUDO-069",
+        "neighbor_name": "Scarf hold (Kesa-gatame)",
+        "priority": "high",
+        "review": "Check source for AVAILABLE_FROM, RESULTS_IN. A submission may end in an outcome rather than a position.",
+        "claims": [
+          {
+            "claim_id": "7fbb875bc22a3c4ecd05c5e6",
+            "type": "CHAINS_TO",
+            "source": "TECH-JUDO-069",
+            "target": "TECH-JUDO-072",
+            "status": "Reviewed",
+            "source_url": "https://judoinfo.com/combine/",
+            "locator": "Chart combination: kesa gatame / kata gatame"
+          }
+        ]
+      },
+      {
+        "id": "TECH-JUDO-075",
+        "name": "Side four-corner hold (Yoko-shiho-gatame)",
+        "label": "Technique",
+        "neighbor": "TECH-JUDO-093",
+        "neighbor_name": "Straight arm lock (Ude-hishigi-ude-gatame)",
+        "priority": "high",
+        "review": "Check source for AVAILABLE_FROM, RESULTS_IN. A submission may end in an outcome rather than a position.",
+        "claims": [
+          {
+            "claim_id": "f49c517d12e59cdd02117484",
+            "type": "COUNTERS",
+            "source": "TECH-JUDO-093",
+            "target": "TECH-JUDO-075",
+            "status": "Reviewed",
+            "source_url": "https://judoinfo.com/combine/",
+            "locator": "Groundwork counter: yoko shiho gatame / ude hishigi ude gatame"
+          }
+        ]
+      },
+      {
+        "id": "TECH-JUDO-045",
+        "name": "Spring hip reversal (Hane-goshi-gaeshi)",
+        "label": "Technique",
+        "neighbor": "TECH-JUDO-024",
+        "neighbor_name": "Spring hip throw (Hane-goshi)",
+        "priority": "high",
+        "review": "Check source for AVAILABLE_FROM, RESULTS_IN. A submission may end in an outcome rather than a position.",
+        "claims": [
+          {
+            "claim_id": "95291143e43c6dd3605e8988",
+            "type": "COUNTERS",
+            "source": "TECH-JUDO-045",
+            "target": "TECH-JUDO-024",
+            "status": "Reviewed",
+            "source_url": "https://www.kodokan.org/en/techniques/names-of-judo-techniques/",
+            "locator": "Hane-goshi-gaeshi definition references Hane-goshi"
+          }
+        ]
+      },
+      {
+        "id": "TECH-JUDO-046",
+        "name": "Sweeping hip reversal (Harai-goshi-gaeshi)",
+        "label": "Technique",
+        "neighbor": "TECH-JUDO-022",
+        "neighbor_name": "Sweeping hip throw (Harai-goshi)",
+        "priority": "high",
+        "review": "Check source for AVAILABLE_FROM, RESULTS_IN. A submission may end in an outcome rather than a position.",
+        "claims": [
+          {
+            "claim_id": "cff665245ed5fd2aee7f24dd",
+            "type": "COUNTERS",
+            "source": "TECH-JUDO-046",
+            "target": "TECH-JUDO-022",
+            "status": "Reviewed",
+            "source_url": "https://www.kodokan.org/en/techniques/names-of-judo-techniques/",
+            "locator": "Harai-goshi-gaeshi definition references Harai-goshi"
+          }
+        ]
+      },
+      {
+        "id": "TECH-JUDO-038",
+        "name": "Sweeping lift foot throw (Harai-tsurikomi-ashi)",
+        "label": "Technique",
+        "neighbor": "TECH-JUDO-024",
+        "neighbor_name": "Spring hip throw (Hane-goshi)",
+        "priority": "high",
+        "review": "Check source for AVAILABLE_FROM, RESULTS_IN. A submission may end in an outcome rather than a position.",
+        "claims": [
+          {
+            "claim_id": "96b83edaef26eed6aee0c3c3",
+            "type": "COUNTERS",
+            "source": "TECH-JUDO-038",
+            "target": "TECH-JUDO-024",
+            "status": "Reviewed",
+            "source_url": "https://judoinfo.com/combine/",
+            "locator": "Chart counter: harai tsurikomi ashi / hane goshi"
+          }
+        ]
+      },
+      {
+        "id": "TECH-JUDO-073",
+        "name": "Upper four-corner hold (Kami-shiho-gatame)",
+        "label": "Technique",
+        "neighbor": "TECH-GP-REAR-NAKED-CHOKE",
+        "neighbor_name": "Rear naked choke (Hadaka-jime)",
+        "priority": "high",
+        "review": "Check source for AVAILABLE_FROM, RESULTS_IN. A submission may end in an outcome rather than a position.",
+        "claims": [
+          {
+            "claim_id": "5a88b582059a573cd88adc48",
+            "type": "COUNTERS",
+            "source": "TECH-GP-REAR-NAKED-CHOKE",
+            "target": "TECH-JUDO-073",
+            "status": "Reviewed",
+            "source_url": "https://judoinfo.com/combine/",
+            "locator": "Groundwork counter: kami shiho gatame / hadaka jime"
+          }
+        ]
+      },
+      {
+        "id": "TECH-WBC-007",
+        "name": "X pass basics",
+        "label": "Technique",
+        "neighbor": "POS-OPEN-GUARD",
+        "neighbor_name": "Open guard",
+        "priority": "high",
+        "review": "Check source for RESULTS_IN. A submission may end in an outcome rather than a position.",
+        "claims": [
+          {
+            "claim_id": "62441817a91cea84d8584c34",
+            "type": "AVAILABLE_FROM",
+            "source": "TECH-WBC-007",
+            "target": "POS-OPEN-GUARD",
+            "status": "source_listed",
+            "source_url": "https://www.whitebeltclub.com/technique-library",
+            "locator": "Explicit positional tag in White Belt Club entry"
+          }
+        ]
+      }
+    ]
+  },
+  "nogi_tactical": {
+    "nodes": 167,
+    "isolated": 30,
+    "leaf_count": 53,
+    "leaves": [
+      {
+        "id": "REACTION-GP-CATCH-HALF-GUARD-WITH-THE-KNEE",
+        "name": "Catch half guard with the knee",
+        "label": "OpponentReaction",
+        "neighbor": "TECH-GP-MOUNT-TRANSITION",
+        "neighbor_name": "Mount transition",
+        "priority": "medium",
+        "review": "Review whether the reaction has a documented response or alternative. Keep it as a leaf if no source supports one.",
+        "claims": [
+          {
+            "claim_id": "2b7baa2dc6194f99d1de8379",
+            "type": "HAS_DEFENSIVE_RESPONSE",
+            "source": "TECH-GP-MOUNT-TRANSITION",
+            "target": "REACTION-GP-CATCH-HALF-GUARD-WITH-THE-KNEE",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/mount-transition/",
+            "locator": "How opponents counter it"
+          }
+        ]
+      },
+      {
+        "id": "REACTION-GP-CLEAR-THE-KNEE-LINE",
+        "name": "Clear the knee line",
+        "label": "OpponentReaction",
+        "neighbor": "TECH-GP-INSIDE-HEEL-HOOK-SADDLE",
+        "neighbor_name": "Inside heel hook from saddle",
+        "priority": "medium",
+        "review": "Review whether the reaction has a documented response or alternative. Keep it as a leaf if no source supports one.",
+        "claims": [
+          {
+            "claim_id": "b33a9dacc259e5fab2dd831a",
+            "type": "HAS_DEFENSIVE_RESPONSE",
+            "source": "TECH-GP-INSIDE-HEEL-HOOK-SADDLE",
+            "target": "REACTION-GP-CLEAR-THE-KNEE-LINE",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/inside-heel-hook-saddle/",
+            "locator": "How opponents counter it"
+          }
+        ]
+      },
+      {
+        "id": "REACTION-GP-COLLAPSE-THE-KNEE-LINE",
+        "name": "Collapse the knee line",
+        "label": "OpponentReaction",
+        "neighbor": "TECH-GP-KNEE-SHIELD-ENTRY",
+        "neighbor_name": "Knee shield entry",
+        "priority": "medium",
+        "review": "Review whether the reaction has a documented response or alternative. Keep it as a leaf if no source supports one.",
+        "claims": [
+          {
+            "claim_id": "df59c24c9b06dc81540c5aea",
+            "type": "HAS_DEFENSIVE_RESPONSE",
+            "source": "TECH-GP-KNEE-SHIELD-ENTRY",
+            "target": "REACTION-GP-COLLAPSE-THE-KNEE-LINE",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/knee-shield-entry/",
+            "locator": "How opponents counter it"
+          }
+        ]
+      },
+      {
+        "id": "REACTION-GP-CONTROL-THE-PASSER-S-WRISTS",
+        "name": "Control the passer's wrists",
+        "label": "OpponentReaction",
+        "neighbor": "TECH-GP-TOREANDO-PASS",
+        "neighbor_name": "Toreando pass",
+        "priority": "medium",
+        "review": "Review whether the reaction has a documented response or alternative. Keep it as a leaf if no source supports one.",
+        "claims": [
+          {
+            "claim_id": "30b6fc6503feb6e82858be6c",
+            "type": "HAS_DEFENSIVE_RESPONSE",
+            "source": "TECH-GP-TOREANDO-PASS",
+            "target": "REACTION-GP-CONTROL-THE-PASSER-S-WRISTS",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/toreando-pass/",
+            "locator": "How opponents counter it"
+          }
+        ]
+      },
+      {
+        "id": "REACTION-GP-ELBOW-KNEE-ESCAPE-DURING-THE-CLIMB",
+        "name": "Elbow-knee escape during the climb",
+        "label": "OpponentReaction",
+        "neighbor": "TECH-GP-S-MOUNT-CLIMB",
+        "neighbor_name": "S-mount climb",
+        "priority": "medium",
+        "review": "Review whether the reaction has a documented response or alternative. Keep it as a leaf if no source supports one.",
+        "claims": [
+          {
+            "claim_id": "4cf5e4a2d6dac6ba3a92363b",
+            "type": "HAS_DEFENSIVE_RESPONSE",
+            "source": "TECH-GP-S-MOUNT-CLIMB",
+            "target": "REACTION-GP-ELBOW-KNEE-ESCAPE-DURING-THE-CLIMB",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/s-mount-climb/",
+            "locator": "How opponents counter it"
+          }
+        ]
+      },
+      {
+        "id": "REACTION-GP-ESTABLISH-A-KNEE-SHIELD",
+        "name": "Establish a knee shield",
+        "label": "OpponentReaction",
+        "neighbor": "TECH-GP-UNDERHOOK-HALF-GUARD-PASS",
+        "neighbor_name": "Underhook half guard pass",
+        "priority": "medium",
+        "review": "Review whether the reaction has a documented response or alternative. Keep it as a leaf if no source supports one.",
+        "claims": [
+          {
+            "claim_id": "18830e5851d5d1567a2e994c",
+            "type": "HAS_DEFENSIVE_RESPONSE",
+            "source": "TECH-GP-UNDERHOOK-HALF-GUARD-PASS",
+            "target": "REACTION-GP-ESTABLISH-A-KNEE-SHIELD",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/underhook-half-guard-pass/",
+            "locator": "How opponents counter it"
+          }
+        ]
+      },
+      {
+        "id": "REACTION-GP-FRAME-AGAINST-THE-HIPS",
+        "name": "Frame against the hips",
+        "label": "OpponentReaction",
+        "neighbor": "TECH-GP-DOUBLE-UNDER-PASS",
+        "neighbor_name": "Double under pass",
+        "priority": "medium",
+        "review": "Review whether the reaction has a documented response or alternative. Keep it as a leaf if no source supports one.",
+        "claims": [
+          {
+            "claim_id": "819902a4e699480d8786cdd4",
+            "type": "HAS_DEFENSIVE_RESPONSE",
+            "source": "TECH-GP-DOUBLE-UNDER-PASS",
+            "target": "REACTION-GP-FRAME-AGAINST-THE-HIPS",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/double-under-pass/",
+            "locator": "How opponents counter it"
+          }
+        ]
+      },
+      {
+        "id": "REACTION-GP-FRAME-INSIDE-THE-BODY-LOCK",
+        "name": "Frame inside the body lock",
+        "label": "OpponentReaction",
+        "neighbor": "TECH-GP-BODY-LOCK-PASS",
+        "neighbor_name": "Body lock pass",
+        "priority": "medium",
+        "review": "Review whether the reaction has a documented response or alternative. Keep it as a leaf if no source supports one.",
+        "claims": [
+          {
+            "claim_id": "c4f4b4422a71469da17a87e1",
+            "type": "HAS_DEFENSIVE_RESPONSE",
+            "source": "TECH-GP-BODY-LOCK-PASS",
+            "target": "REACTION-GP-FRAME-INSIDE-THE-BODY-LOCK",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/body-lock-pass/",
+            "locator": "How opponents counter it"
+          }
+        ]
+      },
+      {
+        "id": "REACTION-GP-FREE-THE-TRAPPED-LEG",
+        "name": "Free the trapped leg",
+        "label": "OpponentReaction",
+        "neighbor": "TECH-GP-OVER-UNDER-PASS",
+        "neighbor_name": "Over-under pass",
+        "priority": "medium",
+        "review": "Review whether the reaction has a documented response or alternative. Keep it as a leaf if no source supports one.",
+        "claims": [
+          {
+            "claim_id": "7c50921a714e597a228b45b2",
+            "type": "HAS_DEFENSIVE_RESPONSE",
+            "source": "TECH-GP-OVER-UNDER-PASS",
+            "target": "REACTION-GP-FREE-THE-TRAPPED-LEG",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/over-under-pass/",
+            "locator": "How opponents counter it"
+          }
+        ]
+      },
+      {
+        "id": "REACTION-GP-GRAPEVINE-THE-LEGS",
+        "name": "Grapevine the legs",
+        "label": "OpponentReaction",
+        "neighbor": "TECH-GP-ELBOW-KNEE-ESCAPE",
+        "neighbor_name": "Elbow-knee escape",
+        "priority": "medium",
+        "review": "Review whether the reaction has a documented response or alternative. Keep it as a leaf if no source supports one.",
+        "claims": [
+          {
+            "claim_id": "3124f874cc75960cc5dcef92",
+            "type": "HAS_DEFENSIVE_RESPONSE",
+            "source": "TECH-GP-ELBOW-KNEE-ESCAPE",
+            "target": "REACTION-GP-GRAPEVINE-THE-LEGS",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/elbow-knee-escape/",
+            "locator": "How opponents counter it"
+          }
+        ]
+      },
+      {
+        "id": "REACTION-GP-HIDE-THE-HEEL",
+        "name": "Hide the heel",
+        "label": "OpponentReaction",
+        "neighbor": "TECH-GP-STRAIGHT-ANKLE-LOCK",
+        "neighbor_name": "Straight ankle lock",
+        "priority": "medium",
+        "review": "Review whether the reaction has a documented response or alternative. Keep it as a leaf if no source supports one.",
+        "claims": [
+          {
+            "claim_id": "46dc23ddb7f6be10f709b2d3",
+            "type": "HAS_DEFENSIVE_RESPONSE",
+            "source": "TECH-GP-STRAIGHT-ANKLE-LOCK",
+            "target": "REACTION-GP-HIDE-THE-HEEL",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/straight-ankle-lock/",
+            "locator": "How opponents counter it"
+          }
+        ]
+      },
+      {
+        "id": "REACTION-GP-HIP-ESCAPE-AND-RE-SQUARE",
+        "name": "Hip escape and re-square",
+        "label": "OpponentReaction",
+        "neighbor": "TECH-GP-LEG-DRAG-PASS",
+        "neighbor_name": "Leg drag pass",
+        "priority": "medium",
+        "review": "Review whether the reaction has a documented response or alternative. Keep it as a leaf if no source supports one.",
+        "claims": [
+          {
+            "claim_id": "8b7eecc97343e0a65a9d06c0",
+            "type": "HAS_DEFENSIVE_RESPONSE",
+            "source": "TECH-GP-LEG-DRAG-PASS",
+            "target": "REACTION-GP-HIP-ESCAPE-AND-RE-SQUARE",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/leg-drag-pass/",
+            "locator": "How opponents counter it"
+          }
+        ]
+      },
+      {
+        "id": "REACTION-GP-HITCHHIKER-ESCAPE",
+        "name": "Hitchhiker escape",
+        "label": "OpponentReaction",
+        "neighbor": "TECH-WBC-009",
+        "neighbor_name": "Armbar from Mount (Juji-gatame)",
+        "priority": "medium",
+        "review": "Review whether the reaction has a documented response or alternative. Keep it as a leaf if no source supports one.",
+        "claims": [
+          {
+            "claim_id": "a72a766bfb26eaa3e1485a71",
+            "type": "HAS_DEFENSIVE_RESPONSE",
+            "source": "TECH-WBC-009",
+            "target": "REACTION-GP-HITCHHIKER-ESCAPE",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/armbar-from-mount/",
+            "locator": "How opponents counter it"
+          }
+        ]
+      },
+      {
+        "id": "REACTION-GP-HOOK-THE-CUTTING-LEG",
+        "name": "Hook the cutting leg",
+        "label": "OpponentReaction",
+        "neighbor": "TECH-GP-KNEE-CUT-PASS",
+        "neighbor_name": "Knee cut pass",
+        "priority": "medium",
+        "review": "Review whether the reaction has a documented response or alternative. Keep it as a leaf if no source supports one.",
+        "claims": [
+          {
+            "claim_id": "67b353b344798d7f8b373b6d",
+            "type": "HAS_DEFENSIVE_RESPONSE",
+            "source": "TECH-GP-KNEE-CUT-PASS",
+            "target": "REACTION-GP-HOOK-THE-CUTTING-LEG",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/knee-cut-pass/",
+            "locator": "How opponents counter it"
+          }
+        ]
+      },
+      {
+        "id": "REACTION-GP-POST-THE-FREE-HAND",
+        "name": "Post the free hand",
+        "label": "OpponentReaction",
+        "neighbor": "TECH-GP-BUTTERFLY-SWEEP",
+        "neighbor_name": "Butterfly sweep",
+        "priority": "medium",
+        "review": "Review whether the reaction has a documented response or alternative. Keep it as a leaf if no source supports one.",
+        "claims": [
+          {
+            "claim_id": "798b89928f6ca86313780d73",
+            "type": "HAS_DEFENSIVE_RESPONSE",
+            "source": "TECH-GP-BUTTERFLY-SWEEP",
+            "target": "REACTION-GP-POST-THE-FREE-HAND",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/butterfly-sweep/",
+            "locator": "How opponents counter it"
+          }
+        ]
+      },
+      {
+        "id": "REACTION-POSTURE-STACK",
+        "name": "Posture and stack",
+        "label": "OpponentReaction",
+        "neighbor": "TECH-WBC-011",
+        "neighbor_name": "Triangle from closed guard",
+        "priority": "medium",
+        "review": "Review whether the reaction has a documented response or alternative. Keep it as a leaf if no source supports one.",
+        "claims": [
+          {
+            "claim_id": "b89e76e72a62d993c137ee22",
+            "type": "HAS_DEFENSIVE_RESPONSE",
+            "source": "TECH-WBC-011",
+            "target": "REACTION-POSTURE-STACK",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/triangle-choke/",
+            "locator": "How opponents counter it"
+          }
+        ]
+      },
+      {
+        "id": "REACTION-GP-PULL-THE-STANDING-PASSER-DOWN",
+        "name": "Pull the standing passer down",
+        "label": "OpponentReaction",
+        "neighbor": "TECH-GP-STANDING-GUARD-BREAK",
+        "neighbor_name": "Standing guard break",
+        "priority": "medium",
+        "review": "Review whether the reaction has a documented response or alternative. Keep it as a leaf if no source supports one.",
+        "claims": [
+          {
+            "claim_id": "29f30d9aba22feb36fed100b",
+            "type": "HAS_DEFENSIVE_RESPONSE",
+            "source": "TECH-GP-STANDING-GUARD-BREAK",
+            "target": "REACTION-GP-PULL-THE-STANDING-PASSER-DOWN",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/standing-guard-break/",
+            "locator": "How opponents counter it"
+          }
+        ]
+      },
+      {
+        "id": "REACTION-GP-RE-HOOK-THE-FAR-SHOULDER",
+        "name": "Re-hook the far shoulder",
+        "label": "OpponentReaction",
+        "neighbor": "TECH-GP-BACK-ESCAPE",
+        "neighbor_name": "Back escape to half guard",
+        "priority": "medium",
+        "review": "Review whether the reaction has a documented response or alternative. Keep it as a leaf if no source supports one.",
+        "claims": [
+          {
+            "claim_id": "93b8336b9b8450bd1b2fc701",
+            "type": "HAS_DEFENSIVE_RESPONSE",
+            "source": "TECH-GP-BACK-ESCAPE",
+            "target": "REACTION-GP-RE-HOOK-THE-FAR-SHOULDER",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/back-escape/",
+            "locator": "How opponents counter it"
+          }
+        ]
+      },
+      {
+        "id": "REACTION-GP-RE-SQUARE-BEHIND",
+        "name": "Re-square behind",
+        "label": "OpponentReaction",
+        "neighbor": "TECH-GP-SIT-OUT",
+        "neighbor_name": "Sit-out",
+        "priority": "medium",
+        "review": "Review whether the reaction has a documented response or alternative. Keep it as a leaf if no source supports one.",
+        "claims": [
+          {
+            "claim_id": "c7b785e9e34cadbc76531a6b",
+            "type": "HAS_DEFENSIVE_RESPONSE",
+            "source": "TECH-GP-SIT-OUT",
+            "target": "REACTION-GP-RE-SQUARE-BEHIND",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/sit-out/",
+            "locator": "How opponents counter it"
+          }
+        ]
+      },
+      {
+        "id": "REACTION-GP-RECOVER-GUARD-UNDER-THE-STEPPING-LEG",
+        "name": "Recover guard under the stepping leg",
+        "label": "OpponentReaction",
+        "neighbor": "TECH-GP-LONG-STEP-PASS",
+        "neighbor_name": "Long step pass",
+        "priority": "medium",
+        "review": "Review whether the reaction has a documented response or alternative. Keep it as a leaf if no source supports one.",
+        "claims": [
+          {
+            "claim_id": "73af0502fec2d3b4d98a7c5d",
+            "type": "HAS_DEFENSIVE_RESPONSE",
+            "source": "TECH-GP-LONG-STEP-PASS",
+            "target": "REACTION-GP-RECOVER-GUARD-UNDER-THE-STEPPING-LEG",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/long-step-pass/",
+            "locator": "How opponents counter it"
+          }
+        ]
+      },
+      {
+        "id": "REACTION-GP-RELEASE-GRIPS-AND-PASS",
+        "name": "Release grips and pass",
+        "label": "OpponentReaction",
+        "neighbor": "TECH-GP-GUARD-PULL",
+        "neighbor_name": "Guard pull",
+        "priority": "medium",
+        "review": "Review whether the reaction has a documented response or alternative. Keep it as a leaf if no source supports one.",
+        "claims": [
+          {
+            "claim_id": "ca8961a3ed3b0985affa4c84",
+            "type": "HAS_DEFENSIVE_RESPONSE",
+            "source": "TECH-GP-GUARD-PULL",
+            "target": "REACTION-GP-RELEASE-GRIPS-AND-PASS",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/guard-pull/",
+            "locator": "How opponents counter it"
+          }
+        ]
+      },
+      {
+        "id": "REACTION-GP-RETRACT-THE-TRAPPED-ELBOW",
+        "name": "Retract the trapped elbow",
+        "label": "OpponentReaction",
+        "neighbor": "TECH-GP-ARM-TRIANGLE-CHOKE",
+        "neighbor_name": "Arm triangle choke",
+        "priority": "medium",
+        "review": "Review whether the reaction has a documented response or alternative. Keep it as a leaf if no source supports one.",
+        "claims": [
+          {
+            "claim_id": "9412fe21832c47f598fe5787",
+            "type": "HAS_DEFENSIVE_RESPONSE",
+            "source": "TECH-GP-ARM-TRIANGLE-CHOKE",
+            "target": "REACTION-GP-RETRACT-THE-TRAPPED-ELBOW",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/arm-triangle-choke/",
+            "locator": "How opponents counter it"
+          }
+        ]
+      },
+      {
+        "id": "REACTION-GP-SECURE-THE-SEATBELT-GRIP",
+        "name": "Secure the seatbelt grip",
+        "label": "OpponentReaction",
+        "neighbor": "TECH-GP-GRANBY-ROLL",
+        "neighbor_name": "Granby roll",
+        "priority": "medium",
+        "review": "Review whether the reaction has a documented response or alternative. Keep it as a leaf if no source supports one.",
+        "claims": [
+          {
+            "claim_id": "5eb6916d5b3e70b32986fe26",
+            "type": "HAS_DEFENSIVE_RESPONSE",
+            "source": "TECH-GP-GRANBY-ROLL",
+            "target": "REACTION-GP-SECURE-THE-SEATBELT-GRIP",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/granby-roll/",
+            "locator": "How opponents counter it"
+          }
+        ]
+      },
+      {
+        "id": "REACTION-GP-SIT-OUT-OF-THE-SEATBELT-GRIP",
+        "name": "Sit out of the seatbelt grip",
+        "label": "OpponentReaction",
+        "neighbor": "TECH-GP-TURTLE-BACK-TAKE",
+        "neighbor_name": "Turtle back take",
+        "priority": "medium",
+        "review": "Review whether the reaction has a documented response or alternative. Keep it as a leaf if no source supports one.",
+        "claims": [
+          {
+            "claim_id": "b3df36c24716dd41c55d4f83",
+            "type": "HAS_DEFENSIVE_RESPONSE",
+            "source": "TECH-GP-TURTLE-BACK-TAKE",
+            "target": "REACTION-GP-SIT-OUT-OF-THE-SEATBELT-GRIP",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/turtle-back-take/",
+            "locator": "How opponents counter it"
+          }
+        ]
+      },
+      {
+        "id": "REACTION-GP-SNAP-DOWN-AGAIN",
+        "name": "Snap down again",
+        "label": "OpponentReaction",
+        "neighbor": "TECH-GP-FRONT-HEADLOCK-ESCAPE",
+        "neighbor_name": "Front headlock escape",
+        "priority": "medium",
+        "review": "Review whether the reaction has a documented response or alternative. Keep it as a leaf if no source supports one.",
+        "claims": [
+          {
+            "claim_id": "d4500f80a16066933370d311",
+            "type": "HAS_DEFENSIVE_RESPONSE",
+            "source": "TECH-GP-FRONT-HEADLOCK-ESCAPE",
+            "target": "REACTION-GP-SNAP-DOWN-AGAIN",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/front-headlock-escape/",
+            "locator": "How opponents counter it"
+          }
+        ]
+      },
+      {
+        "id": "REACTION-GP-SPRAWL-AGAINST-THE-ENTRY",
+        "name": "Sprawl against the entry",
+        "label": "OpponentReaction",
+        "neighbor": "TECH-GP-DOUBLE-LEG-TAKEDOWN",
+        "neighbor_name": "Double leg takedown",
+        "priority": "medium",
+        "review": "Review whether the reaction has a documented response or alternative. Keep it as a leaf if no source supports one.",
+        "claims": [
+          {
+            "claim_id": "dc2f747bea5f3382ef81aed9",
+            "type": "HAS_DEFENSIVE_RESPONSE",
+            "source": "TECH-GP-DOUBLE-LEG-TAKEDOWN",
+            "target": "REACTION-GP-SPRAWL-AGAINST-THE-ENTRY",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/double-leg-takedown/",
+            "locator": "How opponents counter it"
+          }
+        ]
+      },
+      {
+        "id": "REACTION-GP-SPRAWL-BEFORE-THE-ENTRY",
+        "name": "Sprawl before the entry",
+        "label": "OpponentReaction",
+        "neighbor": "TECH-GP-X-GUARD-ENTRY",
+        "neighbor_name": "X-guard entry",
+        "priority": "medium",
+        "review": "Review whether the reaction has a documented response or alternative. Keep it as a leaf if no source supports one.",
+        "claims": [
+          {
+            "claim_id": "dceeb1ad59e36998786562ab",
+            "type": "HAS_DEFENSIVE_RESPONSE",
+            "source": "TECH-GP-X-GUARD-ENTRY",
+            "target": "REACTION-GP-SPRAWL-BEFORE-THE-ENTRY",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/x-guard-entry/",
+            "locator": "How opponents counter it"
+          }
+        ]
+      },
+      {
+        "id": "REACTION-STACK-ARMBAR",
+        "name": "Stack before the angle",
+        "label": "OpponentReaction",
+        "neighbor": "TECH-ARMBAR-CLOSED-GUARD",
+        "neighbor_name": "Armbar from closed guard (Cross Armlock / Juji-gatame)",
+        "priority": "medium",
+        "review": "Review whether the reaction has a documented response or alternative. Keep it as a leaf if no source supports one.",
+        "claims": [
+          {
+            "claim_id": "5e513da6ebfb8b5f67cca90a",
+            "type": "HAS_DEFENSIVE_RESPONSE",
+            "source": "TECH-ARMBAR-CLOSED-GUARD",
+            "target": "REACTION-STACK-ARMBAR",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/armbar-from-closed-guard/",
+            "locator": "How opponents counter it"
+          }
+        ]
+      },
+      {
+        "id": "REACTION-GP-STRAIGHTEN-THE-ARM",
+        "name": "Straighten the arm",
+        "label": "OpponentReaction",
+        "neighbor": "TECH-GP-AMERICANA",
+        "neighbor_name": "Americana from side control (Americana lock)",
+        "priority": "medium",
+        "review": "Review whether the reaction has a documented response or alternative. Keep it as a leaf if no source supports one.",
+        "claims": [
+          {
+            "claim_id": "59bd804d6fbbff5206ada3ed",
+            "type": "HAS_DEFENSIVE_RESPONSE",
+            "source": "TECH-GP-AMERICANA",
+            "target": "REACTION-GP-STRAIGHTEN-THE-ARM",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/americana/",
+            "locator": "How opponents counter it"
+          }
+        ]
+      },
+      {
+        "id": "REACTION-GP-STRAIGHTEN-THE-LEG",
+        "name": "Straighten the leg",
+        "label": "OpponentReaction",
+        "neighbor": "TECH-GP-TOE-HOLD",
+        "neighbor_name": "Toe hold",
+        "priority": "medium",
+        "review": "Review whether the reaction has a documented response or alternative. Keep it as a leaf if no source supports one.",
+        "claims": [
+          {
+            "claim_id": "cab32bcd917fd99ee7272f16",
+            "type": "HAS_DEFENSIVE_RESPONSE",
+            "source": "TECH-GP-TOE-HOLD",
+            "target": "REACTION-GP-STRAIGHTEN-THE-LEG",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/toe-hold/",
+            "locator": "How opponents counter it"
+          }
+        ]
+      },
+      {
+        "id": "REACTION-GP-SWITCH-HIPS-TO-RETAIN-THE-PIN",
+        "name": "Switch hips to retain the pin",
+        "label": "OpponentReaction",
+        "neighbor": "TECH-GP-SIDE-CONTROL-ESCAPE",
+        "neighbor_name": "Side control escape",
+        "priority": "medium",
+        "review": "Review whether the reaction has a documented response or alternative. Keep it as a leaf if no source supports one.",
+        "claims": [
+          {
+            "claim_id": "b02bb95c60db19b45dd14f98",
+            "type": "HAS_DEFENSIVE_RESPONSE",
+            "source": "TECH-GP-SIDE-CONTROL-ESCAPE",
+            "target": "REACTION-GP-SWITCH-HIPS-TO-RETAIN-THE-PIN",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/side-control-escape/",
+            "locator": "How opponents counter it"
+          }
+        ]
+      },
+      {
+        "id": "REACTION-GP-TURN-IN-TO-RECOVER-GUARD",
+        "name": "Turn in to recover guard",
+        "label": "OpponentReaction",
+        "neighbor": "TECH-GP-NORTH-SOUTH-CHOKE",
+        "neighbor_name": "North-south choke",
+        "priority": "medium",
+        "review": "Review whether the reaction has a documented response or alternative. Keep it as a leaf if no source supports one.",
+        "claims": [
+          {
+            "claim_id": "df07b486426faf5cee0105ba",
+            "type": "HAS_DEFENSIVE_RESPONSE",
+            "source": "TECH-GP-NORTH-SOUTH-CHOKE",
+            "target": "REACTION-GP-TURN-IN-TO-RECOVER-GUARD",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/north-south-choke/",
+            "locator": "How opponents counter it"
+          }
+        ]
+      },
+      {
+        "id": "REACTION-GP-TWO-ON-ONE-WRIST-DEFENSE",
+        "name": "Two-on-one wrist defense",
+        "label": "OpponentReaction",
+        "neighbor": "TECH-GP-REAR-NAKED-CHOKE",
+        "neighbor_name": "Rear naked choke (Hadaka-jime)",
+        "priority": "medium",
+        "review": "Review whether the reaction has a documented response or alternative. Keep it as a leaf if no source supports one.",
+        "claims": [
+          {
+            "claim_id": "7c8da685e0c81a31ef5f999d",
+            "type": "HAS_DEFENSIVE_RESPONSE",
+            "source": "TECH-GP-REAR-NAKED-CHOKE",
+            "target": "REACTION-GP-TWO-ON-ONE-WRIST-DEFENSE",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/rear-naked-choke/",
+            "locator": "How opponents counter it"
+          }
+        ]
+      },
+      {
+        "id": "REACTION-GP-WHIZZER-AND-RE-SQUARE",
+        "name": "Whizzer and re-square",
+        "label": "OpponentReaction",
+        "neighbor": "TECH-GP-SINGLE-LEG-TAKEDOWN",
+        "neighbor_name": "Single leg takedown",
+        "priority": "medium",
+        "review": "Review whether the reaction has a documented response or alternative. Keep it as a leaf if no source supports one.",
+        "claims": [
+          {
+            "claim_id": "e763b831341771c79c4eb28a",
+            "type": "HAS_DEFENSIVE_RESPONSE",
+            "source": "TECH-GP-SINGLE-LEG-TAKEDOWN",
+            "target": "REACTION-GP-WHIZZER-AND-RE-SQUARE",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/single-leg-takedown/",
+            "locator": "How opponents counter it"
+          }
+        ]
+      },
+      {
+        "id": "REACTION-GP-WIDEN-THE-BASE",
+        "name": "Widen the base",
+        "label": "OpponentReaction",
+        "neighbor": "TECH-GP-UPA-ESCAPE",
+        "neighbor_name": "Upa escape",
+        "priority": "medium",
+        "review": "Review whether the reaction has a documented response or alternative. Keep it as a leaf if no source supports one.",
+        "claims": [
+          {
+            "claim_id": "53f1b5551a133f61963ce352",
+            "type": "HAS_DEFENSIVE_RESPONSE",
+            "source": "TECH-GP-UPA-ESCAPE",
+            "target": "REACTION-GP-WIDEN-THE-BASE",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/upa-escape/",
+            "locator": "How opponents counter it"
+          }
+        ]
+      },
+      {
+        "id": "REACTION-GP-WIDEN-THE-FREE-LEG-BASE",
+        "name": "Widen the free-leg base",
+        "label": "OpponentReaction",
+        "neighbor": "TECH-GP-WAITER-SWEEP",
+        "neighbor_name": "Waiter sweep",
+        "priority": "medium",
+        "review": "Review whether the reaction has a documented response or alternative. Keep it as a leaf if no source supports one.",
+        "claims": [
+          {
+            "claim_id": "744429c16aae60772b1a247f",
+            "type": "HAS_DEFENSIVE_RESPONSE",
+            "source": "TECH-GP-WAITER-SWEEP",
+            "target": "REACTION-GP-WIDEN-THE-FREE-LEG-BASE",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/waiter-sweep/",
+            "locator": "How opponents counter it"
+          }
+        ]
+      },
+      {
+        "id": "REACTION-GP-WRESTLE-UP-WITH-AN-UNDERHOOK",
+        "name": "Wrestle up with an underhook",
+        "label": "OpponentReaction",
+        "neighbor": "TECH-GP-LEG-DRAG-FINISH",
+        "neighbor_name": "Leg drag finish",
+        "priority": "medium",
+        "review": "Review whether the reaction has a documented response or alternative. Keep it as a leaf if no source supports one.",
+        "claims": [
+          {
+            "claim_id": "4ee328dbaecddc60c5b7a778",
+            "type": "HAS_DEFENSIVE_RESPONSE",
+            "source": "TECH-GP-LEG-DRAG-FINISH",
+            "target": "REACTION-GP-WRESTLE-UP-WITH-AN-UNDERHOOK",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/leg-drag-finish/",
+            "locator": "How opponents counter it"
+          }
+        ]
+      },
+      {
+        "id": "POS-BACK-TAKEN",
+        "name": "Back taken",
+        "label": "Position",
+        "neighbor": "TECH-WBC-015",
+        "neighbor_name": "Escape the back",
+        "priority": "high",
+        "review": "Review documented entries, exits or options for this position. A broad parent alone gives little tactical context.",
+        "claims": [
+          {
+            "claim_id": "6d9bbb98e1fbc6d66f860fe1",
+            "type": "AVAILABLE_FROM",
+            "source": "TECH-WBC-015",
+            "target": "POS-BACK-TAKEN",
+            "status": "source_listed",
+            "source_url": "https://www.whitebeltclub.com/technique-library",
+            "locator": "Explicit positional tag in White Belt Club entry"
+          }
+        ]
+      },
+      {
+        "id": "POS-KNEE-ON-BELLY",
+        "name": "Knee on belly",
+        "label": "Position",
+        "neighbor": "TECH-GP-BASEBALL-BAT-CHOKE",
+        "neighbor_name": "Baseball bat choke",
+        "priority": "high",
+        "review": "Review documented entries, exits or options for this position. A broad parent alone gives little tactical context.",
+        "claims": [
+          {
+            "claim_id": "99e40dedabe36709e5e467f7",
+            "type": "OFFERS_SUBMISSION",
+            "source": "POS-KNEE-ON-BELLY",
+            "target": "TECH-GP-BASEBALL-BAT-CHOKE",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/baseball-bat-choke/",
+            "locator": "baseball-bat-choke possible submission from knee-on-belly"
+          },
+          {
+            "claim_id": "5deb25482e3449de4470bf96",
+            "type": "AVAILABLE_FROM",
+            "source": "TECH-GP-BASEBALL-BAT-CHOKE",
+            "target": "POS-KNEE-ON-BELLY",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/baseball-bat-choke/",
+            "locator": "Baseball bat choke start state"
+          },
+          {
+            "claim_id": "ce25753e26fccd120d682275",
+            "type": "AVAILABLE_FROM",
+            "source": "TECH-GP-BASEBALL-BAT-CHOKE",
+            "target": "POS-KNEE-ON-BELLY",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/baseball-bat-choke/",
+            "locator": "baseball-bat-choke start state"
+          }
+        ]
+      },
+      {
+        "id": "POS-SINGLE-LEG-X",
+        "name": "Single-leg X-guard",
+        "label": "Position",
+        "neighbor": "TECH-GP-STRAIGHT-ANKLE-LOCK",
+        "neighbor_name": "Straight ankle lock",
+        "priority": "high",
+        "review": "Review documented entries, exits or options for this position. A broad parent alone gives little tactical context.",
+        "claims": [
+          {
+            "claim_id": "897d762cc87763f69521da15",
+            "type": "AVAILABLE_FROM",
+            "source": "TECH-GP-STRAIGHT-ANKLE-LOCK",
+            "target": "POS-SINGLE-LEG-X",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/techniques/straight-ankle-lock/",
+            "locator": "Start state"
+          }
+        ]
+      },
+      {
+        "id": "TECH-WBC-013",
+        "name": "Americana from mount (Americana lock)",
+        "label": "Technique",
+        "neighbor": "POS-MOUNT",
+        "neighbor_name": "Mount",
+        "priority": "high",
+        "review": "Check source for RESULTS_IN. A submission may end in an outcome rather than a position.",
+        "claims": [
+          {
+            "claim_id": "2e0367a40cb698e37bc4fb1e",
+            "type": "AVAILABLE_FROM",
+            "source": "TECH-WBC-013",
+            "target": "POS-MOUNT",
+            "status": "source_listed",
+            "source_url": "https://www.whitebeltclub.com/technique-library",
+            "locator": "Explicit positional tag in White Belt Club entry"
+          }
+        ]
+      },
+      {
+        "id": "TECH-WBC-006",
+        "name": "Basic mount escape to closed guard",
+        "label": "Technique",
+        "neighbor": "POS-MOUNT",
+        "neighbor_name": "Mount",
+        "priority": "high",
+        "review": "Check source for RESULTS_IN. A submission may end in an outcome rather than a position.",
+        "claims": [
+          {
+            "claim_id": "1e20dfa38cf7f92a152e331b",
+            "type": "AVAILABLE_FROM",
+            "source": "TECH-WBC-006",
+            "target": "POS-MOUNT",
+            "status": "source_listed",
+            "source_url": "https://www.whitebeltclub.com/technique-library",
+            "locator": "Explicit positional tag in White Belt Club entry"
+          }
+        ]
+      },
+      {
+        "id": "TECH-WBC-012",
+        "name": "Controlling mount",
+        "label": "Technique",
+        "neighbor": "POS-MOUNT",
+        "neighbor_name": "Mount",
+        "priority": "high",
+        "review": "Check source for RESULTS_IN. A submission may end in an outcome rather than a position.",
+        "claims": [
+          {
+            "claim_id": "b496abb14ceca97e138420b2",
+            "type": "AVAILABLE_FROM",
+            "source": "TECH-WBC-012",
+            "target": "POS-MOUNT",
+            "status": "source_listed",
+            "source_url": "https://www.whitebeltclub.com/technique-library",
+            "locator": "Explicit positional tag in White Belt Club entry"
+          }
+        ]
+      },
+      {
+        "id": "TECH-WBC-015",
+        "name": "Escape the back",
+        "label": "Technique",
+        "neighbor": "POS-BACK-TAKEN",
+        "neighbor_name": "Back taken",
+        "priority": "high",
+        "review": "Check source for RESULTS_IN. A submission may end in an outcome rather than a position.",
+        "claims": [
+          {
+            "claim_id": "6d9bbb98e1fbc6d66f860fe1",
+            "type": "AVAILABLE_FROM",
+            "source": "TECH-WBC-015",
+            "target": "POS-BACK-TAKEN",
+            "status": "source_listed",
+            "source_url": "https://www.whitebeltclub.com/technique-library",
+            "locator": "Explicit positional tag in White Belt Club entry"
+          }
+        ]
+      },
+      {
+        "id": "TECH-WBC-008",
+        "name": "Holding side control",
+        "label": "Technique",
+        "neighbor": "POS-SIDE-CONTROL",
+        "neighbor_name": "Side control",
+        "priority": "high",
+        "review": "Check source for RESULTS_IN. A submission may end in an outcome rather than a position.",
+        "claims": [
+          {
+            "claim_id": "a1db52cb87349dc237c1228e",
+            "type": "AVAILABLE_FROM",
+            "source": "TECH-WBC-008",
+            "target": "POS-SIDE-CONTROL",
+            "status": "source_listed",
+            "source_url": "https://www.whitebeltclub.com/technique-library",
+            "locator": "Explicit positional tag in White Belt Club entry"
+          }
+        ]
+      },
+      {
+        "id": "TECH-WBC-014",
+        "name": "John Wayne sweep",
+        "label": "Technique",
+        "neighbor": "POS-HALF-GUARD",
+        "neighbor_name": "Half guard",
+        "priority": "high",
+        "review": "Check source for RESULTS_IN. A submission may end in an outcome rather than a position.",
+        "claims": [
+          {
+            "claim_id": "2a570698ff192b42d45a2b9e",
+            "type": "AVAILABLE_FROM",
+            "source": "TECH-WBC-014",
+            "target": "POS-HALF-GUARD",
+            "status": "source_listed",
+            "source_url": "https://www.whitebeltclub.com/technique-library",
+            "locator": "Explicit positional tag in White Belt Club entry"
+          }
+        ]
+      },
+      {
+        "id": "TECH-WBC-001",
+        "name": "Kimura from side control (Kimura lock)",
+        "label": "Technique",
+        "neighbor": "POS-SIDE-CONTROL",
+        "neighbor_name": "Side control",
+        "priority": "high",
+        "review": "Check source for RESULTS_IN. A submission may end in an outcome rather than a position.",
+        "claims": [
+          {
+            "claim_id": "6062ad494a9e8ba39634d52d",
+            "type": "AVAILABLE_FROM",
+            "source": "TECH-WBC-001",
+            "target": "POS-SIDE-CONTROL",
+            "status": "source_listed",
+            "source_url": "https://www.whitebeltclub.com/technique-library",
+            "locator": "Explicit positional tag in White Belt Club entry"
+          }
+        ]
+      },
+      {
+        "id": "TECH-WBC-002",
+        "name": "Kimura sweep from closed guard",
+        "label": "Technique",
+        "neighbor": "POS-CLOSED-GUARD",
+        "neighbor_name": "Closed guard (Full Guard / Guarda Fechada)",
+        "priority": "high",
+        "review": "Check source for RESULTS_IN. A submission may end in an outcome rather than a position.",
+        "claims": [
+          {
+            "claim_id": "793a56f177611f94d55f02c4",
+            "type": "AVAILABLE_FROM",
+            "source": "TECH-WBC-002",
+            "target": "POS-CLOSED-GUARD",
+            "status": "source_listed",
+            "source_url": "https://www.whitebeltclub.com/technique-library",
+            "locator": "Explicit positional tag in White Belt Club entry"
+          }
+        ]
+      },
+      {
+        "id": "TECH-WBC-005",
+        "name": "Mount escape to half-guard back take",
+        "label": "Technique",
+        "neighbor": "POS-MOUNT",
+        "neighbor_name": "Mount",
+        "priority": "high",
+        "review": "Check source for RESULTS_IN. A submission may end in an outcome rather than a position.",
+        "claims": [
+          {
+            "claim_id": "186a8f029c50b57bd016792c",
+            "type": "AVAILABLE_FROM",
+            "source": "TECH-WBC-005",
+            "target": "POS-MOUNT",
+            "status": "source_listed",
+            "source_url": "https://www.whitebeltclub.com/technique-library",
+            "locator": "Explicit positional tag in White Belt Club entry"
+          }
+        ]
+      },
+      {
+        "id": "TECH-OMOPLATA-SWEEP",
+        "name": "Omoplata sweep",
+        "label": "Technique",
+        "neighbor": "REACTION-NO-TAP-OMOPLATA",
+        "neighbor_name": "Opponent does not submit",
+        "priority": "high",
+        "review": "Check source for AVAILABLE_FROM, RESULTS_IN. A submission may end in an outcome rather than a position.",
+        "claims": [
+          {
+            "claim_id": "5e31248c6ea015f4551069ee",
+            "type": "RESPONDED_TO_BY",
+            "source": "REACTION-NO-TAP-OMOPLATA",
+            "target": "TECH-OMOPLATA-SWEEP",
+            "status": "Reviewed",
+            "source_url": "https://jiujitsuauthority.com/grapplepedia/positions/closed-guard/",
+            "locator": "Submissions: Omoplata"
+          }
+        ]
+      },
+      {
+        "id": "TECH-WBC-003",
+        "name": "Passing the knee shield",
+        "label": "Technique",
+        "neighbor": "POS-HALF-GUARD",
+        "neighbor_name": "Half guard",
+        "priority": "high",
+        "review": "Check source for RESULTS_IN. A submission may end in an outcome rather than a position.",
+        "claims": [
+          {
+            "claim_id": "df31964dfcea0f28eb8e76bc",
+            "type": "AVAILABLE_FROM",
+            "source": "TECH-WBC-003",
+            "target": "POS-HALF-GUARD",
+            "status": "source_listed",
+            "source_url": "https://www.whitebeltclub.com/technique-library",
+            "locator": "Explicit positional tag in White Belt Club entry"
+          }
+        ]
+      },
+      {
+        "id": "TECH-WBC-010",
+        "name": "Reverse armbar from closed guard",
+        "label": "Technique",
+        "neighbor": "POS-CLOSED-GUARD",
+        "neighbor_name": "Closed guard (Full Guard / Guarda Fechada)",
+        "priority": "high",
+        "review": "Check source for RESULTS_IN. A submission may end in an outcome rather than a position.",
+        "claims": [
+          {
+            "claim_id": "4f0907020284ce94dce2e480",
+            "type": "AVAILABLE_FROM",
+            "source": "TECH-WBC-010",
+            "target": "POS-CLOSED-GUARD",
+            "status": "source_listed",
+            "source_url": "https://www.whitebeltclub.com/technique-library",
+            "locator": "Explicit positional tag in White Belt Club entry"
+          }
+        ]
+      },
+      {
+        "id": "TECH-WBC-007",
+        "name": "X pass basics",
+        "label": "Technique",
+        "neighbor": "POS-OPEN-GUARD",
+        "neighbor_name": "Open guard",
+        "priority": "high",
+        "review": "Check source for RESULTS_IN. A submission may end in an outcome rather than a position.",
+        "claims": [
+          {
+            "claim_id": "62441817a91cea84d8584c34",
+            "type": "AVAILABLE_FROM",
+            "source": "TECH-WBC-007",
+            "target": "POS-OPEN-GUARD",
+            "status": "source_listed",
+            "source_url": "https://www.whitebeltclub.com/technique-library",
+            "locator": "Explicit positional tag in White Belt Club entry"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -101,7 +101,15 @@ def validate(nodes, edges):
         claims.add(e["claim_id"])
     start = {e["source_id"] for e in edges if e["type"] == "AVAILABLE_FROM"}
     end = {e["source_id"] for e in edges if e["type"] == "RESULTS_IN"}
+    positions = {n["id"] for n in nodes if n["label"] == "Position"}
+    position_results = {e["source_id"] for e in edges
+                        if e["type"] == "RESULTS_IN" and e["target_id"] in positions}
     for n in nodes:
+        categories = {str(c).casefold() for c in
+                      [n.get("category", ""), n.get("primary_category", ""),
+                       *(n.get("secondary_categories") or [])]}
+        if n["label"] == "Technique" and categories & {"sweep", "reversal"} and n["id"] not in position_results:
+            errors.append(f"Sweep or reversal missing resulting position: {n['id']}")
         if n["label"] == "Technique" and n["id"] not in start:
             review.append(f"Missing starting position: {n['id']}")
         if n["label"] == "Technique" and n.get("category") in ("Sweep", "Escape", "Passing", "Transition") and n["id"] not in end:

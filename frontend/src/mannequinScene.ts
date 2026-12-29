@@ -6,11 +6,32 @@ const lerp=(a:Vec,b:Vec,t:number):Vec=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[
 const shift=(a:Vec,b:Vec,k:number):Vec=>[a[0]+b[0]*k,a[1]+b[1]*k,a[2]+b[2]*k];
 const up=new THREE.Vector3(0,1,0);
 
+// Open fabric shells with shallow, deterministic folds. Local Y runs from
+// the beginning of a limb to its end.
+function fabricShell(profile:[number,number][], folds:number, strength:number) {
+  const positions:number[]=[], indices:number[]=[];
+  const count=32;
+  profile.forEach(([y,r],row)=>{
+    for(let j=0;j<count;j++){
+      const t=j/count*Math.PI*2;
+      const ripple=1+strength*(Math.sin(t*folds+row*.34)+.35*Math.sin(t*(folds+3)-row*.41));
+      positions.push(Math.cos(t)*r*ripple,y,Math.sin(t)*r*ripple);
+      if(row<profile.length-1){
+        const a=row*count+j,b=row*count+(j+1)%count;
+        indices.push(a,a+count,b,b,a+count,b+count);
+      }
+    }
+  });
+  const g=new THREE.BufferGeometry();
+  g.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));
+  g.setIndex(indices);g.computeVertexNormals();return g;
+}
+
 type Rig = {
   torso:THREE.Mesh; head:THREE.Mesh; neck:THREE.Mesh; pelvis:THREE.Mesh;
   limbs:THREE.Mesh[]; joints:THREE.Mesh[]; shoulders:THREE.Mesh[]; hands:THREE.Mesh[]; feet:THREE.Mesh[];
   cuffs:THREE.Mesh[]; lapels:THREE.Mesh[]; belt:THREE.Mesh; knot:THREE.Mesh;
-  shadows:THREE.Mesh[];
+  tails:THREE.Mesh[]; collar:THREE.Mesh; shadows:THREE.Mesh[];
 };
 
 /** A reusable, articulated mannequin scene. All dimensions are in pose units. */
@@ -25,6 +46,14 @@ export class MannequinScene {
     new THREE.Vector2(.87,-.22),new THREE.Vector2(.96,.05),
     new THREE.Vector2(1.07,.29),new THREE.Vector2(.94,.43),new THREE.Vector2(.62,.5)
   ],24);
+  private giTorso=fabricShell([
+    [-.72,1.02],[-.68,1.02],[-.54,.96],[-.38,.87],[-.25,.86],
+    [-.05,.92],[.16,1.01],[.31,1.04],[.41,.91],[.5,.59]
+  ],7,.045);
+  private fabricLimb=fabricShell([
+    [-.5,1],[-.46,1],[-.3,.98],[-.1,.91],[.12,.87],[.3,.86],[.46,.88],[.5,.88]
+  ],5,.045);
+  private collarRing=new THREE.TorusGeometry(1,.16,8,32);
   private cylinder=new THREE.CylinderGeometry(1,1,1,24);
   private box=new THREE.BoxGeometry(1,1,1);
   private resources:(THREE.Material|THREE.BufferGeometry|THREE.Texture)[]=[];
@@ -70,13 +99,13 @@ export class MannequinScene {
     const shadowTex=new THREE.CanvasTexture(canvasShadow);
     this.shadowMaterial=new THREE.MeshBasicMaterial({map:shadowTex,transparent:true,depthWrite:false,opacity:.85});
     this.resources.push(floorMat,floorGeo,grid.geometry,gridMat,shadowTex,this.shadowMaterial,
-      this.sphere,this.taper,this.torsoShape,this.cylinder,this.box,this.shadowShape);
+      this.sphere,this.taper,this.torsoShape,this.giTorso,this.fabricLimb,this.collarRing,this.cylinder,this.box,this.shadowShape);
     const material=(color:number,roughness:number)=>{
       const m=new THREE.MeshStandardMaterial({color,roughness,metalness:0});
       this.resources.push(m);return m;
     };
     const skin=material(0xaeb9c6,.62),belt=material(0x242b35,.87);
-    for(const [color,trim] of [[0x326cf0,0x80a7ff],[0xe74849,0xff9187]]){
+    for(const [color,trim] of [[0x326cf0,0x668ff3],[0xe74849,0xf37470]]){
       const cloth=material(color,gi?.88:.68),accent=material(trim,.86);
       this.materials.push([cloth,accent,gi?skin:cloth,belt]);
       const mesh=(geometry:THREE.BufferGeometry,mat:THREE.Material)=>{
@@ -86,16 +115,18 @@ export class MannequinScene {
         const m=mesh(this.shadowShape,this.shadowMaterial);m.rotation.x=-Math.PI/2;return m;
       });
       this.rigs.push({
-        torso:mesh(this.torsoShape,cloth),head:mesh(this.sphere,skin),
+        torso:mesh(this.gi?this.giTorso:this.torsoShape,cloth),head:mesh(this.sphere,skin),
         neck:mesh(this.taper,skin),pelvis:mesh(this.sphere,cloth),
-        limbs:Array.from({length:8},(_,i)=>mesh(this.taper,gi?cloth:(i===2||i===6?cloth:skin))),
+        limbs:Array.from({length:8},(_,i)=>mesh(gi?this.fabricLimb:this.taper,gi?cloth:(i===2||i===6?cloth:skin))),
         joints:Array.from({length:4},()=>mesh(this.sphere,gi?cloth:skin)),
         shoulders:Array.from({length:2},()=>mesh(this.sphere,gi?cloth:skin)),
         hands:Array.from({length:2},()=>mesh(this.sphere,skin)),
         feet:Array.from({length:2},()=>mesh(this.sphere,skin)),
         cuffs:Array.from({length:4},()=>mesh(this.cylinder,accent)),
         lapels:Array.from({length:2},()=>mesh(this.box,accent)),
-        belt:mesh(this.cylinder,belt),knot:mesh(this.box,belt),shadows
+        belt:mesh(this.cylinder,belt),knot:mesh(this.sphere,belt),
+        tails:Array.from({length:2},()=>mesh(this.box,belt)),
+        collar:mesh(this.collarRing,accent),shadows
       });
     }
   }
@@ -155,12 +186,28 @@ export class MannequinScene {
         this.segment(hem,lerp(a.knees[i],a.ankles[i],.87),lerp(a.knees[i],a.ankles[i],.93),.105);
       }
     }
-    rig.belt.visible=rig.knot.visible=this.gi;
-    rig.lapels.forEach(m=>m.visible=this.gi);
+    rig.belt.visible=rig.knot.visible=rig.collar.visible=this.gi;
+    [...rig.lapels,...rig.tails].forEach(m=>m.visible=this.gi);
     if(this.gi){
       const waist=hip.clone().addScaledVector(axis,.23);
-      rig.belt.position.copy(waist);rig.belt.quaternion.copy(rotation);rig.belt.scale.set(.252,.055,.185);
-      rig.knot.position.copy(waist).addScaledVector(z,.19);rig.knot.quaternion.copy(rotation);rig.knot.scale.set(.09,.075,.055);
+      rig.belt.position.copy(waist);rig.belt.quaternion.copy(rotation);rig.belt.scale.set(.29,.052,.205);
+      rig.knot.position.copy(waist).addScaledVector(z,.2);rig.knot.quaternion.copy(rotation);rig.knot.scale.set(.085,.07,.06);
+      // Collar sits around the neck; lapels cross on the front of the jacket.
+      rig.collar.position.copy(shoulder).addScaledVector(y,.025);
+      rig.collar.quaternion.setFromUnitVectors(new THREE.Vector3(0,0,1),y);
+      rig.collar.scale.set(.14,.12,.10);
+      rig.tails.forEach((tail,i)=>{
+        const sign=i===0?-1:1;
+        const start=waist.clone().addScaledVector(z,.225).addScaledVector(x,sign*.028);
+        const end=start.clone().addScaledVector(y,-(.3+i*.07))
+          .addScaledVector(x,sign*.14).addScaledVector(z,.025);
+        const d=end.clone().sub(start),len=d.length(),along=d.normalize();
+        const across=new THREE.Vector3().crossVectors(along,z).normalize();
+        const normal=new THREE.Vector3().crossVectors(across,along).normalize();
+        tail.position.copy(start).addScaledVector(along,len*.5);
+        tail.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(across,along,normal));
+        tail.scale.set(.065,len,.018);
+      });
       rig.lapels.forEach((m,i)=>{
         const sign=i===0?-1:1;
         const start=shoulder.clone().addScaledVector(x,sign*.15).addScaledVector(z,.13);
@@ -192,7 +239,7 @@ export class MannequinScene {
       const visible=Boolean(athletes[i]);
       for(const m of [rig.torso,rig.head,rig.neck,rig.pelvis,...rig.limbs,...rig.joints,...rig.shoulders,...rig.hands,...rig.feet,...rig.shadows])m.visible=visible;
       if(visible)this.updateRig(rig,athletes[i]);
-      else for(const m of [...rig.cuffs,...rig.lapels,rig.belt,rig.knot])m.visible=false;
+      else for(const m of [...rig.cuffs,...rig.lapels,...rig.tails,rig.collar,rig.belt,rig.knot])m.visible=false;
     });
     const tan=Math.tan(THREE.MathUtils.degToRad(19));
     const distance=Math.max(1.28/tan,1.78/(tan*Math.max(.3,width/height)))/camera.zoom;

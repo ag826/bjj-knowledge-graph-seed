@@ -1,11 +1,14 @@
 'use client';
-import { GraphOverview } from './GraphOverview';
+import { GesturePanel } from './GesturePanel';
+import type { GestureAction } from './gestureNavigation';
+import { GraphOverview, type OverviewFrame } from './GraphOverview';
 import { NodeIllustration } from './NodeIllustration';
 import { filterGraphContext, type GraphContext } from './graphContext';
 import { relationshipGroups, relationshipGroup, ringPositions, routeEdges, routeEdgeKey, routeColor, routePositions, type RelationshipGroup } from './exploration';
 import { palette, group, color } from './graphColors';
+import { edgePattern, edgeDescription } from './edgePattern';
 import { edgeLabelColor, nodeLabelColor, labelVisualScale, relationshipLabel } from './graphLabelStyle';
-import { Component, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { Component, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import cytoscape, { Core, ElementDefinition } from 'cytoscape';
 import dynamic from 'next/dynamic';
 import type { SpatialControls } from './SpatialGraph';
@@ -111,14 +114,15 @@ export function Universe({onNavigate,onTool,focusRequest,toolsOpen,currentTool}:
   const [context,setContext]=useState<GraphContext>('gi');
   const [includeUnclassified,setIncludeUnclassified]=useState(true);
   const [neighborhoodRoot,setNeighborhoodRoot]=useState('');
-  const [dimension,setDimension]=useState<'3d'|'2d'>('3d'),[fly,setFly]=useState(false);
+  const [dimension,setDimension]=useState<'3d'|'2d'>('3d');
+  const [layoutMode,setLayoutMode]=useState<'original'|'fixed'>('fixed');
   const [depth,setDepth]=useState<1|2>(1),[history,setHistory]=useState<string[]>([]),[forward,setForward]=useState<string[]>([]);
   const [pins,setPins]=useState<string[]>([]),[pinsReady,setPinsReady]=useState(false);
   const [enabledGroups,setEnabledGroups]=useState<RelationshipGroup[]>(relationshipGroups.filter(g=>g!=='References / taxonomy'));
   const [edgeHover,setEdgeHover]=useState(''),[overview,setOverview]=useState(true),[pinsOpen,setPinsOpen]=useState(false);
   useEffect(()=>{
     try{const saved=JSON.parse(localStorage.getItem('grappling-graph-pins')||'[]');if(Array.isArray(saved))setPins(saved.filter((x):x is string=>typeof x==='string'))}catch{}
-    try{const saved=Number(localStorage.getItem('grappling-label-size-v2'));if(saved>=60&&saved<=180)setLabelSize(saved)}catch{}
+    try{const saved=Number(localStorage.getItem('grappling-label-size-v2'));if(saved>=10&&saved<=180)setLabelSize(saved)}catch{}
     setPinsReady(true);
   },[]);
   useEffect(()=>{if(pinsReady)try{localStorage.setItem('grappling-graph-pins',JSON.stringify(pins))}catch{}},[pins,pinsReady]);
@@ -128,6 +132,8 @@ export function Universe({onNavigate,onTool,focusRequest,toolsOpen,currentTool}:
   const [loopRoute,setLoopRoute]=useState(true);
   const [direction,setDirection]=useState<'all'|'out'|'in'>('all'),[relationFilter,setRelationFilter]=useState('all');
   const spatialRef=useRef<SpatialControls|null>(null);
+  const [gestureOpen,setGestureOpen]=useState(false);
+  useEffect(()=>{if(toolsOpen)setGestureOpen(false)},[toolsOpen]);
   const [spatialNotice,setSpatialNotice]=useState(false);
   const [legendOpen,setLegendOpen]=useState(true),[showLabels,setShowLabels]=useState(true),[showEdgeLabels,setShowEdgeLabels]=useState(false);
   const [labelDensity,setLabelDensity]=useState<'adaptive'|'all'>('all');
@@ -136,6 +142,20 @@ export function Universe({onNavigate,onTool,focusRequest,toolsOpen,currentTool}:
   const focusRoot=route.length?route[0]:neighborhoodRoot;
   const [running,setRunning]=useState(false),[stats,setStats]=useState({components:0,isolated:0,zoom:100});
   const [infoOpen,setInfoOpen]=useState(true);
+  const canvasRef=useRef<HTMLElement>(null);
+  const toolbarRef=useRef<HTMLDivElement>(null);
+  useEffect(()=>{
+    const canvas=canvasRef.current,toolbar=toolbarRef.current;
+    if(!canvas||!toolbar||!gestureOpen||toolsOpen)return;
+    const position=()=>{
+      const top=toolbar.getBoundingClientRect().bottom-canvas.getBoundingClientRect().top+8;
+      canvas.style.setProperty('--gesture-top',Math.max(0,top)+'px');
+    };
+    position();
+    const observer=new ResizeObserver(position);
+    observer.observe(toolbar);observer.observe(canvas);
+    return()=>{observer.disconnect();canvas.style.removeProperty('--gesture-top')};
+  },[gestureOpen,toolsOpen]);
   const container=useRef<HTMLDivElement>(null), cyRef=useRef<Core|null>(null), stopRef=useRef<(()=>void)|null>(null);
   const selectRef=useRef<(id:string)=>void>(()=>{}),focusRef=useRef<(id:string)=>void>(()=>{});
   selectRef.current=(id:string)=>{setSelected(id);setInfoOpen(true)};
@@ -146,7 +166,18 @@ export function Universe({onNavigate,onTool,focusRequest,toolsOpen,currentTool}:
     api<UniverseData>('/api/graph/universe?limit='+cap+'&edge_limit=25000').then(r=>{if(active)setData(r)}).catch(()=>{if(active)setError(process.env.NEXT_PUBLIC_STATIC_GRAPH === '1' ? 'Unable to load the bundled graph snapshot.' : 'Unable to load the whole graph. Restart the API and check Neo4j is running.')});
     return()=>{active=false};
   },[cap]);
-  const contextData=useMemo(()=>data?filterGraphContext(data,context,includeUnclassified):null,[data,context,includeUnclassified]);
+  const contextData=useMemo(()=>{
+    if(!data)return null;
+    const filtered=filterGraphContext(data,context,includeUnclassified);
+    if(!route.length)return filtered;
+    // Keep an explicitly requested route visible even when it spans contexts.
+    const routeIds=new Set(route), visible=new Set(filtered.nodes.map(n=>n.id));
+    const extra=data.nodes.filter(n=>routeIds.has(n.id)&&!visible.has(n.id));
+    const claims=new Set(filtered.edges.map(e=>String(e.props.claim_id||e.source+e.type+e.target)));
+    const links=data.edges.filter(e=>routeIds.has(e.source)&&routeIds.has(e.target)&&
+      !claims.has(String(e.props.claim_id||e.source+e.type+e.target)));
+    return {...filtered,nodes:[...filtered.nodes,...extra],edges:[...filtered.edges,...links]};
+  },[data,context,includeUnclassified,route]);
   const view=useMemo(()=>{
     const data=contextData;
     if(!data)return data;
@@ -204,9 +235,9 @@ export function Universe({onNavigate,onTool,focusRequest,toolsOpen,currentTool}:
           position:rings?.get(n.id)||{x:h*Math.max(500,container.current!.clientWidth),y:h2*Math.max(400,container.current!.clientHeight)}};
       }),
       ...[...new Map(view.edges.map(e=>[[e.source,e.target,e.type].join('|'),e])).values()].map(e=>({data:{id:'edge:'+edgeKey(e),source:e.source,target:e.target,type:e.type,
-        onRoute:routeKeys.has(routeEdgeKey(e))?1:0,routeReverse:route.some((id,i)=>id===e.target&&route[i+1]===e.source)?1:0,lineWidth:1,tint:'#7472a5',strength:(e.type==='ASSOCIATED_WITH_POSITION'||e.props.extraction_method==='taxonomy_mapping')?.08:1,broad:Number(e.type==='ASSOCIATED_WITH_POSITION'||e.props.extraction_method==='taxonomy_mapping'),evidence:String(e.props.verification_status||'Unknown'),dashed:Number(e.type==='VARIANT_OF'||e.type==='VARIATION_OF')}}))
+        onRoute:routeKeys.has(routeEdgeKey(e))?1:0,routeReverse:route.some((id,i)=>id===e.target&&route[i+1]===e.source)?1:0,lineWidth:1,tint:'#7472a5',strength:(e.type==='ASSOCIATED_WITH_POSITION'||e.props.extraction_method==='taxonomy_mapping')?.08:1,broad:Number(e.type==='ASSOCIATED_WITH_POSITION'||e.props.extraction_method==='taxonomy_mapping'),evidence:String(e.props.verification_status||'Unknown'),pattern:edgePattern(e),description:edgeDescription(e)}}))
     ];
-    const cy=cytoscape({container:container.current,elements,layout:{name:'preset'},minZoom:.08,maxZoom:5,wheelSensitivity:.25,
+    const cy=cytoscape({container:container.current,elements,autoungrabify:true,layout:{name:'preset'},minZoom:.08,maxZoom:5,wheelSensitivity:.25,
       style:[
         {selector:'node',style:{width:'data(diameter)',height:'data(diameter)','background-color':'data(tint)',
           'border-width':0,label:'data(display)',color:'data(labelTint)','font-size':12,'font-weight':'normal','font-family':'system-ui, sans-serif','min-zoomed-font-size':0,
@@ -219,7 +250,8 @@ export function Universe({onNavigate,onTool,focusRequest,toolsOpen,currentTool}:
           label:'data(edgeDisplay)','font-size':10,'font-weight':'normal','font-style':'italic','text-opacity':.82,color:edgeLabelColor,
           'text-background-opacity':0,'text-rotation':'autorotate','text-margin-y':-12,'overlay-opacity':0}},
         {selector:'edge[broad = 1]',style:{opacity:exploring?.65:.13}},
-        {selector:'edge[dashed = 1]',style:{'line-style':'dashed','curve-style':'bezier'}},
+        {selector:'edge[pattern = "dashed"]',style:{'line-style':'dashed','curve-style':'bezier'}},
+        {selector:'edge[pattern = "dotted"]',style:{'line-style':'dotted','curve-style':'bezier'}},
         {selector:'edge',style:{opacity:route.length?.16:exploring?.95:.48}},
         {selector:'edge[onRoute = 1]',style:{width:3.5,opacity:1,color:routeColor,'line-color':routeColor,'target-arrow-color':routeColor}},
         {selector:'edge:selected',style:{opacity:1}}
@@ -228,7 +260,7 @@ export function Universe({onNavigate,onTool,focusRequest,toolsOpen,currentTool}:
     cy.on('tap','node',e=>{selectRef.current(e.target.id());cy.nodes().unselect();e.target.select()});
     cy.on('mouseover','node',e=>{setHover(String(e.target.id()));container.current!.style.cursor='pointer'});
     cy.on('dbltap','node',e=>focusRef.current(e.target.id()));
-    cy.on('mouseover','edge',e=>{const edge=e.target;setEdgeHover(edge.source().data('name')+' → '+String(edge.data('type')).replaceAll('_',' ')+' → '+edge.target().data('name'))});
+    cy.on('mouseover','edge',e=>{const edge=e.target;setEdgeHover(edge.source().data('name')+' → '+String(edge.data('type')).replaceAll('_',' ')+' → '+edge.target().data('name')+(edge.data('description')?' · '+edge.data('description'):''))});
     cy.on('mouseout','edge',()=>setEdgeHover(''));
     cy.on('mouseout','node',()=>{setHover('');if(container.current)container.current.style.cursor='default'});
     cy.on('zoom',()=>setStats(s=>({...s,zoom:Math.round(cy.zoom()*100)})));
@@ -301,7 +333,7 @@ export function Universe({onNavigate,onTool,focusRequest,toolsOpen,currentTool}:
   function inspectNode(id:string){setSelected(id);setInfoOpen(true)}
   useEffect(()=>{
     if(!focusRequest||!data)return;
-    if(focusRequest.route?.length)setContext(focusRequest.context||'all');
+    if(focusRequest.route?.length&&focusRequest.context&&focusRequest.context!=='all')setContext(focusRequest.context);
     setNeighborhoodRoot(focusRequest.id);
     setScope('all');setHistory([]);setForward([]);
     setRoute(focusRequest.route||[]);setRouteClaimIds(focusRequest.claimIds||[]);setRouteIndex(0);setPlayingRoute(false);
@@ -351,6 +383,69 @@ export function Universe({onNavigate,onTool,focusRequest,toolsOpen,currentTool}:
     },3400);
     return()=>clearTimeout(timer);
   },[playingRoute,route,routeIndex,loopRoute]);
+  const readOverview=useCallback(():OverviewFrame|null=>{
+    if(dimension==='3d')return spatialRef.current?.overview()||null;
+    const cy=cyRef.current;if(!cy)return null;
+    const zoom=cy.zoom()||1,pan=cy.pan(),points=new Map<string,{x:number;y:number}>();
+    cy.nodes().forEach(n=>{const p=n.position();points.set(n.id(),{x:p.x,y:-p.y})});
+    return {points,target:{x:(cy.width()/2-pan.x)/zoom,y:-(cy.height()/2-pan.y)/zoom},
+      halfWidth:cy.width()/zoom/2,halfHeight:cy.height()/zoom/2};
+  },[dimension]);
+  const panOverview=useCallback((dx:number,dy:number)=>{
+    if(dimension==='3d'){spatialRef.current?.panOverview(dx,dy);return}
+    const cy=cyRef.current;if(cy)cy.panBy({x:-dx*cy.zoom(),y:dy*cy.zoom()});
+  },[dimension]);
+  const gestureHover=useRef<HTMLButtonElement|null>(null);
+  function gestureAction(action:GestureAction):string|undefined {
+    const controlAt=(x:number,y:number):HTMLButtonElement|null=>{
+      const rect=canvasRef.current?.getBoundingClientRect();
+      if(!rect)return null;
+      const hit=document.elementFromPoint(rect.left+x*rect.width,rect.top+y*rect.height);
+      const button=hit?.closest<HTMLButtonElement>('[data-gesture-controls] button');
+      return button&&!button.disabled?button:null;
+    };
+    const setGestureHover=(button:HTMLButtonElement|null)=>{
+      if(gestureHover.current===button)return;
+      gestureHover.current?.removeAttribute('data-gesture-hover');
+      gestureHover.current=button;
+      button?.setAttribute('data-gesture-hover','true');
+    };
+    const pick=(x:number,y:number):string|null=>{
+      const rect=canvasRef.current?.getBoundingClientRect();
+      if(!rect)return null;
+      const hit=document.elementFromPoint(rect.left+x*rect.width,rect.top+y*rect.height);
+      if(!hit?.closest('.universeCy'))return null;
+      if(dimension==='3d')return spatialRef.current?.pickAt(x,y)||null;
+      const cy=cyRef.current;if(!cy)return null;
+      let best=26,id:string|null=null;
+      cy.nodes().forEach(n=>{const p=n.renderedPosition(),d=Math.hypot(p.x-x*cy.width(),p.y-y*cy.height());
+        if(d<best){best=d;id=n.id()}});
+      return id;
+    };
+    if(action.kind==='pointer'){
+      const button=controlAt(action.x,action.y);setGestureHover(button);
+      if(button)return button.getAttribute('aria-label')||button.title||button.textContent?.trim()||undefined;
+      const id=pick(action.x,action.y);return id?byId.get(id)?.name:undefined;
+    }
+    if(action.kind==='focus'){
+      const button=controlAt(action.x,action.y);setGestureHover(null);
+      if(button){button.click();return}
+      const id=pick(action.x,action.y);if(id)showNeighborhood(id);return;
+    }
+    setGestureHover(null);
+    if(action.kind==='orbit'||action.kind==='pan'){
+      if(dimension==='3d'){
+        if(action.kind==='orbit')spatialRef.current?.orbit(action.dx,action.dy);
+        else spatialRef.current?.pan(action.dx,action.dy);
+      }else {const cy=cyRef.current;if(cy)cy.panBy({x:action.dx*cy.width(),y:action.dy*cy.height()})}
+    }
+    if(action.kind==='rotate'&&dimension==='3d'){spatialRef.current?.orbit(action.amount/(2*Math.PI),0)}
+    if(action.kind==='zoom'){
+      if(dimension==='3d')spatialRef.current?.zoom(action.factor,0);
+      else {const cy=cyRef.current;if(cy)cy.zoom({level:Math.max(.08,Math.min(5,cy.zoom()*action.factor)),
+        renderedPosition:{x:cy.width()/2,y:cy.height()/2}})}
+    }
+  }
   function zoom(f:number){if(dimension==='3d'){spatialRef.current?.zoom(f);return}const cy=cyRef.current;if(cy)cy.animate({zoom:{level:Math.max(.08,Math.min(5,cy.zoom()*f)),renderedPosition:{x:cy.width()/2,y:cy.height()/2}},duration:150})}
   const routeNextPositions=useMemo(()=>route.slice(routeIndex+1).filter(id=>illustrationNodes.get(id)?.label==='Position'),[route,routeIndex,illustrationNodes]);
   const routeNode=illustrationNodes.get(route[routeIndex]);
@@ -412,16 +507,16 @@ export function Universe({onNavigate,onTool,focusRequest,toolsOpen,currentTool}:
       <div className="universePanelScroll">
         
         {tab==='general'&&<>
-          <label className="uField">View<select value={dimension} onChange={e=>{setDimension(e.target.value as '3d'|'2d');setRunning(false);setFly(false)}}>
+          <label className="uField">View<select value={dimension} onChange={e=>{setDimension(e.target.value as '3d'|'2d');setRunning(false)}}>
             <option value="3d">3D spatial</option><option value="2d">2D graph</option></select></label>
           <label className="uCheck"><input type="checkbox" checked={showLabels} onChange={e=>setShowLabels(e.target.checked)}/> Node labels</label>
           <label className="uCheck"><input type="checkbox" checked={showEdgeLabels} onChange={e=>setShowEdgeLabels(e.target.checked)}/> Edge labels</label>
-          <label className="uField">Label size <b>{labelSize}%</b><input type="range" min="60" max="180" step="5" value={labelSize} onChange={e=>setLabelSize(Number(e.target.value))}/></label>
+          <label className="uField">Label size <b>{labelSize}%</b><input type="range" min="10" max="180" step="5" value={labelSize} onChange={e=>setLabelSize(Number(e.target.value))}/></label>
           <button onClick={()=>setLabelSize(65)}>Reset label size</button>
           <label className="uField">Label density<select value={labelDensity} onChange={e=>setLabelDensity(e.target.value as 'adaptive'|'all')}>
             <option value="adaptive">Adaptive</option><option value="all">All labels</option></select></label>
           <label className="uField">Training context<select value={context} onChange={e=>changeContext(e.target.value as GraphContext)}>
-            <option value="all">Gi + No-Gi</option><option value="gi">Gi</option><option value="nogi">No-Gi</option></select></label>
+            <option value="gi">Gi</option><option value="nogi">No-Gi</option></select></label>
           {context!=='all'&&<><label className="uCheck"><input type="checkbox" checked={includeUnclassified}
             onChange={e=>{changeContext(context);setIncludeUnclassified(e.target.checked)}}/> Include unclassified</label>
             <p className="exploreHelp">Shared techniques remain visible. Unclassified includes unknown and context-dependent entries.</p></>}
@@ -435,6 +530,7 @@ export function Universe({onNavigate,onTool,focusRequest,toolsOpen,currentTool}:
             <label className="uField">Node scale <b>{nodeSize.toFixed(1)}</b><input type="range" min=".4" max="2.5" step=".1" value={nodeSize} onChange={e=>setNodeSize(+e.target.value)}/></label>
           </details>
           <details open><summary>Link appearance</summary>
+            <p className="exploreHelp">Result edges · Solid = direct or unspecified, dashed = follow-up, dotted = inferred or explicitly unverified. Highlighted routes use a solid line.</p>
             <label className="uField">Link width by<select value={linkWidth} onChange={e=>setLinkWidth(e.target.value)}><option value="default">Default</option><option value="degree">Connection count</option></select></label>
             <label className="uField">Link color by<select value={linkMode} onChange={e=>setLinkMode(e.target.value)}><option value="type">Relationship type</option><option value="evidence">Evidence status</option><option value="uniform">Default</option></select></label>
             <label className="uField">Link scale <b>{linkSize.toFixed(1)}</b><input type="range" min=".2" max="3" step=".1" value={linkSize} onChange={e=>setLinkSize(+e.target.value)}/></label>
@@ -460,29 +556,34 @@ export function Universe({onNavigate,onTool,focusRequest,toolsOpen,currentTool}:
           {Object.entries(counts).map(([g,n])=><p key={g}><i style={{background:palette[g]}}/> {g} · {n}</p>)}</div>}
       </div>
     </aside>
-    <main className="universeCanvas">
+    <main className="universeCanvas" ref={canvasRef}>
       {dimension==='2d'?<div ref={container} className="universeCy" aria-label="Whole knowledge graph"/>:
         <div className="universeCy">{view&&<SpatialBoundary onFailure={()=>{setDimension('2d');setSpatialNotice(true)}}><SpatialGraph nodes={view.nodes} edges={view.edges} root={focusRoot}
           selected={selected} {...spatialStyles} degrees={degree} nodeScale={nodeSize} linkScale={linkSize}
-          nodeMode={nodeMode} labelMode={labelMode} showLabels={showLabels} showEdgeLabels={showEdgeLabels} labelDensity={labelDensity} labelSize={labelSize} labelInset={node&&infoOpen&&!toolsOpen?290:0} linkMode={linkMode} linkWidth={linkWidth} arrow={arrow} fly={fly&&!toolsOpen} apiRef={spatialRef}
+          nodeMode={nodeMode} labelMode={labelMode} showLabels={showLabels} showEdgeLabels={showEdgeLabels} labelDensity={labelDensity} labelSize={labelSize} labelInset={node&&infoOpen&&!toolsOpen?290:0} linkMode={linkMode} linkWidth={linkWidth} arrow={arrow} layoutMode={layoutMode} apiRef={spatialRef}
           onSelect={inspectNode} onFocus={showNeighborhood} onHover={id=>setHover(labelMode==='none'&&!exploring?'':id)} onEdgeHover={setEdgeHover}
           routeIds={route} routeClaimIds={routeClaimIds} linkColors={linkPalette}/></SpatialBoundary>}</div>}
-      <div className="graphNav" aria-label="Workspace tools">
+      <div className="graphNav" aria-label="Workspace tools" data-gesture-controls>
         {nav.map(([id,label])=><button key={id} className={currentTool===id?'active':''}
           onClick={()=>onNavigate(id)}><Icon name={id} size={15}/>{label}</button>)}
       </div>
-      <div className="uTop"><div className="uTopLeft">{!panel&&<button onClick={()=>setPanel(true)}><Icon name="sliders" size={16}/> Controls</button>}
+      <div className="uTop" ref={toolbarRef} data-gesture-controls><div className="uTopLeft">{!panel&&<button onClick={()=>setPanel(true)}><Icon name="sliders" size={16}/> Controls</button>}
         <span className="uTitle">Knowledge universe</span>
-        <button onClick={goBack} disabled={!history.length} title="Back (Esc)">←</button>
-        <button onClick={goForward} disabled={!forward.length} title="Forward">→</button>
+        {!toolsOpen&&<button aria-pressed={gestureOpen} onClick={()=>setGestureOpen(v=>!v)}>Hand gestures</button>}
+        <button onClick={goBack} disabled={!history.length} aria-label="Go back" title="Back (Esc)">←</button>
+        <button onClick={goForward} disabled={!forward.length} aria-label="Go forward" title="Forward">→</button>
         {neighborhoodRoot?<button onClick={fullGraph}>Full graph</button>:
           <button onClick={()=>showNeighborhood(selected||'POS-CLOSED-GUARD')}>Explore node</button>}
         <button onClick={()=>setPinsOpen(v=>!v)} aria-expanded={pinsOpen}>Pins · {pins.length}</button>
         <button onClick={()=>setOverview(v=>!v)} aria-expanded={overview}>Map</button>
         <button onClick={()=>{setDimension(dimension==='3d'?'2d':'3d');setRunning(false)}}>{dimension==='3d'?'3D':'2D'} ⇄</button></div>
         <div className="uStats"><span title={`${view?.nodes.length||0} visible of ${data?.total_nodes||0} database nodes`}><b>{view?.nodes.length.toLocaleString()||0}</b> Nodes</span><span title={`${data?.edges.length||0} loaded database links`}><b>{view?.edges.length.toLocaleString()||0}</b> Links</span>
-          {dimension==='3d'?<><button className={!fly?'spatialActive':''} onClick={()=>setFly(false)}>Orbit</button>
-            <button className={fly?'spatialActive':''} onClick={()=>setFly(true)}>Fly</button></>:
+          {dimension==='3d'?<><span className="spatialActive">Orbit</span>
+            <span role="group" aria-label="Graph layout">
+              <button className={layoutMode==='original'?'spatialActive':''} aria-pressed={layoutMode==='original'} onClick={()=>setLayoutMode('original')}>Original view</button>
+              <button className={layoutMode==='fixed'?'spatialActive':''} aria-pressed={layoutMode==='fixed'} onClick={()=>setLayoutMode('fixed')}>Fixed view</button>
+            </span>
+            </>:
             <button onClick={play}><Icon name={running?'minus':'route'} size={15}/>{running?'Pause':'Play layout'}</button>}</div>
       </div>
       {pinsOpen&&<aside className="explorePins">
@@ -490,7 +591,7 @@ export function Universe({onNavigate,onTool,focusRequest,toolsOpen,currentTool}:
         {pins.length?pins.map(id=><div key={id}><button onClick={()=>{showNeighborhood(id);setPinsOpen(false)}}>{data?.nodes.find(n=>n.id===id)?.name||id}</button>
           <button onClick={()=>togglePin(id)} aria-label="Unpin node">×</button></div>):<p>Pin nodes from the inspector to keep them nearby.</p>}
       </aside>}
-      {overview&&contextData&&<GraphOverview nodes={contextData.nodes} edges={contextData.edges} focus={neighborhoodRoot||selected} pins={pins} onFocus={showNeighborhood}/>}
+      {overview&&contextData&&<GraphOverview nodes={contextData.nodes} edges={contextData.edges} focus={selected||neighborhoodRoot} pins={pins} route={route} readFrame={readOverview} panBy={panOverview} onFocus={showNeighborhood}/>}
       {route.length>0&&!toolsOpen&&<div className="spatialRoute">
         <b>Route · {routeIndex+1} / {route.length}</b>
         <div><button disabled={routeIndex===0} onClick={()=>{setPlayingRoute(false);routeStep(routeIndex-1)}}>Previous</button>
@@ -510,7 +611,7 @@ export function Universe({onNavigate,onTool,focusRequest,toolsOpen,currentTool}:
         <details><summary>Connections</summary>{relationshipGroups.map(g=><label className="uCheck" key={g}>
           <input type="checkbox" checked={enabledGroups.includes(g)} onChange={e=>setEnabledGroups(v=>e.target.checked?[...v,g]:v.filter(x=>x!==g))}/>{g}</label>)}</details>
       </div>}
-      {dimension==='3d'&&<div className="spatialHint">{fly?'W A S D move · E / Q up / down · drag to orbit':'Drag to orbit · Shift-drag to pan · Scroll to zoom · Double-click to focus'}</div>}
+      {dimension==='3d'&&<div className="spatialHint">Drag to orbit · Shift-drag to pan · Scroll to zoom · Double-click to focus</div>}
       {spatialNotice&&<div className="spatialNotice">3D could not start. Showing the 2D graph. <button onClick={()=>setSpatialNotice(false)}>Dismiss</button></div>}
       {(!data||error)&&<div className="uLoading">{error||'Loading graph…'}</div>}
       {data?.truncated&&<div className="uTruncated">Showing {data.nodes.length} of {data.total_nodes} nodes or a limited set of links.
@@ -534,6 +635,32 @@ export function Universe({onNavigate,onTool,focusRequest,toolsOpen,currentTool}:
         {node.label==='Position'&&<button onClick={()=>onTool('tree',node.id)}>Decision tree</button>}
         {node.label==='Technique'&&<button onClick={()=>onTool('activity',node.id)}>Record proficiency</button>}
         <button onClick={()=>onTool('book',node.id)}>Library</button>
+        {data&&node.label==='Technique'&&data.edges.some(e=>e.source===node.id&&e.type==='RESULTS_IN'&&byId.get(e.target)?.label==='Position')&&
+          <div className="uNeighborFilters"><b>Resulting positions</b>
+            {data.edges.filter(e=>e.source===node.id&&e.type==='RESULTS_IN'&&byId.get(e.target)?.label==='Position').map(e=>
+              <div className="record" key={edgeKey(e)}><button onClick={()=>focusNode(e.target)}>{byId.get(e.target)?.name}</button>
+                <small>{e.props.outcome_stage==='follow_up'?'Follow-up':e.props.outcome_stage==='direct'?'Direct landing':'Stage unspecified'} · {String(e.props.verification_status||'Unknown')}</small>
+                {e.props.condition&&<p>{String(e.props.condition)}</p>}
+                {e.props.source_url&&<a href={String(e.props.source_url)} target="_blank" rel="noreferrer">Reference ↗</a>}
+              </div>)}
+          </div>}
+        {data&&node.label==='OpponentReaction'&&<div className="uNeighborFilters"><b>Conditional response branches</b>
+          {data.edges.filter(e=>e.source===node.id&&e.type==='RESPONDED_TO_BY').map(e=><div className="record" key={edgeKey(e)}>
+            <button onClick={()=>focusNode(e.target)}>{byId.get(e.target)?.name||e.target}</button>
+            {e.props.trigger_technique_id&&<small>After {byId.get(String(e.props.trigger_technique_id))?.name||String(e.props.trigger_technique_id)}</small>}
+            {e.props.condition&&<p>{String(e.props.condition)}</p>}
+            {e.props.source_url&&<a href={String(e.props.source_url)} target="_blank" rel="noreferrer">Reference ↗</a>}
+          </div>)}
+          {!data.edges.some(e=>e.source===node.id&&e.type==='RESPONDED_TO_BY')&&<small>No documented response branches in this view.</small>}
+        </div>}
+        {data&&node.label==='Technique'&&data.edges.some(e=>e.source===node.id&&e.type==='DOCUMENTED_BY'&&byId.get(e.target)?.source_url)&&
+          <div className="uNeighborFilters"><b>References</b>
+            {[...new Set(data.edges.filter(e=>e.source===node.id&&e.type==='DOCUMENTED_BY').map(e=>e.target))].map(id=>{
+              const source=byId.get(id);return source?.source_url?<div className="record" key={id}>
+                <a href={source.source_url} target="_blank" rel="noreferrer">{source.name} ↗</a>
+              </div>:null;
+            })}
+          </div>}
         <div className="uNeighborFilters"><b>Connected nodes</b>
           <select aria-label="Connection direction" value={direction} onChange={e=>setDirection(e.target.value as 'all'|'out'|'in')}>
             <option value="all">All directions</option><option value="out">Outgoing</option><option value="in">Incoming</option></select>
@@ -543,6 +670,7 @@ export function Universe({onNavigate,onTool,focusRequest,toolsOpen,currentTool}:
         <div className="uNeighbors">{filteredNeighbors.map((e,i)=>{const other=byId.get(e.source===selected?e.target:e.source);return other?<button key={i} onClick={()=>focusNode(other.id)}><i style={{background:palette[group(other)]}}/>{other.name}<small>{e.source===selected?'→':'←'} {e.type.replaceAll('_',' ')}{e.props.via_technique?' · via '+(byId.get(String(e.props.via_technique))?.name||String(e.props.via_technique)):''}{e.props.inferred===true?' · inferred':''}</small></button>:null})}</div>
       </aside>}
       {node&&!infoOpen&&!toolsOpen&&<button className="uReopen" onClick={()=>setInfoOpen(true)}>Inspect {node.name}</button>}
+      {gestureOpen&&!toolsOpen&&<GesturePanel onAction={gestureAction} onClose={()=>setGestureOpen(false)} canvasRef={canvasRef}/>}
     </main>
   </div>;
 }

@@ -1,0 +1,87 @@
+{
+  "nodes": [
+    {
+      "id": "SRC-SUBMISSIONSEARCHER-HIP-BUMP",
+      "label": "Source",
+      "name": "Submission Searcher — Hip Bump Sweep",
+      "category": "public_web_reference",
+      "source_id": "SRC-SUBMISSIONSEARCHER-HIP-BUMP",
+      "source_url": "https://submissionsearcher.com/technique-type/hip-bump-sweep/",
+      "source_title": "Submission Searcher — Hip Bump Sweep",
+      "source_locator": "Technique category page",
+      "verification_status": "source_listed",
+      "description": "Public technique index and video references. Individual demonstrations may have different contexts."
+    },
+    {
+      "id": "SRC-SUBMISSIONSEARCHER-FLOWER",
+      "label": "Source",
+      "name": "Submission Searcher — Flower Sweep (Pendulum Sweep)",
+      "category": "public_web_reference",
+      "source_id": "SRC-SUBMISSIONSEARCHER-FLOWER",
+      "source_url": "https://submissionsearcher.com/technique-type/flower-sweep-pendulum-sweep/",
+      "source_title": "Submission Searcher — Flower Sweep (Pendulum Sweep)",
+      "source_locator": "Technique category page",
+      "verification_status": "source_listed",
+      "description": "Public technique index and video references. Individual demonstrations may have different contexts."
+    },
+    {
+      "id": "SRC-SUBMISSIONSEARCHER-SCISSOR",
+      "label": "Source",
+      "name": "Submission Searcher — Scissor Sweep",
+      "category": "public_web_reference",
+      "source_id": "SRC-SUBMISSIONSEARCHER-SCISSOR",
+      "source_url": "https://submissionsearcher.com/technique-type/scissor-sweep/",
+      "source_title": "Submission Searcher — Scissor Sweep",
+      "source_locator": "Technique category page",
+      "verification_status": "source_listed",
+      "description": "Public technique index and video references. Individual demonstrations may have different contexts."
+    }
+  ],
+  "relationships": [
+    {
+      "source_id": "TECH-HIP-BUMP-SWEEP",
+      "target_id": "SRC-SUBMISSIONSEARCHER-HIP-BUMP",
+      "type": "DOCUMENTED_BY",
+      "source_ref": "SRC-SUBMISSIONSEARCHER-HIP-BUMP",
+      "source_url": "https://submissionsearcher.com/technique-type/hip-bump-sweep/",
+      "source_title": "Submission Searcher — Hip Bump Sweep",
+      "source_locator": "Technique category page",
+      "context": "context-dependent",
+      "role": "supplementary_reference",
+      "extraction_method": "public_category_reference",
+      "verification_status": "source_listed",
+      "inferred": false,
+      "evidence": "Technique index entry; does not independently establish a specific transition."
+    },
+    {
+      "source_id": "TECH-GP-FLOWER-SWEEP",
+      "target_id": "SRC-SUBMISSIONSEARCHER-FLOWER",
+      "type": "DOCUMENTED_BY",
+      "source_ref": "SRC-SUBMISSIONSEARCHER-FLOWER",
+      "source_url": "https://submissionsearcher.com/technique-type/flower-sweep-pendulum-sweep/",
+      "source_title": "Submission Searcher — Flower Sweep (Pendulum Sweep)",
+      "source_locator": "Technique category page",
+      "context": "context-dependent",
+      "role": "supplementary_reference",
+      "extraction_method": "public_category_reference",
+      "verification_status": "source_listed",
+      "inferred": false,
+      "evidence": "Technique index entry; does not independently establish a specific transition."
+    },
+    {
+      "source_id": "TECH-GP-SCISSOR-SWEEP",
+      "target_id": "SRC-SUBMISSIONSEARCHER-SCISSOR",
+      "type": "DOCUMENTED_BY",
+      "source_ref": "SRC-SUBMISSIONSEARCHER-SCISSOR",
+      "source_url": "https://submissionsearcher.com/technique-type/scissor-sweep/",
+      "source_title": "Submission Searcher — Scissor Sweep",
+      "source_locator": "Technique category page",
+      "context": "context-dependent",
+      "role": "supplementary_reference",
+      "extraction_method": "public_category_reference",
+      "verification_status": "source_listed",
+      "inferred": false,
+      "evidence": "Technique index entry; does not independently establish a specific transition."
+    }
+  ]
+}

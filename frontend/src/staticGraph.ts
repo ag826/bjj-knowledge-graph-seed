@@ -30,8 +30,9 @@ function has(id: string, types: string[], test: (n: Node) => boolean, outgoing =
 function applicable(n: Node, context: string) {
   return !context || context === 'any' || n.applicability === 'both' || n.applicability === context;
 }
-type Step = {from:string; technique:Node; result:Node|null; start_evidence:Edge['props']; result_evidence:Edge['props']; defenses:Node[]};
-type Request = {start:string; target:string; context?:string; mode?:string; max_depth?:number; excluded?:string[];
+type Step = {from:string; technique:Node; result:Node|null; start_evidence:Edge['props']; result_evidence:Edge['props']; defenses:Node[];
+  reaction?:Node; response?:Node; reaction_edge?:Edge['props']; response_edge?:Edge['props']};
+type Request = {start:string; target:string; reaction?:string; context?:string; mode?:string; max_depth?:number; excluded?:string[];
   categories?:string[]; proficiency?:Record<string,number>; include_unverified?:boolean;
   ruleset?:string; version?:string; age?:string; belt?:string};
 function routes(req: Request) {
@@ -40,6 +41,28 @@ function routes(req: Request) {
   const found: Step[][] = [];
   const eligible = (p:Edge['props']) => req.include_unverified ||
     (!p.inferred && ['Reviewed','Verified'].includes(String(p.verification_status)));
+  const reactionBranches = (tech:Node):Partial<Step>[] => {
+    if (!req.reaction || req.ruleset || req.mode==='ruleset') return [];
+    const r=byId.get(req.reaction);
+    if (!r || r.label!=='OpponentReaction') return [];
+    const incoming=neighbors(r.id).filter(e=>e.target===r.id&&['HAS_DEFENSIVE_RESPONSE','ON_REACTION'].includes(e.type)&&byId.get(e.source)?.label==='Technique');
+    const origins=new Set(incoming.map(e=>e.source));
+    const branches:Partial<Step>[]=[];
+    for(const a of incoming.filter(e=>e.source===tech.id&&eligible(e.props))){
+      for(const b of neighbors(r.id).filter(e=>e.source===r.id&&e.type==='RESPONDED_TO_BY'&&eligible(e.props))){
+        const scope=b.props.trigger_technique_id;
+        if ((scope&&scope!==tech.id)||(!scope&&origins.size!==1)) continue;
+        const response=byId.get(b.target);
+        if(!response||response.label!=='Technique'||req.excluded?.includes(response.id)||!applicable(response,req.context||'any'))continue;
+        const ends=neighbors(response.id).filter(e=>e.source===response.id&&e.type==='RESULTS_IN'&&
+          ['Position','Outcome'].includes(byId.get(e.target)?.label||'')&&e.props.outcome_stage!=='follow_up');
+        if(!ends.length) branches.push({reaction:r,response,reaction_edge:a.props,response_edge:b.props,result:null,result_evidence:{}});
+        for(const e of ends){const result=byId.get(e.target)!;if(eligible(e.props)&&applicable(result,req.context||'any'))
+          branches.push({reaction:r,response,reaction_edge:a.props,response_edge:b.props,result,result_evidence:e.props});}
+      }
+    }
+    return branches;
+  };
   let visits = 0;
   while (queue.length && visits++ < 400 && found.length < 30) {
     const {position,steps,seen} = queue.shift()!;
@@ -50,6 +73,17 @@ function routes(req: Request) {
       if (!tech || tech.label !== 'Technique' || req.excluded?.includes(tech.id) ||
           !applicable(tech,req.context || 'any') || !eligible(start.props)) continue;
       if (req.categories?.length && !req.categories.some(c => lower(c) === lower(tech.category))) continue;
+      if(req.reaction&&!steps.length){
+        for(const branch of reactionBranches(tech)){
+          const response=branch.response!, result=branch.result;
+          const next:Step={from:position,technique:tech,result:result||null,start_evidence:start.props,
+            result_evidence:branch.result_evidence||{},defenses:[branch.reaction!],...branch};
+          if(response.id===req.target||result?.id===req.target)found.push([next]);
+          if(result?.label==='Position'&&!seen.has(result.id))
+            queue.push({position:result.id,steps:[next],seen:new Set([...seen,result.id])});
+        }
+        continue;
+      }
       const adjacentTech = neighbors(tech.id);
       const ends = adjacentTech.filter(e => e.source === tech.id && e.type === 'RESULTS_IN' &&
         ['Position','Outcome'].includes(byId.get(e.target)?.label || ''));
@@ -84,7 +118,7 @@ function routes(req: Request) {
   found.sort((a,b) => score(b)-score(a) || a.length-b.length);
   const seen = new Set<string>();
   return found.filter(s => {
-    const key = JSON.stringify(s.map(x => [x.technique.id,x.result?.id]));
+    const key = JSON.stringify(s.map(x => [x.technique.id,x.response?.id,x.result?.id]));
     if (seen.has(key)) return false;
     seen.add(key); return true;
   }).slice(0,req.mode === 'alternatives' ? 5 : 3).map(steps => ({transitions:steps.length,steps}));
@@ -97,7 +131,7 @@ export function staticApi(path: string, body?: unknown): unknown {
   if (route === '/api/health') return {status:'ok',mode:'static'};
   if (route === '/api/paths/find') {
     const req = body as Request;
-    if (!req || byId.get(req.start)?.label !== 'Position' || !byId.has(req.target)) throw new Error('Invalid route endpoints');
+    if (!req || byId.get(req.start)?.label !== 'Position' || !byId.has(req.target) || (req.reaction && byId.get(req.reaction)?.label!=='OpponentReaction')) throw new Error('Invalid route endpoints');
     return {routes:routes(req),note:'Routes use documented start and result edges.'};
   }
   if (route === '/api/graph/universe') {
@@ -121,11 +155,11 @@ export function staticApi(path: string, body?: unknown): unknown {
     return {center:id,nodes:[...unique.values()],edges:selected.map(({neighbor:_,...e}) => e)};
   }
   if (route === '/api/graph/search') {
-    const q = lower(p.get('q')), norm = normalized(q);
-    return nodes.filter(n => [n.name,n.category,n.instructors,(n as Node & {canonical_name?:string}).canonical_name]
+    const q = lower(p.get('q')), norm = normalized(q), label=p.get('label');
+    return nodes.filter(n => (!label || n.label===label) && ([n.name,n.category,n.instructors,(n as Node & {canonical_name?:string}).canonical_name]
       .some(s => lower(s).includes(q)) || normalized(n.name).includes(norm) ||
       has(n.id,['ALIASED_AS'],a => lower(a.name).includes(q) || normalized(a.name).includes(norm),true) ||
-      has(n.id,['DOCUMENTED_BY','DOCUMENTS'],a => a.label === 'Source' && lower(a.name).includes(q)))
+      has(n.id,['DOCUMENTED_BY','DOCUMENTS'],a => a.label === 'Source' && lower(a.name).includes(q))))
       .sort((a,b) => Number(lower(b.name) === q)-Number(lower(a.name) === q) || compare(a.name,b.name))
       .slice(0,number('limit',20,100));
   }
